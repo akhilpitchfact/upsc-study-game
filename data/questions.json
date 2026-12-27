@@ -1,0 +1,3015 @@
+{
+ "schema_version": 1,
+ "generated_on": "2026-12-13",
+ "exam": "UPSC CSE Prelims GS Paper I",
+ "target_exam_date": "2027-05-23",
+ "count": 124,
+ "questions": [
+  {
+   "id": "POL-S-001",
+   "subject": "Polity",
+   "topic": "Pardoning power",
+   "cluster": "Executive: President, Governor",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements about pardoning powers:\n1. The President can pardon a sentence of death.\n2. The Governor of a State can pardon a sentence of death.\n3. The President can pardon a sentence passed by a court martial.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 1,
+   "explanation": "Article 72 lets the President pardon death sentences and court-martial sentences. Under Article 161 the Governor can commute or suspend a death sentence but cannot pardon it.",
+   "source": {
+    "name": "Constitution of India, Articles 72 and 161",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-002",
+   "subject": "Polity",
+   "topic": "Ordinances",
+   "cluster": "Executive: President, Governor",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "An ordinance issued by the President under Article 123 ceases to operate if Parliament does not approve it within:",
+   "options": [
+    "Six months of its promulgation",
+    "Six weeks from the reassembly of Parliament",
+    "Thirty days from the reassembly of Parliament",
+    "The end of the next session of Parliament"
+   ],
+   "answer": 1,
+   "explanation": "Article 123(2) says an ordinance ceases to operate six weeks after Parliament reassembles, unless disapproved earlier.",
+   "source": {
+    "name": "Constitution of India, Article 123",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-003",
+   "subject": "Polity",
+   "topic": "Speaker removal",
+   "cluster": "Parliament & legislation",
+   "type": "static",
+   "difficulty": 4,
+   "rating": 1600,
+   "format": "statements",
+   "question": "With reference to a resolution for the removal of the Speaker of the Lok Sabha, consider the following statements:\n1. At least 14 days' notice must be given before moving it.\n2. While it is under consideration, the Speaker cannot preside over the House.\n3. While it is under consideration, the Speaker can vote in the first instance but not in the case of an equality of votes.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 3,
+   "explanation": "Article 94(c) requires 14 days' notice. Article 96 bars the Speaker from presiding during such a resolution but lets the Speaker speak and vote in the first instance, not on a tie.",
+   "source": {
+    "name": "Constitution of India, Articles 94 and 96",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-004",
+   "subject": "Polity",
+   "topic": "Money Bill",
+   "cluster": "Parliament & legislation",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements about a Money Bill:\n1. It can be introduced only in the Lok Sabha.\n2. The Rajya Sabha must return it within 14 days, with or without recommendations.\n3. If a question arises whether a Bill is a Money Bill, the decision of the President is final.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 0,
+   "explanation": "Articles 109 and 110: a Money Bill starts in the Lok Sabha and the Rajya Sabha has 14 days. The Speaker, not the President, certifies whether a Bill is a Money Bill.",
+   "source": {
+    "name": "Constitution of India, Articles 109 and 110",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-005",
+   "subject": "Polity",
+   "topic": "Anti-defection law",
+   "cluster": "Schedules & tribal areas",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements about the Tenth Schedule:\n1. It was added by the 52nd Constitutional Amendment Act, 1985.\n2. The decision of the presiding officer on disqualification is beyond judicial review.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 0,
+   "explanation": "The 52nd Amendment (1985) added the Tenth Schedule. In Kihoto Hollohan (1992) the Supreme Court held the presiding officer's decision is subject to judicial review.",
+   "source": {
+    "name": "Constitution of India, Tenth Schedule; Kihoto Hollohan v. Zachillhu (1992)",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-006",
+   "subject": "Polity",
+   "topic": "Amendment procedure",
+   "cluster": "Amendments & basic structure",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "Which one of the following amendments requires ratification by the legislatures of at least half of the States?",
+   "options": [
+    "An amendment to a Fundamental Right in Part III",
+    "An amendment changing the lists in the Seventh Schedule",
+    "An amendment creating a new State",
+    "An amendment to the Directive Principles in Part IV"
+   ],
+   "answer": 1,
+   "explanation": "The proviso to Article 368(2) lists federal provisions, including the Seventh Schedule lists, that need ratification by half the States. A new State is created by ordinary law under Article 4.",
+   "source": {
+    "name": "Constitution of India, Articles 4 and 368",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-007",
+   "subject": "Polity",
+   "topic": "Fifth Schedule",
+   "cluster": "Schedules & tribal areas",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "With reference to the Fifth Schedule, consider the following statements:\n1. The Governor may direct that an Act of Parliament shall not apply to a Scheduled Area.\n2. A Tribes Advisory Council has up to 20 members, about three-fourths of whom are Scheduled Tribe members of the State Legislative Assembly.\n3. The Fifth Schedule applies to Assam, Meghalaya, Tripura and Mizoram.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 0,
+   "explanation": "Paragraphs 4 and 5 of the Fifth Schedule cover the Tribes Advisory Council and the Governor's power over laws. The four north-eastern States named are under the Sixth Schedule.",
+   "source": {
+    "name": "Constitution of India, Fifth and Sixth Schedules",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-008",
+   "subject": "Polity",
+   "topic": "Writs",
+   "cluster": "Rights, writs & judiciary",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. A writ of prohibition can be issued only against judicial and quasi-judicial authorities.\n2. A writ of mandamus can be issued against the President of India.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 0,
+   "explanation": "Prohibition lies only against courts and quasi-judicial bodies. Mandamus cannot be issued against the President or a Governor acting in their official capacity (Article 361).",
+   "source": {
+    "name": "Constitution of India, Articles 32, 226 and 361; M. Laxmikanth, Indian Polity",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-009",
+   "subject": "Polity",
+   "topic": "Right to privacy",
+   "cluster": "Rights, writs & judiciary",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "The Supreme Court declared the right to privacy a fundamental right in which case?",
+   "options": [
+    "Maneka Gandhi v. Union of India",
+    "K.S. Puttaswamy v. Union of India",
+    "Kesavananda Bharati v. State of Kerala",
+    "Shreya Singhal v. Union of India"
+   ],
+   "answer": 1,
+   "explanation": "A nine-judge bench in Justice K.S. Puttaswamy (2017) held privacy to be intrinsic to Article 21 and Part III.",
+   "source": {
+    "name": "Justice K.S. Puttaswamy (Retd.) v. Union of India (2017)",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-010",
+   "subject": "Polity",
+   "topic": "Inter-State and Zonal Councils",
+   "cluster": "Federalism & local govt",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. The Inter-State Council was set up by a Presidential order under Article 263.\n2. Zonal Councils are constitutional bodies.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 0,
+   "explanation": "The Inter-State Council was set up in 1990 under Article 263. Zonal Councils are statutory bodies under the States Reorganisation Act, 1956.",
+   "source": {
+    "name": "Constitution of India, Article 263; States Reorganisation Act, 1956",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-011",
+   "subject": "Polity",
+   "topic": "Lokpal",
+   "cluster": "Constitutional & statutory bodies",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "With reference to the Lokpal, consider the following statements:\n1. It consists of a Chairperson and not more than eight members.\n2. At least half of its members must be judicial members.\n3. It is a constitutional body.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 0,
+   "explanation": "Section 3 of the Lokpal and Lokayuktas Act, 2013 sets the Chairperson plus up to eight members, half judicial. It is a statutory body.",
+   "source": {
+    "name": "Lokpal and Lokayuktas Act, 2013, Section 3",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-012",
+   "subject": "Polity",
+   "topic": "Panchayats",
+   "cluster": "Federalism & local govt",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "Under Article 243B, panchayats at the intermediate level need not be constituted in a State whose population does not exceed:",
+   "options": [
+    "10 lakh",
+    "20 lakh",
+    "25 lakh",
+    "50 lakh"
+   ],
+   "answer": 1,
+   "explanation": "Article 243B(2) exempts States with a population not exceeding 20 lakh from having intermediate-level panchayats.",
+   "source": {
+    "name": "Constitution of India, Article 243B",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-013",
+   "subject": "Polity",
+   "topic": "Governor",
+   "cluster": "Executive: President, Governor",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements about the Governor of a State:\n1. No criminal proceedings can be instituted against the Governor during the term of office.\n2. The Governor must reserve for the President's consideration a Bill that would derogate from the powers of the High Court.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Article 361(2) gives immunity from criminal proceedings during the term. The second proviso to Article 200 makes reservation compulsory for Bills that endanger the High Court's position.",
+   "source": {
+    "name": "Constitution of India, Articles 200 and 361",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-014",
+   "subject": "Polity",
+   "topic": "Commencement of the Constitution",
+   "cluster": "Constitution text & features",
+   "type": "static",
+   "difficulty": 4,
+   "rating": 1600,
+   "format": "single",
+   "question": "Which of the following provisions came into force on 26 November 1949, before the rest of the Constitution?",
+   "options": [
+    "Fundamental Rights",
+    "Provisions on citizenship and elections",
+    "Directive Principles of State Policy",
+    "Provisions on the Union Public Service Commission"
+   ],
+   "answer": 1,
+   "explanation": "Article 394 lists provisions such as citizenship (Articles 5-9), elections (Article 324) and the provisional Parliament (Article 379) that came into force at once on 26 November 1949.",
+   "source": {
+    "name": "Constitution of India, Article 394",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-015",
+   "subject": "Polity",
+   "topic": "Parliamentary questions",
+   "cluster": "Parliament & legislation",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. A starred question requires an oral answer, and supplementary questions may follow.\n2. An unstarred question requires a written answer, and no supplementary questions can be asked.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Under the Lok Sabha Rules of Procedure, starred questions are answered orally with supplementaries; unstarred ones get written answers.",
+   "source": {
+    "name": "Rules of Procedure and Conduct of Business in Lok Sabha",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-016",
+   "subject": "Polity",
+   "topic": "Delimitation",
+   "cluster": "Federalism & local govt",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "Delimitation Commissions in India have been constituted in which of the following years?",
+   "options": [
+    "1952, 1963, 1973 and 2002",
+    "1951, 1961, 1971 and 2001",
+    "1952, 1962, 1976 and 2002",
+    "1956, 1966, 1976 and 2008"
+   ],
+   "answer": 0,
+   "explanation": "Delimitation Commissions were set up under Acts of 1952, 1962, 1972 and 2002; the Commissions were constituted in 1952, 1963, 1973 and 2002.",
+   "source": {
+    "name": "Election Commission of India, delimitation pages",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "POL-S-017",
+   "subject": "Polity",
+   "topic": "Eighth Schedule",
+   "cluster": "Constitution text & features",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Which of the following languages were added to the Eighth Schedule by the 92nd Amendment Act, 2003?",
+   "options": [
+    "Konkani, Manipuri and Nepali",
+    "Bodo, Dogri, Maithili and Santhali",
+    "Sindhi and Konkani",
+    "Bhojpuri and Rajasthani"
+   ],
+   "answer": 1,
+   "explanation": "The 92nd Amendment added Bodo, Dogri, Maithili and Santhali, taking the Schedule to 22 languages.",
+   "source": {
+    "name": "Constitution of India, Eighth Schedule; 92nd Amendment Act, 2003",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-001",
+   "subject": "Economy",
+   "topic": "Deficits",
+   "cluster": "Fiscal policy & budget",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Primary deficit is equal to:",
+   "options": [
+    "Fiscal deficit minus revenue deficit",
+    "Fiscal deficit minus interest payments",
+    "Revenue deficit minus grants for capital assets",
+    "Total expenditure minus revenue receipts"
+   ],
+   "answer": 1,
+   "explanation": "Primary deficit = fiscal deficit - interest payments. It shows borrowing needed for spending other than interest.",
+   "source": {
+    "name": "NCERT Class 12, Introductory Macroeconomics, Government Budget and the Economy",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-002",
+   "subject": "Economy",
+   "topic": "Effective revenue deficit",
+   "cluster": "Fiscal policy & budget",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "Effective revenue deficit is calculated as:",
+   "options": [
+    "Revenue deficit minus grants for creation of capital assets",
+    "Fiscal deficit minus revenue deficit",
+    "Revenue deficit plus interest payments",
+    "Fiscal deficit minus grants for creation of capital assets"
+   ],
+   "answer": 0,
+   "explanation": "Effective revenue deficit = revenue deficit - grants for creation of capital assets, a concept introduced in the 2011-12 Budget.",
+   "source": {
+    "name": "Union Budget documents; Economic Survey glossary",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-003",
+   "subject": "Economy",
+   "topic": "Capital receipts",
+   "cluster": "Fiscal policy & budget",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Which one of the following is NOT a capital receipt of the Government of India?",
+   "options": [
+    "Market borrowings",
+    "Proceeds from disinvestment",
+    "Recovery of loans given to States",
+    "Dividends from public sector enterprises"
+   ],
+   "answer": 3,
+   "explanation": "Dividends are non-tax revenue receipts. Borrowings, disinvestment and loan recoveries create a liability or reduce an asset, so they are capital receipts.",
+   "source": {
+    "name": "NCERT Class 12, Introductory Macroeconomics",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-004",
+   "subject": "Economy",
+   "topic": "LAF corridor",
+   "cluster": "Banking, RBI & monetary",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements about the RBI's liquidity adjustment facility:\n1. The Standing Deposit Facility rate is the floor of the policy corridor.\n2. The Marginal Standing Facility rate is the ceiling of the policy corridor.\n3. Banks need to give collateral to park funds under the Standing Deposit Facility.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 0,
+   "explanation": "Since April 2022 the SDF (no collateral needed) is the floor and the MSF is the ceiling, with the repo rate in between.",
+   "source": {
+    "name": "RBI Monetary Policy Statement, April 2022",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-005",
+   "subject": "Economy",
+   "topic": "Sterilisation",
+   "cluster": "Banking, RBI & monetary",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "When large foreign capital inflows increase liquidity, the RBI 'sterilises' them most commonly by:",
+   "options": [
+    "Buying government securities in the open market",
+    "Selling government securities in the open market",
+    "Lowering the cash reserve ratio",
+    "Cutting the repo rate"
+   ],
+   "answer": 1,
+   "explanation": "Selling securities through open market operations absorbs the extra rupee liquidity created when the RBI buys foreign exchange.",
+   "source": {
+    "name": "RBI, Report on Currency and Finance; NCERT Class 12 Macroeconomics",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-006",
+   "subject": "Economy",
+   "topic": "RTGS and NEFT",
+   "cluster": "Payments & digital economy",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. RTGS settles transactions individually and continuously, with a minimum amount of 2 lakh rupees.\n2. NEFT settles transactions in half-hourly batches.\n3. Both RTGS and NEFT are available round the clock on all days.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 3,
+   "explanation": "RTGS is gross real-time settlement with a 2 lakh minimum. NEFT runs half-hourly batches. NEFT became 24x7 in December 2019 and RTGS in December 2020.",
+   "source": {
+    "name": "RBI FAQs on RTGS and NEFT",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-007",
+   "subject": "Economy",
+   "topic": "Alternative Investment Funds",
+   "cluster": "Markets & finance",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "Hedge funds that use complex trading and leverage fall under which category of Alternative Investment Funds?",
+   "options": [
+    "Category I",
+    "Category II",
+    "Category III",
+    "They are not AIFs"
+   ],
+   "answer": 2,
+   "explanation": "SEBI (AIF) Regulations, 2012: Category III covers funds using diverse or complex trading strategies and leverage, such as hedge funds.",
+   "source": {
+    "name": "SEBI (Alternative Investment Funds) Regulations, 2012",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-008",
+   "subject": "Economy",
+   "topic": "Agricultural income tax",
+   "cluster": "Fiscal policy & budget",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. Agricultural income is exempt from central income tax.\n2. Agricultural income can still affect the rate at which a person's non-agricultural income is taxed.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Section 10(1) of the Income-tax Act exempts agricultural income, but 'partial integration' adds it for rate purposes when other income crosses the limits.",
+   "source": {
+    "name": "Income-tax Act, 1961, Section 10(1); Finance Act provisions",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-009",
+   "subject": "Economy",
+   "topic": "CRR and SLR",
+   "cluster": "Banking, RBI & monetary",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. Banks earn no interest on the cash reserve ratio balance kept with the RBI.\n2. The statutory liquidity ratio can be held in gold, cash or approved securities.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "CRR is kept with the RBI and earns no interest. SLR is maintained by the bank itself in cash, gold or approved securities.",
+   "source": {
+    "name": "RBI Act, 1934, Section 42; Banking Regulation Act, 1949, Section 24",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-010",
+   "subject": "Economy",
+   "topic": "Inflation targeting",
+   "cluster": "Banking, RBI & monetary",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements about India's monetary policy framework:\n1. The inflation target is set by the Government of India in consultation with the RBI.\n2. The Monetary Policy Committee has six members, and the Governor has a casting vote.\n3. The target is 4 per cent wholesale price inflation with a band of 2 per cent.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 0,
+   "explanation": "Section 45ZA of the RBI Act lets the government set the target, which is 4 per cent CPI inflation (not WPI) with a 2-6 per cent band. The MPC has six members.",
+   "source": {
+    "name": "RBI Act, 1934, Sections 45ZA and 45ZB",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-011",
+   "subject": "Economy",
+   "topic": "Bonds and stocks",
+   "cluster": "Markets & finance",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "If a company is wound up, who is generally paid first from its assets?",
+   "options": [
+    "Equity shareholders",
+    "Bondholders",
+    "Promoters",
+    "Preference and equity shareholders equally"
+   ],
+   "answer": 1,
+   "explanation": "Bondholders are creditors and rank ahead of shareholders, who are owners and residual claimants.",
+   "source": {
+    "name": "NCERT Class 12, Business Studies, Financial Management",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-012",
+   "subject": "Economy",
+   "topic": "Finance Commission",
+   "cluster": "Fiscal policy & budget",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. The Finance Commission is constituted under Article 280.\n2. The 15th Finance Commission recommended 41 per cent of the divisible pool for the States.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Article 280 provides for the Finance Commission. The 15th FC set vertical devolution at 41 per cent after Jammu and Kashmir became a Union Territory.",
+   "source": {
+    "name": "Constitution of India, Article 280; Report of the 15th Finance Commission",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-013",
+   "subject": "Economy",
+   "topic": "Crowding out",
+   "cluster": "Fiscal policy & budget",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "The 'crowding out' effect refers to:",
+   "options": [
+    "Government borrowing raising interest rates and reducing private investment",
+    "Imports displacing domestic production",
+    "Foreign investors displacing domestic investors",
+    "Excess money supply raising prices"
+   ],
+   "answer": 0,
+   "explanation": "Large government borrowing competes for loanable funds, pushes up interest rates and can reduce private investment.",
+   "source": {
+    "name": "NCERT Class 12, Introductory Macroeconomics",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-014",
+   "subject": "Economy",
+   "topic": "NBFCs",
+   "cluster": "Banking, RBI & monetary",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements about NBFCs:\n1. They cannot accept demand deposits.\n2. They do not form part of the payment and settlement system and cannot issue cheques drawn on themselves.\n3. Their depositors are covered by the DICGC deposit insurance.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 0,
+   "explanation": "The RBI lists these three differences from banks; deposit insurance from DICGC is not available to NBFC depositors.",
+   "source": {
+    "name": "RBI FAQs on Non-Banking Financial Companies",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-015",
+   "subject": "Economy",
+   "topic": "GVA",
+   "cluster": "Development & misc economy",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "GVA at basic prices is equal to GVA at factor cost plus:",
+   "options": [
+    "Net product taxes",
+    "Production taxes minus production subsidies",
+    "Depreciation",
+    "Net factor income from abroad"
+   ],
+   "answer": 1,
+   "explanation": "Since the 2011-12 base revision, GVA at basic prices = GVA at factor cost + (production taxes - production subsidies). Adding net product taxes gives GDP.",
+   "source": {
+    "name": "MoSPI, National Accounts Statistics methodology",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-016",
+   "subject": "Economy",
+   "topic": "Priority sector lending",
+   "cluster": "Banking, RBI & monetary",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "The overall priority sector lending target for domestic scheduled commercial banks is what share of Adjusted Net Bank Credit (or credit equivalent of off-balance sheet exposure, whichever is higher)?",
+   "options": [
+    "18 per cent",
+    "32 per cent",
+    "40 per cent",
+    "75 per cent"
+   ],
+   "answer": 2,
+   "explanation": "The RBI's master directions set 40 per cent overall, with 18 per cent for agriculture within it.",
+   "source": {
+    "name": "RBI Master Directions on Priority Sector Lending",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-S-017",
+   "subject": "Economy",
+   "topic": "MSP",
+   "cluster": "Agriculture & commodities",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. Minimum Support Prices are recommended by the Commission for Agricultural Costs and Prices.\n2. The final decision on MSP is taken by the Cabinet Committee on Economic Affairs.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "CACP recommends MSPs for 22 mandated crops; the CCEA approves them.",
+   "source": {
+    "name": "Ministry of Agriculture and Farmers Welfare, CACP",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-001",
+   "subject": "Geography",
+   "topic": "International Date Line",
+   "cluster": "Time zones & date line",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "A ship crossing the International Date Line from east to west (for example, from the USA towards Japan) will:",
+   "options": [
+    "Lose a day, so the date moves forward by one",
+    "Gain a day, so the date goes back by one",
+    "Not change its date",
+    "Change its time by 12 hours but not its date"
+   ],
+   "answer": 0,
+   "explanation": "Travelling westward across the Date Line, the calendar jumps forward one day.",
+   "source": {
+    "name": "NCERT Class 6, The Earth: Our Habitat",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-002",
+   "subject": "Geography",
+   "topic": "Isotherms",
+   "cluster": "Climatology",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "In January, isotherms in the Northern Hemisphere bend:",
+   "options": [
+    "Towards the equator over continents and towards the pole over oceans",
+    "Towards the pole over continents and towards the equator over oceans",
+    "Towards the pole everywhere",
+    "Parallel to latitudes everywhere"
+   ],
+   "answer": 0,
+   "explanation": "Land is colder than the ocean in the northern winter, so isotherms dip equatorward over continents and poleward over oceans.",
+   "source": {
+    "name": "NCERT Class 11, Fundamentals of Physical Geography, Solar Radiation, Heat Balance and Temperature",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-003",
+   "subject": "Geography",
+   "topic": "Coriolis force",
+   "cluster": "Climatology",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements about the Coriolis force:\n1. It is zero at the equator.\n2. It is greatest at the poles.\n3. It deflects winds to the left in the Northern Hemisphere.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 0,
+   "explanation": "The force is proportional to the sine of latitude, so zero at the equator and greatest at the poles. It deflects to the right in the Northern Hemisphere.",
+   "source": {
+    "name": "NCERT Class 11, Fundamentals of Physical Geography, Atmospheric Circulation",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-004",
+   "subject": "Geography",
+   "topic": "Troposphere",
+   "cluster": "Climatology",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "The troposphere is thickest over the equator mainly because:",
+   "options": [
+    "Strong convection currents carry heat to greater heights",
+    "The Earth's gravity is strongest there",
+    "There is more ozone over the equator",
+    "The air is drier there"
+   ],
+   "answer": 0,
+   "explanation": "Intense heating and convection lift the tropopause to about 18 km at the equator, against about 8 km at the poles.",
+   "source": {
+    "name": "NCERT Class 11, Fundamentals of Physical Geography, Composition and Structure of Atmosphere",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-005",
+   "subject": "Geography",
+   "topic": "Seismic waves",
+   "cluster": "Geomorphology & earth",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "The S-wave shadow zone is evidence that:",
+   "options": [
+    "The inner core is solid",
+    "The outer core is liquid",
+    "The crust is thinner under oceans",
+    "The mantle is made of iron"
+   ],
+   "answer": 1,
+   "explanation": "S-waves cannot travel through liquids, so they do not pass through the liquid outer core.",
+   "source": {
+    "name": "NCERT Class 11, Fundamentals of Physical Geography, Interior of the Earth",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-006",
+   "subject": "Geography",
+   "topic": "Solstice",
+   "cluster": "Climatology",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "On 21 June, which of the following is true?",
+   "options": [
+    "Areas north of the Arctic Circle have 24 hours of daylight",
+    "Day and night are equal everywhere",
+    "The Sun is overhead at the Tropic of Capricorn",
+    "The South Pole has continuous daylight"
+   ],
+   "answer": 0,
+   "explanation": "At the summer solstice the Sun is overhead at the Tropic of Cancer and the Arctic Circle has continuous daylight.",
+   "source": {
+    "name": "NCERT Class 6, The Earth: Our Habitat",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-007",
+   "subject": "Geography",
+   "topic": "Andes",
+   "cluster": "World geography & maps",
+   "type": "static",
+   "difficulty": 1,
+   "rating": 1000,
+   "format": "single",
+   "question": "Which of the following countries does the Andes mountain range NOT pass through?",
+   "options": [
+    "Bolivia",
+    "Ecuador",
+    "Brazil",
+    "Venezuela"
+   ],
+   "answer": 2,
+   "explanation": "The Andes run through Venezuela, Colombia, Ecuador, Peru, Bolivia, Chile and Argentina. Brazil lies east of the range.",
+   "source": {
+    "name": "Standard world atlas",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-008",
+   "subject": "Geography",
+   "topic": "Equator",
+   "cluster": "World geography & maps",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "The Equator does NOT pass through which of the following countries?",
+   "options": [
+    "Kenya",
+    "Indonesia",
+    "Ecuador",
+    "Nigeria"
+   ],
+   "answer": 3,
+   "explanation": "The Equator crosses Kenya, Indonesia and Ecuador. Nigeria lies entirely north of it, around 4 to 14 degrees N.",
+   "source": {
+    "name": "Standard world atlas",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-009",
+   "subject": "Geography",
+   "topic": "Ganga tributaries",
+   "cluster": "Indian geography & maps",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "Arrange the following left-bank tributaries of the Ganga from west to east:\n1. Gandak\n2. Gomti\n3. Kosi\n4. Ghaghara",
+   "options": [
+    "2-4-1-3",
+    "4-2-1-3",
+    "2-1-4-3",
+    "4-2-3-1"
+   ],
+   "answer": 0,
+   "explanation": "From west to east: Gomti, Ghaghara, Gandak, Kosi.",
+   "source": {
+    "name": "NCERT Class 11, India: Physical Environment, Drainage System",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-010",
+   "subject": "Geography",
+   "topic": "Peninsular rivers",
+   "cluster": "Indian geography & maps",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "The Narmada and the Tapi flow westward and form estuaries mainly because they:",
+   "options": [
+    "Flow through rift valleys",
+    "Carry very little sediment",
+    "Are fed by glaciers",
+    "Flow over the Deccan lava plateau only"
+   ],
+   "answer": 0,
+   "explanation": "Both flow through faulted rift troughs, so they flow west into the Arabian Sea and form estuaries rather than deltas.",
+   "source": {
+    "name": "NCERT Class 11, India: Physical Environment, Drainage System",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-011",
+   "subject": "Geography",
+   "topic": "Rock permeability",
+   "cluster": "Geomorphology & earth",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. Chalk is porous and permeable.\n2. Clay is porous but nearly impermeable.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Chalk lets water pass through its pores and joints. Clay holds water in tiny pores but hardly lets it pass.",
+   "source": {
+    "name": "Standard physical geography texts (Goh Cheng Leong, Certificate Physical and Human Geography)",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-012",
+   "subject": "Geography",
+   "topic": "Black soil",
+   "cluster": "Indian geography & maps",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements about black (regur) soil:\n1. It has formed largely from weathered Deccan basalt.\n2. It develops deep cracks in summer because of its high clay content.\n3. It is rich in nitrogen and phosphorus.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 0,
+   "explanation": "Black soil is rich in lime, iron, magnesia and potash but generally poor in nitrogen, phosphorus and organic matter.",
+   "source": {
+    "name": "NCERT Class 11, India: Physical Environment, Soils",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-013",
+   "subject": "Geography",
+   "topic": "Standard meridian",
+   "cluster": "Indian geography & maps",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "The Indian Standard Meridian (82.5 degrees E) does NOT pass through which of the following States?",
+   "options": [
+    "Chhattisgarh",
+    "Odisha",
+    "Jharkhand",
+    "Andhra Pradesh"
+   ],
+   "answer": 2,
+   "explanation": "82.5 degrees E passes through Uttar Pradesh, Madhya Pradesh, Chhattisgarh, Odisha and Andhra Pradesh. Jharkhand lies east of it.",
+   "source": {
+    "name": "NCERT Class 9, Contemporary India I, India: Size and Location",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-014",
+   "subject": "Geography",
+   "topic": "Western disturbances",
+   "cluster": "Climatology",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Western disturbances that bring winter rain to north-western India originate over:",
+   "options": [
+    "The Bay of Bengal",
+    "The Mediterranean region",
+    "The Arabian Sea",
+    "The Tibetan Plateau"
+   ],
+   "answer": 1,
+   "explanation": "These are extra-tropical low-pressure systems that form over the Mediterranean and move east with the westerly jet stream.",
+   "source": {
+    "name": "NCERT Class 11, India: Physical Environment, Climate",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-015",
+   "subject": "Geography",
+   "topic": "Straits",
+   "cluster": "World geography & maps",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "pairs",
+   "question": "Consider the following pairs:\nStrait : Water bodies it connects\n1. Hormuz : Persian Gulf and Gulf of Oman\n2. Bab-el-Mandeb : Red Sea and Gulf of Aden\n3. Malacca : Andaman Sea and South China Sea\nHow many of the pairs given above are correctly matched?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "All three pairs are correct; these straits are major chokepoints for India's energy and trade routes.",
+   "source": {
+    "name": "Standard world atlas",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "GEO-S-016",
+   "subject": "Geography",
+   "topic": "El Nino and IOD",
+   "cluster": "Climatology",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. El Nino involves warming of the central and eastern equatorial Pacific.\n2. A positive Indian Ocean Dipole tends to support the Indian summer monsoon.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "El Nino warms the central-eastern Pacific and usually weakens the monsoon; a positive IOD (warmer western Indian Ocean) tends to help it.",
+   "source": {
+    "name": "India Meteorological Department, monsoon FAQs",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ENV-S-001",
+   "subject": "Environment",
+   "topic": "Protected areas",
+   "cluster": "Protected areas & conventions",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. Grazing of livestock is not permitted inside a National Park.\n2. Community Reserves and Conservation Reserves were added to the Wild Life (Protection) Act by the 2002 amendment.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Section 35(7) bars grazing in National Parks. The 2002 amendment created Conservation Reserves (36A) and Community Reserves (36C).",
+   "source": {
+    "name": "Wild Life (Protection) Act, 1972, Sections 35, 36A and 36C",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ENV-S-002",
+   "subject": "Environment",
+   "topic": "WPA schedules",
+   "cluster": "Protected areas & conventions",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "After the Wild Life (Protection) Amendment Act, 2022, how many Schedules does the Act have?",
+   "options": [
+    "Six",
+    "Five",
+    "Four",
+    "Three"
+   ],
+   "answer": 2,
+   "explanation": "The 2022 amendment cut the Schedules to four: I and II for animals, III for plants and IV for specimens listed in CITES Appendices.",
+   "source": {
+    "name": "Wild Life (Protection) Amendment Act, 2022",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ENV-S-003",
+   "subject": "Environment",
+   "topic": "Ramsar Convention",
+   "cluster": "Protected areas & conventions",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. The Ramsar Convention was signed in Iran in 1971.\n2. The Montreux Record lists Ramsar sites where ecological change has occurred or is likely.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "The Convention on Wetlands was signed at Ramsar, Iran, in 1971. The Montreux Record flags threatened sites; Keoladeo and Loktak are on it.",
+   "source": {
+    "name": "Ramsar Convention Secretariat",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ENV-S-004",
+   "subject": "Environment",
+   "topic": "Kigali Amendment",
+   "cluster": "Climate change & frameworks",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "The Kigali Amendment (2016) to the Montreal Protocol aims to phase down:",
+   "options": [
+    "Chlorofluorocarbons",
+    "Hydrofluorocarbons",
+    "Methane",
+    "Black carbon"
+   ],
+   "answer": 1,
+   "explanation": "HFCs do not harm ozone but are strong greenhouse gases. India's group freezes HFC use in 2028.",
+   "source": {
+    "name": "UNEP Ozone Secretariat, Kigali Amendment",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ENV-S-005",
+   "subject": "Environment",
+   "topic": "Biodiversity protocols",
+   "cluster": "Protected areas & conventions",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "pairs",
+   "question": "Consider the following pairs:\nProtocol : Subject\n1. Nagoya Protocol : Access and benefit-sharing of genetic resources\n2. Cartagena Protocol : Safe handling of living modified organisms\n3. Kyoto Protocol : Protection of the ozone layer\nHow many of the pairs given above are correctly matched?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "Nagoya and Cartagena are under the CBD. Kyoto is under the UNFCCC and limits greenhouse gases; the ozone treaty is the Montreal Protocol.",
+   "source": {
+    "name": "Convention on Biological Diversity; UNFCCC",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ENV-S-006",
+   "subject": "Environment",
+   "topic": "BOD",
+   "cluster": "Pollution & resources",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "A high Biochemical Oxygen Demand in a river indicates:",
+   "options": [
+    "Clean water with high dissolved oxygen",
+    "Heavy organic pollution",
+    "Low nutrient levels",
+    "High salinity"
+   ],
+   "answer": 1,
+   "explanation": "BOD measures oxygen used by microbes to break down organic matter, so higher BOD means more organic pollution.",
+   "source": {
+    "name": "NCERT Class 12, Biology, Environmental Issues",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ENV-S-007",
+   "subject": "Environment",
+   "topic": "Ground-level ozone",
+   "cluster": "Pollution & resources",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. Ground-level ozone is a secondary pollutant.\n2. It forms when nitrogen oxides and volatile organic compounds react in sunlight.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Tropospheric ozone is not emitted directly; it forms photochemically from NOx and VOCs.",
+   "source": {
+    "name": "Central Pollution Control Board, National Ambient Air Quality Standards",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ENV-S-008",
+   "subject": "Environment",
+   "topic": "Mangroves",
+   "cluster": "Species, plants & ecology",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements about mangroves:\n1. Many mangrove species show vivipary.\n2. Pneumatophores help them breathe in waterlogged soil.\n3. They store carbon and count as 'blue carbon' ecosystems.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 3,
+   "explanation": "All three are true; seeds germinate on the parent tree, and aerial roots help gas exchange.",
+   "source": {
+    "name": "Forest Survey of India, India State of Forest Report (mangrove chapter)",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ENV-S-009",
+   "subject": "Environment",
+   "topic": "Hoolock gibbon",
+   "cluster": "Species, plants & ecology",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. The hoolock gibbon is the only ape found in India.\n2. Gibbons are found in India only in the north-eastern region.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Hoolock gibbons are India's only apes and live in the forests of the North-East, for example Hollongapar Gibbon Sanctuary in Assam.",
+   "source": {
+    "name": "Zoological Survey of India; IUCN Red List",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ENV-S-010",
+   "subject": "Environment",
+   "topic": "Biodiversity hotspots",
+   "cluster": "Species, plants & ecology",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Which of the following biodiversity hotspots does NOT include any part of India?",
+   "options": [
+    "Indo-Burma",
+    "Sundaland",
+    "Western Ghats and Sri Lanka",
+    "Madagascar and the Indian Ocean Islands"
+   ],
+   "answer": 3,
+   "explanation": "India has parts of the Himalaya, Indo-Burma, Western Ghats-Sri Lanka and Sundaland (Nicobar Islands) hotspots.",
+   "source": {
+    "name": "Conservation International, biodiversity hotspots",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ENV-S-011",
+   "subject": "Environment",
+   "topic": "Paris Agreement Article 6",
+   "cluster": "Climate change & frameworks",
+   "type": "static",
+   "difficulty": 4,
+   "rating": 1600,
+   "format": "statements",
+   "question": "With reference to Article 6 of the Paris Agreement, consider the following statements:\n1. Article 6.2 covers cooperative approaches involving internationally transferred mitigation outcomes between countries.\n2. Article 6.4 sets up a UN-supervised crediting mechanism.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "6.2 is bilateral trade of ITMOs; 6.4 is the centralised mechanism that replaces the Kyoto CDM.",
+   "source": {
+    "name": "UNFCCC, Paris Agreement text",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ENV-S-012",
+   "subject": "Environment",
+   "topic": "Eutrophication",
+   "cluster": "Pollution & resources",
+   "type": "static",
+   "difficulty": 1,
+   "rating": 1000,
+   "format": "single",
+   "question": "Eutrophication of a lake is mainly caused by excess:",
+   "options": [
+    "Nitrates and phosphates",
+    "Heavy metals",
+    "Salt",
+    "Suspended clay"
+   ],
+   "answer": 0,
+   "explanation": "Nutrient run-off causes algal blooms, which use up dissolved oxygen when they decay.",
+   "source": {
+    "name": "NCERT Class 12, Biology, Environmental Issues",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ENV-S-013",
+   "subject": "Environment",
+   "topic": "IUCN status",
+   "cluster": "Species, plants & ecology",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "The Great Indian Bustard is listed on the IUCN Red List as:",
+   "options": [
+    "Vulnerable",
+    "Endangered",
+    "Critically Endangered",
+    "Near Threatened"
+   ],
+   "answer": 2,
+   "explanation": "It is Critically Endangered, with most of the wild population in Rajasthan.",
+   "source": {
+    "name": "IUCN Red List",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-001",
+   "subject": "History",
+   "topic": "Harappan sites",
+   "cluster": "Ancient India",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "pairs",
+   "question": "Consider the following pairs:\nSite : Feature\n1. Lothal : Dockyard\n2. Kalibangan : Ploughed field\n3. Dholavira : Large water reservoirs\nHow many of the pairs given above are correctly matched?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "All three are well-known features of these Harappan sites.",
+   "source": {
+    "name": "NCERT Class 12, Themes in Indian History I, Bricks, Beads and Bones",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-002",
+   "subject": "History",
+   "topic": "Ashoka's officers",
+   "cluster": "Ancient India",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "The dhamma mahamattas were appointed by Ashoka to:",
+   "options": [
+    "Collect land revenue",
+    "Spread dhamma and look after the welfare of different groups",
+    "Command the army",
+    "Manage foreign trade"
+   ],
+   "answer": 1,
+   "explanation": "Rock Edict V records their appointment to spread dhamma and care for people of all sects.",
+   "source": {
+    "name": "NCERT Class 12, Themes in Indian History I, Kings, Farmers and Towns",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-003",
+   "subject": "History",
+   "topic": "Buddhist councils",
+   "cluster": "Ancient India",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "pairs",
+   "question": "Consider the following pairs:\nBuddhist Council : Place\n1. First : Rajagriha\n2. Second : Vaishali\n3. Third : Pataliputra\n4. Fourth : Kashmir\nHow many of the pairs given above are correctly matched?",
+   "options": [
+    "Only two",
+    "Only three",
+    "All four",
+    "Only one"
+   ],
+   "answer": 2,
+   "explanation": "First under Ajatashatru at Rajagriha, second at Vaishali, third under Ashoka at Pataliputra, fourth under Kanishka in Kashmir.",
+   "source": {
+    "name": "NCERT (old), Ancient India by R.S. Sharma",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-004",
+   "subject": "History",
+   "topic": "Fa-hien",
+   "cluster": "Ancient India",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "The Chinese pilgrim Fa-hien visited India during the reign of:",
+   "options": [
+    "Chandragupta Maurya",
+    "Chandragupta II",
+    "Harshavardhana",
+    "Kanishka"
+   ],
+   "answer": 1,
+   "explanation": "Fa-hien (Faxian) travelled in India around 399-414 CE, in the reign of the Gupta king Chandragupta II.",
+   "source": {
+    "name": "NCERT (old), Ancient India by R.S. Sharma",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-005",
+   "subject": "History",
+   "topic": "Sangam age",
+   "cluster": "Ancient India",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. The three ruling families of the Sangam texts were the Cheras, Cholas and Pandyas.\n2. Arikamedu was a centre of trade with the Roman world.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Both are correct; Roman amphorae and pottery have been found at Arikamedu near Puducherry.",
+   "source": {
+    "name": "NCERT Class 12, Themes in Indian History I",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-006",
+   "subject": "History",
+   "topic": "Jainism",
+   "cluster": "Ancient India",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. Mahavira is regarded as the 24th Tirthankara.\n2. The Svetambara and Digambara sects differ on whether monks should wear clothes.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Both are correct; Digambara monks remain unclothed while Svetambaras wear white.",
+   "source": {
+    "name": "NCERT Class 12, Themes in Indian History I, Thinkers, Beliefs and Buildings",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-007",
+   "subject": "History",
+   "topic": "Cholas",
+   "cluster": "Medieval India",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. Rajendra I led a naval expedition against the Srivijaya kingdom.\n2. The Uttaramerur inscriptions describe village assemblies under the Cholas.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Rajendra I's 11th-century expedition reached Srivijaya in South-East Asia. Uttaramerur inscriptions of Parantaka I detail the sabha's committees.",
+   "source": {
+    "name": "NCERT Class 7, Our Pasts II, New Kings and Kingdoms",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-008",
+   "subject": "History",
+   "topic": "Vijayanagara",
+   "cluster": "Medieval India",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. The Vijayanagara empire was founded by Harihara and Bukka in 1336.\n2. Krishnadevaraya wrote Amuktamalyada in Telugu.\n3. The empire was defeated at the Battle of Talikota in 1565.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 3,
+   "explanation": "All three are correct.",
+   "source": {
+    "name": "NCERT Class 12, Themes in Indian History II, An Imperial Capital: Vijayanagara",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-009",
+   "subject": "History",
+   "topic": "Non-Cooperation Movement",
+   "cluster": "Modern India & freedom struggle",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Gandhi called off the Non-Cooperation Movement in February 1922 after:",
+   "options": [
+    "The Jallianwala Bagh massacre",
+    "The violence at Chauri Chaura",
+    "The arrest of the Ali brothers",
+    "The Moplah uprising"
+   ],
+   "answer": 1,
+   "explanation": "Police were killed at Chauri Chaura (Gorakhpur) on 5 February 1922, and Gandhi withdrew the movement.",
+   "source": {
+    "name": "NCERT Class 12, Themes in Indian History III, Mahatma Gandhi and the Nationalist Movement",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-010",
+   "subject": "History",
+   "topic": "Poona Pact",
+   "cluster": "Modern India & freedom struggle",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements about the Poona Pact, 1932:\n1. It was signed between Gandhi and B.R. Ambedkar.\n2. It replaced separate electorates for the Depressed Classes with reserved seats in a joint electorate.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "The Pact followed Gandhi's fast against the Communal Award and gave 148 reserved seats in provincial legislatures within joint electorates.",
+   "source": {
+    "name": "Bipan Chandra, India's Struggle for Independence",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-011",
+   "subject": "History",
+   "topic": "Government of India Act 1935",
+   "cluster": "Modern India & freedom struggle",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements about the Government of India Act, 1935:\n1. It introduced provincial autonomy.\n2. It provided for a Federal Court.\n3. The All-India Federation it proposed came into force in 1937.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 0,
+   "explanation": "Provincial autonomy began in 1937 and the Federal Court was set up in 1937, but the Federation never came into being because princely states did not join.",
+   "source": {
+    "name": "M. Laxmikanth, Indian Polity, Historical Background",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-012",
+   "subject": "History",
+   "topic": "Land revenue systems",
+   "cluster": "Modern India & freedom struggle",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "pairs",
+   "question": "Consider the following pairs:\nSystem : Associated with\n1. Permanent Settlement : Lord Cornwallis\n2. Ryotwari : Thomas Munro\n3. Mahalwari : Lord Wellesley\nHow many of the pairs given above are correctly matched?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answer": 1,
+   "explanation": "Mahalwari is linked with Holt Mackenzie and later R.M. Bird, not Wellesley.",
+   "source": {
+    "name": "Spectrum, A Brief History of Modern India; NCERT Class 12, Themes III",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-013",
+   "subject": "History",
+   "topic": "Self-Respect Movement",
+   "cluster": "Modern India & freedom struggle",
+   "type": "static",
+   "difficulty": 1,
+   "rating": 1000,
+   "format": "single",
+   "question": "The Self-Respect Movement was started in 1925 by:",
+   "options": [
+    "Jyotiba Phule",
+    "E.V. Ramasamy (Periyar)",
+    "Narayana Guru",
+    "B.R. Ambedkar"
+   ],
+   "answer": 1,
+   "explanation": "Periyar launched it in Tamil Nadu to fight caste hierarchy and promote rationalism.",
+   "source": {
+    "name": "NCERT Class 8, Our Pasts III, Women, Caste and Reform",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-014",
+   "subject": "History",
+   "topic": "Raja Ram Mohan Roy",
+   "cluster": "Modern India & freedom struggle",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements about Raja Ram Mohan Roy:\n1. He founded the Brahmo Sabha in 1828.\n2. He campaigned for the abolition of sati, which was banned in 1829.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Both are correct; Lord William Bentinck banned sati by Regulation XVII of 1829.",
+   "source": {
+    "name": "NCERT Class 8, Our Pasts III, Women, Caste and Reform",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-015",
+   "subject": "History",
+   "topic": "Charter Act 1833",
+   "cluster": "Modern India & freedom struggle",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "Which Act made the Governor-General of Bengal the Governor-General of India?",
+   "options": [
+    "Regulating Act, 1773",
+    "Pitt's India Act, 1784",
+    "Charter Act, 1833",
+    "Government of India Act, 1858"
+   ],
+   "answer": 2,
+   "explanation": "The Charter Act of 1833 created the post; Lord William Bentinck was the first holder.",
+   "source": {
+    "name": "M. Laxmikanth, Indian Polity, Historical Background",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "HIS-S-016",
+   "subject": "History",
+   "topic": "Congress sessions",
+   "cluster": "Modern India & freedom struggle",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "pairs",
+   "question": "Consider the following pairs:\nCongress session : Event\n1. Lucknow, 1916 : Congress-League pact\n2. Lahore, 1929 : Purna Swaraj resolution\n3. Karachi, 1931 : Resolution on Fundamental Rights\nHow many of the pairs given above are correctly matched?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "All three are correct.",
+   "source": {
+    "name": "Bipan Chandra, India's Struggle for Independence",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ART-S-001",
+   "subject": "Art & Culture",
+   "topic": "Temple styles",
+   "cluster": "Architecture, sculpture & painting",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "A curvilinear tower (shikhara) over the sanctum is typical of which temple style?",
+   "options": [
+    "Nagara",
+    "Dravida",
+    "Vesara",
+    "Hoysala"
+   ],
+   "answer": 0,
+   "explanation": "Nagara temples of north India have a curvilinear shikhara; Dravida temples have a stepped pyramidal vimana.",
+   "source": {
+    "name": "NCERT Class 11, An Introduction to Indian Art, Temple Architecture and Sculpture",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ART-S-002",
+   "subject": "Art & Culture",
+   "topic": "Rock-cut caves",
+   "cluster": "Architecture, sculpture & painting",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. The Ellora caves include Buddhist, Hindu and Jain caves.\n2. The Ajanta caves are mainly Buddhist.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Ellora has caves of all three traditions, while Ajanta's paintings and caves are Buddhist.",
+   "source": {
+    "name": "NCERT Class 11, An Introduction to Indian Art",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ART-S-003",
+   "subject": "Art & Culture",
+   "topic": "Classical dances",
+   "cluster": "Music, literature, religion & heritage lists",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Which of the following is NOT among the classical dance forms recognised by the Sangeet Natak Akademi?",
+   "options": [
+    "Sattriya",
+    "Mohiniyattam",
+    "Yakshagana",
+    "Manipuri"
+   ],
+   "answer": 2,
+   "explanation": "The Akademi lists Bharatanatyam, Kathak, Kathakali, Kuchipudi, Odissi, Sattriya, Manipuri and Mohiniyattam. Yakshagana is a traditional theatre form of coastal Karnataka.",
+   "source": {
+    "name": "Sangeet Natak Akademi",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ART-S-004",
+   "subject": "Art & Culture",
+   "topic": "Carnatic music",
+   "cluster": "Music, literature, religion & heritage lists",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "The 'Trinity' of Carnatic music consists of:",
+   "options": [
+    "Tyagaraja, Muthuswami Dikshitar and Syama Sastri",
+    "Purandaradasa, Tyagaraja and Annamacharya",
+    "Swati Tirunal, Tyagaraja and Kshetrayya",
+    "Muthuswami Dikshitar, Purandaradasa and Jayadeva"
+   ],
+   "answer": 0,
+   "explanation": "The three 18th-19th century composers from Thiruvarur are the Trinity.",
+   "source": {
+    "name": "CCRT, Indian classical music resources",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ART-S-005",
+   "subject": "Art & Culture",
+   "topic": "Moidams",
+   "cluster": "Architecture, sculpture & painting",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "The 'Moidams', inscribed as a UNESCO World Heritage Site in 2024, are the mound burial system of which dynasty?",
+   "options": [
+    "Ahom",
+    "Chutia",
+    "Koch",
+    "Kachari"
+   ],
+   "answer": 0,
+   "explanation": "The Moidams at Charaideo, Assam, are royal burial mounds of the Ahom dynasty, inscribed in July 2024.",
+   "source": {
+    "name": "UNESCO World Heritage List",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ART-S-006",
+   "subject": "Art & Culture",
+   "topic": "Sattriya",
+   "cluster": "Music, literature, religion & heritage lists",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Sattriya dance was introduced in Assam by:",
+   "options": [
+    "Srimanta Sankardeva",
+    "Chaitanya Mahaprabhu",
+    "Jayadeva",
+    "Lalan Fakir"
+   ],
+   "answer": 0,
+   "explanation": "Sankardeva developed it in the 15th-16th century in the Vaishnava monasteries (sattras).",
+   "source": {
+    "name": "Sangeet Natak Akademi",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCI-S-001",
+   "subject": "Science & Tech",
+   "topic": "Monoclonal antibodies",
+   "cluster": "Biotech & health",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Monoclonal antibodies are:",
+   "options": [
+    "Antibodies produced by many different B-cell clones",
+    "Identical antibodies produced by a single clone of cells",
+    "Synthetic chemical drugs that mimic antibodies",
+    "Vaccines made from weakened viruses"
+   ],
+   "answer": 1,
+   "explanation": "They come from one cell clone (often hybridoma cells) and all bind the same target.",
+   "source": {
+    "name": "NCERT Class 12, Biology, Human Health and Disease; Biotechnology and its Applications",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCI-S-002",
+   "subject": "Science & Tech",
+   "topic": "Viruses",
+   "cluster": "Biotech & health",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements about viruses:\n1. They can reproduce only inside living host cells.\n2. A virus contains both DNA and RNA as genetic material.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 0,
+   "explanation": "Viruses are obligate intracellular parasites and carry either DNA or RNA, never both.",
+   "source": {
+    "name": "NCERT Class 11, Biology, Biological Classification",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCI-S-003",
+   "subject": "Science & Tech",
+   "topic": "Quantum computing",
+   "cluster": "Emerging tech: AI, quantum, chips",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. A qubit can exist in a superposition of 0 and 1.\n2. Entanglement links the states of two or more qubits.\n3. Quantum computers will replace classical computers for all tasks.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 0,
+   "explanation": "Superposition and entanglement are the core ideas. Quantum computers speed up specific problems and are not general replacements.",
+   "source": {
+    "name": "Department of Science and Technology, National Quantum Mission overview",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCI-S-004",
+   "subject": "Science & Tech",
+   "topic": "GAGAN",
+   "cluster": "Space",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "GAGAN, developed by ISRO and the Airports Authority of India, is:",
+   "options": [
+    "An independent global navigation constellation",
+    "A satellite-based augmentation system that improves GPS accuracy",
+    "A weather satellite series",
+    "A deep-space tracking network"
+   ],
+   "answer": 1,
+   "explanation": "GAGAN is an SBAS that corrects GPS signals for aviation over the Indian region; NavIC is India's own regional navigation system.",
+   "source": {
+    "name": "ISRO, GAGAN programme page",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCI-S-005",
+   "subject": "Science & Tech",
+   "topic": "Large language models",
+   "cluster": "Emerging tech: AI, quantum, chips",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Large language models such as those behind modern chatbots are trained mainly to:",
+   "options": [
+    "Retrieve exact documents from a database",
+    "Predict the next token in a sequence of text",
+    "Follow fixed rules written by programmers",
+    "Translate only between two languages"
+   ],
+   "answer": 1,
+   "explanation": "They are neural networks (mostly transformers) trained to predict the next token on large text corpora.",
+   "source": {
+    "name": "Standard AI references; MeitY IndiaAI Mission material",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCI-S-006",
+   "subject": "Science & Tech",
+   "topic": "Hydrogen colours",
+   "cluster": "Energy, materials & basic science",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "pairs",
+   "question": "Consider the following pairs:\nType of hydrogen : Production\n1. Green : Electrolysis of water using renewable electricity\n2. Grey : Steam reforming of natural gas without carbon capture\n3. Blue : Steam reforming of natural gas with carbon capture\nHow many of the pairs given above are correctly matched?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "All three are the standard definitions used in India's National Green Hydrogen Mission material.",
+   "source": {
+    "name": "MNRE, National Green Hydrogen Mission",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCI-S-007",
+   "subject": "Science & Tech",
+   "topic": "Fuel cells",
+   "cluster": "Energy, materials & basic science",
+   "type": "static",
+   "difficulty": 1,
+   "rating": 1000,
+   "format": "single",
+   "question": "The main exhaust from a hydrogen fuel cell vehicle is:",
+   "options": [
+    "Carbon monoxide",
+    "Water vapour",
+    "Nitrogen dioxide",
+    "Methane"
+   ],
+   "answer": 1,
+   "explanation": "Hydrogen combines with oxygen to give electricity, heat and water.",
+   "source": {
+    "name": "MNRE / standard chemistry texts",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCI-S-008",
+   "subject": "Science & Tech",
+   "topic": "Missiles",
+   "cluster": "Defence tech",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. A cruise missile is powered for most of its flight and stays within the atmosphere.\n2. A ballistic missile is powered only in the initial phase and then follows a ballistic path.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Both are correct; BrahMos is a cruise missile and Agni a ballistic missile.",
+   "source": {
+    "name": "DRDO, missile programme pages",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCI-S-009",
+   "subject": "Science & Tech",
+   "topic": "CRISPR",
+   "cluster": "Biotech & health",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "In CRISPR-Cas9 gene editing, the Cas9 protein:",
+   "options": [
+    "Copies DNA into RNA",
+    "Cuts DNA at a site chosen by a guide RNA",
+    "Joins amino acids into proteins",
+    "Destroys all foreign RNA in a cell"
+   ],
+   "answer": 1,
+   "explanation": "A guide RNA leads Cas9 to a matching DNA sequence, where it makes a cut that can be repaired or edited.",
+   "source": {
+    "name": "Nobel Prize in Chemistry 2020 press release",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCI-S-010",
+   "subject": "Science & Tech",
+   "topic": "Battery materials",
+   "cluster": "Energy, materials & basic science",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Which of the following elements is NOT commonly used in the cathode of lithium-ion batteries?",
+   "options": [
+    "Cobalt",
+    "Nickel",
+    "Manganese",
+    "Lead"
+   ],
+   "answer": 3,
+   "explanation": "Common cathodes are NMC (nickel, manganese, cobalt), LCO and LFP (iron phosphate). Lead is used in lead-acid batteries.",
+   "source": {
+    "name": "Ministry of Mines, critical minerals report (2023)",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCI-S-011",
+   "subject": "Science & Tech",
+   "topic": "Blockchain",
+   "cluster": "Emerging tech: AI, quantum, chips",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements about blockchain:\n1. It is a distributed ledger shared across many nodes.\n2. Records once added are very hard to alter without the network detecting it.\n3. It always requires a central authority to validate transactions.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 0,
+   "explanation": "Blockchains rely on consensus among nodes rather than a central authority.",
+   "source": {
+    "name": "MeitY, National Strategy on Blockchain (2021)",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCI-S-012",
+   "subject": "Science & Tech",
+   "topic": "mRNA vaccines",
+   "cluster": "Biotech & health",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "mRNA vaccines work by:",
+   "options": [
+    "Injecting a weakened live virus",
+    "Giving cells instructions to make a viral protein that triggers an immune response",
+    "Changing the recipient's DNA",
+    "Supplying ready-made antibodies"
+   ],
+   "answer": 1,
+   "explanation": "The mRNA is translated into an antigen such as the spike protein and is broken down; it does not enter the nucleus or change DNA.",
+   "source": {
+    "name": "WHO explainer on mRNA vaccines",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCI-S-013",
+   "subject": "Science & Tech",
+   "topic": "Rare earths",
+   "cluster": "Energy, materials & basic science",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. Rare earth elements comprise the 15 lanthanides plus scandium and yttrium.\n2. Neodymium is used to make powerful permanent magnets for electric motors.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "There are 17 rare earth elements; NdFeB magnets are used in EV motors and wind turbines.",
+   "source": {
+    "name": "Ministry of Mines; Indian Rare Earths Ltd",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCI-S-014",
+   "subject": "Science & Tech",
+   "topic": "Stealth",
+   "cluster": "Defence tech",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Stealth aircraft reduce their detection by radar mainly through:",
+   "options": [
+    "Flying at supersonic speed",
+    "Special shaping and radar-absorbent materials that reduce radar cross-section",
+    "Using larger engines",
+    "Flying only at night"
+   ],
+   "answer": 1,
+   "explanation": "Angled surfaces deflect radar waves away and coatings absorb them, shrinking the radar cross-section.",
+   "source": {
+    "name": "DRDO / standard defence technology references",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "IR-S-001",
+   "subject": "International Relations",
+   "topic": "BIMSTEC",
+   "cluster": "Groupings & institutions",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Which of the following countries is NOT a member of BIMSTEC?",
+   "options": [
+    "Bhutan",
+    "Thailand",
+    "Maldives",
+    "Myanmar"
+   ],
+   "answer": 2,
+   "explanation": "BIMSTEC has seven members: Bangladesh, Bhutan, India, Myanmar, Nepal, Sri Lanka and Thailand. Its secretariat is in Dhaka.",
+   "source": {
+    "name": "BIMSTEC Secretariat",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "IR-S-002",
+   "subject": "International Relations",
+   "topic": "INSTC",
+   "cluster": "Places & events in news",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "The International North-South Transport Corridor was originally agreed in 2000 by:",
+   "options": [
+    "India, Iran and Russia",
+    "India, Afghanistan and Iran",
+    "India, Russia and Kazakhstan",
+    "India, Iran and Turkey"
+   ],
+   "answer": 0,
+   "explanation": "The INSTC is a multimodal route linking India via Iran to Russia and Europe; others joined later.",
+   "source": {
+    "name": "Ministry of External Affairs",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "IR-S-003",
+   "subject": "International Relations",
+   "topic": "INTERPOL notices",
+   "cluster": "Groupings & institutions",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "pairs",
+   "question": "Consider the following pairs:\nINTERPOL notice : Purpose\n1. Red : Locate and provisionally arrest a person for extradition\n2. Yellow : Locate a missing person\n3. Black : Seek information on unidentified bodies\nHow many of the pairs given above are correctly matched?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "All three are correct per INTERPOL's notice system.",
+   "source": {
+    "name": "INTERPOL, Notices",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "IR-S-004",
+   "subject": "International Relations",
+   "topic": "World Bank Group",
+   "cluster": "Groupings & institutions",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. IBRD lends mainly to middle-income and creditworthy low-income countries.\n2. IDA provides concessional loans and grants to the poorest countries.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Both are arms of the World Bank Group with different borrower profiles.",
+   "source": {
+    "name": "World Bank Group",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "IR-S-005",
+   "subject": "International Relations",
+   "topic": "NATO",
+   "cluster": "Groupings & institutions",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Which country became the 32nd member of NATO in 2024?",
+   "options": [
+    "Finland",
+    "Sweden",
+    "Ukraine",
+    "Austria"
+   ],
+   "answer": 1,
+   "explanation": "Finland joined in April 2023 and Sweden in March 2024.",
+   "source": {
+    "name": "NATO, member countries page",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "IR-S-006",
+   "subject": "International Relations",
+   "topic": "G20",
+   "cluster": "Groupings & institutions",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "The African Union became a permanent member of the G20 at which summit?",
+   "options": [
+    "Bali, 2022",
+    "New Delhi, 2023",
+    "Rio de Janeiro, 2024",
+    "Johannesburg, 2025"
+   ],
+   "answer": 1,
+   "explanation": "The AU was admitted at the New Delhi summit in September 2023 under India's presidency.",
+   "source": {
+    "name": "New Delhi Leaders' Declaration, September 2023",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCH-S-001",
+   "subject": "Schemes & Govt bodies",
+   "topic": "PM Surya Ghar",
+   "cluster": "Govt schemes",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "PM Surya Ghar: Muft Bijli Yojana aims to:",
+   "options": [
+    "Provide LPG connections to poor households",
+    "Install rooftop solar to give up to 300 units of free electricity a month to one crore households",
+    "Set up solar parks in every district",
+    "Electrify all villages by 2026"
+   ],
+   "answer": 1,
+   "explanation": "Launched in February 2024, it subsidises rooftop solar for one crore households.",
+   "source": {
+    "name": "MNRE, PM Surya Ghar portal",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCH-S-002",
+   "subject": "Schemes & Govt bodies",
+   "topic": "Kavach",
+   "cluster": "Govt schemes",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "Kavach, being deployed by Indian Railways, is:",
+   "options": [
+    "A cyber-security system for ticket booking",
+    "An indigenous automatic train protection system",
+    "A fire detection system for coaches",
+    "A track-laying machine"
+   ],
+   "answer": 1,
+   "explanation": "Developed by RDSO, Kavach applies brakes automatically to prevent collisions and signal violations.",
+   "source": {
+    "name": "Ministry of Railways, PIB releases on Kavach",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "SCH-S-003",
+   "subject": "Schemes & Govt bodies",
+   "topic": "Rashtriya Gokul Mission",
+   "cluster": "Govt schemes",
+   "type": "static",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "single",
+   "question": "The Rashtriya Gokul Mission is mainly aimed at:",
+   "options": [
+    "Fodder production",
+    "Development and conservation of indigenous bovine breeds",
+    "Fisheries infrastructure",
+    "Poultry vaccination"
+   ],
+   "answer": 1,
+   "explanation": "Launched in 2014, it focuses on indigenous cattle and buffalo breeds and their productivity.",
+   "source": {
+    "name": "Department of Animal Husbandry and Dairying",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "MSC-S-001",
+   "subject": "Misc & Security",
+   "topic": "Zero FIR",
+   "cluster": "Security, awards, sports, misc",
+   "type": "static",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "Under the Bharatiya Nagarik Suraksha Sanhita, 2023, a 'Zero FIR' means:",
+   "options": [
+    "An FIR that cannot be investigated",
+    "An FIR registered at any police station regardless of where the offence occurred",
+    "An FIR filed only online",
+    "An FIR closed without investigation"
+   ],
+   "answer": 1,
+   "explanation": "Section 173 of the BNSS lets information be recorded irrespective of the area where the offence was committed; the case is then transferred.",
+   "source": {
+    "name": "Bharatiya Nagarik Suraksha Sanhita, 2023, Section 173",
+    "url": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ECO-C-018",
+   "subject": "Economy",
+   "topic": "RBI policy December 2026",
+   "cluster": "Banking, RBI & monetary",
+   "type": "current",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "With reference to the RBI's monetary policy announced on 4 December 2026, consider the following statements:\n1. The repo rate was raised by 50 basis points to 6.00 per cent.\n2. The Standing Deposit Facility rate now stands at 5.75 per cent and the Marginal Standing Facility rate at 6.25 per cent.\n3. The Monetary Policy Committee changed its stance to 'neutral'.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 0,
+   "explanation": "The MPC hiked the repo rate by 50 bps to 6.00 per cent and retained the 'calibrated tightening' stance. The SDF is 5.75 per cent and the MSF and Bank Rate 6.25 per cent.",
+   "source": {
+    "name": "RBI press release, Monetary Policy Statement 2026-27",
+    "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+    "date": "2026-12-04"
+   },
+   "event_date": "2026-12-04",
+   "verified_on": "2026-12-13"
+  },
+  {
+   "id": "ECO-C-019",
+   "subject": "Economy",
+   "topic": "RBI projections December 2026",
+   "cluster": "Banking, RBI & monetary",
+   "type": "current",
+   "difficulty": 4,
+   "rating": 1600,
+   "format": "single",
+   "question": "In its December 2026 policy, the RBI projected CPI inflation for 2026-27 at:",
+   "options": [
+    "4.0 per cent",
+    "4.8 per cent",
+    "5.3 per cent",
+    "6.3 per cent"
+   ],
+   "answer": 2,
+   "explanation": "The RBI projected 5.3 per cent CPI inflation for 2026-27 (Q3 at 6.3 per cent) and 7.5 per cent real GDP growth.",
+   "source": {
+    "name": "RBI press release, Monetary Policy Statement 2026-27",
+    "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+    "date": "2026-12-04"
+   },
+   "event_date": "2026-12-04",
+   "verified_on": "2026-12-13"
+  },
+  {
+   "id": "ECO-C-020",
+   "subject": "Economy",
+   "topic": "Union Budget 2026-27",
+   "cluster": "Fiscal policy & budget",
+   "type": "current",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements about the Union Budget 2026-27:\n1. The fiscal deficit is budgeted at 4.3 per cent of GDP.\n2. The government's new fiscal anchor is to bring outstanding liabilities to around 50 per cent (plus or minus 1) of GDP by March 2031.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "PRS Legislative Research's budget analysis records a 4.3 per cent fiscal deficit target (4.4 per cent revised for 2025-26) and the debt anchor of 50 plus or minus 1 per cent by March 2031.",
+   "source": {
+    "name": "PRS Legislative Research, Union Budget Analysis 2026-27",
+    "url": "https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf",
+    "date": "2026-02-01"
+   },
+   "event_date": "2026-02-01",
+   "verified_on": "2026-12-13"
+  },
+  {
+   "id": "ECO-C-021",
+   "subject": "Economy",
+   "topic": "16th Finance Commission",
+   "cluster": "Fiscal policy & budget",
+   "type": "current",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "What share of the divisible pool of central taxes did the 16th Finance Commission recommend for the States, as reported with the Union Budget 2026-27?",
+   "options": [
+    "32 per cent",
+    "41 per cent",
+    "42 per cent",
+    "45 per cent"
+   ],
+   "answer": 1,
+   "explanation": "PRS reports the 16th FC recommended 41 per cent, the same as the 15th FC.",
+   "source": {
+    "name": "PRS Legislative Research, Union Budget Analysis 2026-27",
+    "url": "https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf",
+    "date": "2026-02-01"
+   },
+   "event_date": "2026-02-01",
+   "verified_on": "2026-12-13"
+  },
+  {
+   "id": "ECO-C-022",
+   "subject": "Economy",
+   "topic": "Rare earth corridors",
+   "cluster": "Industry, trade & resources",
+   "type": "current",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "The Union Budget 2026-27 announced dedicated rare earth corridors in which group of States?",
+   "options": [
+    "Odisha, Kerala, Andhra Pradesh and Tamil Nadu",
+    "Jharkhand, Odisha, Chhattisgarh and West Bengal",
+    "Gujarat, Rajasthan, Maharashtra and Karnataka",
+    "Assam, Meghalaya, Odisha and Kerala"
+   ],
+   "answer": 0,
+   "explanation": "The corridors are in coastal States with monazite-bearing beach sands: Odisha, Kerala, Andhra Pradesh and Tamil Nadu.",
+   "source": {
+    "name": "PRS Legislative Research, Union Budget Analysis 2026-27",
+    "url": "https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf",
+    "date": "2026-02-01"
+   },
+   "event_date": "2026-02-01",
+   "verified_on": "2026-12-13"
+  },
+  {
+   "id": "ECO-C-023",
+   "subject": "Economy",
+   "topic": "Biopharma SHAKTI",
+   "cluster": "Industry, trade & resources",
+   "type": "current",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "single",
+   "question": "'Biopharma SHAKTI', announced in the Union Budget 2026-27, has an outlay of:",
+   "options": [
+    "Rs 1,000 crore over three years",
+    "Rs 10,000 crore over five years",
+    "Rs 20,000 crore over five years",
+    "Rs 40,000 crore over six years"
+   ],
+   "answer": 1,
+   "explanation": "PRS lists Biopharma SHAKTI at Rs 10,000 crore over five years. Rs 20,000 crore over five years is the carbon capture (CCUS) allocation.",
+   "source": {
+    "name": "PRS Legislative Research, Union Budget Analysis 2026-27",
+    "url": "https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf",
+    "date": "2026-02-01"
+   },
+   "event_date": "2026-02-01",
+   "verified_on": "2026-12-13"
+  },
+  {
+   "id": "ECO-C-024",
+   "subject": "Economy",
+   "topic": "GST 2.0",
+   "cluster": "Fiscal policy & budget",
+   "type": "current",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements about the GST rate changes approved by the 56th GST Council meeting:\n1. Most goods now fall in two slabs of 5 per cent and 18 per cent.\n2. A special rate of 40 per cent applies to items such as tobacco products, aerated drinks and large cars.\n3. The new rates took effect on 1 April 2026.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 0,
+   "explanation": "The Council met on 3 September 2025 and the new rates took effect on 22 September 2025.",
+   "source": {
+    "name": "Business Standard, report on 56th GST Council meeting",
+    "url": "https://www.business-standard.com/economy/news/gst-council-adopts-two-rate-structure-with-exemptions-125090301624_1.html",
+    "date": "2025-09-03"
+   },
+   "event_date": "2025-09-22",
+   "verified_on": "2026-12-13"
+  },
+  {
+   "id": "ECO-C-025",
+   "subject": "Economy",
+   "topic": "Labour codes",
+   "cluster": "Development & misc economy",
+   "type": "current",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. The four labour codes came into effect on 21 November 2025.\n2. Under them, fixed-term employees become eligible for gratuity after one year of service.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "The Code on Wages, Industrial Relations Code, Code on Social Security and OSH Code took effect on 21 November 2025; gratuity after one year for fixed-term staff is one of the changes.",
+   "source": {
+    "name": "All India Radio News (newsonair.gov.in)",
+    "url": "https://www.newsonair.gov.in/government-implements-four-new-labour-codes/",
+    "date": "2025-11-21"
+   },
+   "event_date": "2025-11-21",
+   "verified_on": "2026-12-13"
+  },
+  {
+   "id": "ENV-C-014",
+   "subject": "Environment",
+   "topic": "COP31 Antalya",
+   "cluster": "Climate change & frameworks",
+   "type": "current",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "statements",
+   "question": "With reference to COP31 (November 2026), consider the following statements:\n1. It was held in Antalya, Türkiye, with Australia serving as 'president of negotiations'.\n2. The pre-COP meeting was held in Fiji.\n3. COP32 will be held in Ethiopia in 2027.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 3,
+   "explanation": "Türkiye held the COP31 presidency and Australia led the negotiations. Pre-COP was in Fiji on 5-8 October 2026, and COP32 goes to Ethiopia in November 2027.",
+   "source": {
+    "name": "UNFCCC press release; Carbon Brief, COP31 key outcomes",
+    "url": "https://unfccc.int/node/665908",
+    "date": "2026-11-23"
+   },
+   "event_date": "2026-11-22",
+   "verified_on": "2026-12-13"
+  },
+  {
+   "id": "ENV-C-015",
+   "subject": "Environment",
+   "topic": "COP31 outcomes",
+   "cluster": "Climate change & frameworks",
+   "type": "current",
+   "difficulty": 4,
+   "rating": 1600,
+   "format": "statements",
+   "question": "Consider the following statements about the outcomes of COP31:\n1. The second global stocktake under the Paris Agreement was launched and will conclude at COP33 in 2028.\n2. Parties adopted the Presidency's 'cover decision' by consensus.\n3. Parties agreed to operationalise a just transition mechanism in phases, with adoption expected at COP32.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 2,
+   "explanation": "UNFCCC says COP31 was unable to agree the Presidency-led decision. GST2 launched and ends at COP33 (November 2028), and the just transition mechanism is to be adopted at COP32.",
+   "source": {
+    "name": "UNFCCC press release on COP31",
+    "url": "https://unfccc.int/node/665908",
+    "date": "2026-11-23"
+   },
+   "event_date": "2026-11-22",
+   "verified_on": "2026-12-13"
+  },
+  {
+   "id": "SCI-C-015",
+   "subject": "Science & Tech",
+   "topic": "Nobel Prizes 2026",
+   "cluster": "Biotech & health",
+   "type": "current",
+   "difficulty": 3,
+   "rating": 1400,
+   "format": "pairs",
+   "question": "Consider the following pairs:\n2026 Nobel Prize : Awarded for\n1. Physiology or Medicine : Light-gated ion channels and optogenetics\n2. Physics : Contributions to the IceCube Neutrino Observatory and high-energy astrophysical neutrinos\n3. Economic Sciences : Microeconomic foundations of macroeconomic stabilisation\nHow many of the pairs given above are correctly matched?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "All three match the motivations listed by the Nobel Foundation for 2026.",
+   "source": {
+    "name": "Nobel Foundation, All Nobel Prizes",
+    "url": "https://www.nobelprize.org/prizes/info/all-nobel-prizes/",
+    "date": "2026-10-13"
+   },
+   "event_date": "2026-10",
+   "verified_on": "2026-12-13"
+  },
+  {
+   "id": "ENV-C-016",
+   "subject": "Environment",
+   "topic": "Ramsar sites 2026",
+   "cluster": "Protected areas & conventions",
+   "type": "current",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements:\n1. With the addition of Sukhna Lake and Sauj Jheel in October 2026, India has 103 Ramsar sites.\n2. Sukhna Lake is in Chandigarh and Sauj Jheel is in Uttar Pradesh.\nWhich of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answer": 2,
+   "explanation": "Environment Minister Bhupender Yadav announced the two sites, taking India's tally to 103.",
+   "source": {
+    "name": "All India Radio News (newsonair.gov.in)",
+    "url": "https://newsonair.gov.in/with-inclusion-of-sukhna-lake-and-sauj-jheel-indias-ramsar-tally-reaches-103/",
+    "date": "2026-10-15"
+   },
+   "event_date": "2026-10-15",
+   "verified_on": "2026-12-13"
+  },
+  {
+   "id": "IR-C-007",
+   "subject": "International Relations",
+   "topic": "BRICS 2026",
+   "cluster": "Groupings & institutions",
+   "type": "current",
+   "difficulty": 2,
+   "rating": 1200,
+   "format": "statements",
+   "question": "Consider the following statements about the BRICS Summit hosted by India in 2026:\n1. The New Delhi Declaration was adopted on the first day of the summit at Bharat Mandapam.\n2. India's chairship priorities were resilience, innovation, cooperation and sustainability.\n3. The year marked 20 years of the BRICS grouping.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 3,
+   "explanation": "All three are reported by All India Radio on 12 September 2026. Note that the priorities spell out B-R-I-C-S: Building for Resilience, Innovation, Cooperation and Sustainability.",
+   "source": {
+    "name": "All India Radio News (newsonair.gov.in)",
+    "url": "https://newsonair.gov.in/brics-nations-unanimously-adopted-new-delhi-declaration-on-1st-day-of-brics-summit-2026/",
+    "date": "2026-09-12"
+   },
+   "event_date": "2026-09-12",
+   "verified_on": "2026-12-13"
+  },
+  {
+   "id": "IR-C-008",
+   "subject": "International Relations",
+   "topic": "BRICS proposals 2026",
+   "cluster": "Groupings & institutions",
+   "type": "current",
+   "difficulty": 4,
+   "rating": 1600,
+   "format": "single",
+   "question": "At the 2026 BRICS Summit, India proposed a 'Continuity and Implementation Mechanism' to be run through:",
+   "options": [
+    "The New Development Bank",
+    "The BRICS Troika",
+    "A permanent secretariat in New Delhi",
+    "The UN Economic and Social Council"
+   ],
+   "answer": 1,
+   "explanation": "The idea is that initiatives carry over despite the annual rotation of the chair, managed through the Troika of past, present and next chairs.",
+   "source": {
+    "name": "All India Radio News (newsonair.gov.in)",
+    "url": "https://newsonair.gov.in/brics-nations-unanimously-adopted-new-delhi-declaration-on-1st-day-of-brics-summit-2026/",
+    "date": "2026-09-12"
+   },
+   "event_date": "2026-09-12",
+   "verified_on": "2026-12-13"
+  },
+  {
+   "id": "MSC-C-002",
+   "subject": "Misc & Security",
+   "topic": "T20 World Cup 2026",
+   "cluster": "Security, awards, sports, misc",
+   "type": "current",
+   "difficulty": 1,
+   "rating": 1000,
+   "format": "statements",
+   "question": "Consider the following statements about the ICC Men's T20 World Cup 2026:\n1. India beat New Zealand in the final at Ahmedabad.\n2. India became the first team to win the Men's T20 World Cup three times.\n3. India became the first team to win the title on home soil.\nWhich of the statements given above are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 3,
+   "explanation": "India won by 96 runs on 8 March 2026 at the Narendra Modi Stadium; BCCI notes it was also the first title defence. Sanju Samson was Player of the Tournament.",
+   "source": {
+    "name": "BCCI news release",
+    "url": "https://www.bcci.tv/news/article/sumptuous-india-script-history-with-third-icc-men-s-t20-world-cup-title-win",
+    "date": "2026-03-08"
+   },
+   "event_date": "2026-03-08",
+   "verified_on": "2026-12-13"
+  }
+ ]
+}

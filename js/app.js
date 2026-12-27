@@ -1,0 +1,505 @@
+import { createStore } from './store.js';
+import { START_RATING, qRating, delta as eloDelta, title } from './elo.js';
+import { getDayPlan as planFor, daysBetween, addDays, PRELIMS, MAINS, SUBJECTS, OPTIONALS } from './plan.js';
+import { loadQuestions, pickRound } from './questions.js';
+
+const DEFAULTS = {
+  mode: 'local', timezone: 'Asia/Kolkata', householdId: 'home',
+  players: [{ id: 'akhil', name: 'Akhil', email: '', optional: 'sociology' }, { id: 'abhini', name: 'Abhini', email: '', optional: 'history' }],
+  firebase: {},
+};
+const BOX_DAYS = [1, 3, 7, 21, 60];           // CA card spaced repetition
+const ME_KEY = 'upsc-game-v1:me';
+
+let CFG, store;
+const S = {
+  view: 'today', me: null, players: {}, todos: [], cards: [],
+  qs: [], qsrc: '', round: null, review: null, timer: null, showDone: false, armed: null,
+};
+
+const $ = sel => document.querySelector(sel);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: CFG.timezone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const nameOf = id => (CFG.players.find(p => p.id === id) || { name: id }).name;
+const me = () => S.players[S.me];
+const other = () => CFG.players.find(p => p.id !== S.me)?.id;
+const fmtDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+// Optional: the player's in-app choice, else config, else sociology.
+const optionalOf = id => S.players[id]?.optional || CFG.players.find(p => p.id === id)?.optional || 'sociology';
+const getDayPlan = (d, id = S.me) => planFor(d, optionalOf(id));
+const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
+
+function freshPlayer(id) {
+  return {
+    id, name: nameOf(id), rating: START_RATING, games: 0, correct: 0,
+    history: [], recent: [], mistakes: [], subjects: {}, days: {}, cardBoxes: {},
+    streak: { current: 0, best: 0, last: null, freezes: 0 },
+  };
+}
+const withDefaults = (id, data) => ({ ...freshPlayer(id), ...(data || {}), streak: { ...freshPlayer(id).streak, ...(data?.streak || {}) } });
+const dayRec = (p, d) => (p.days[d] ||= { blocks: {}, q: 0, c: 0, delta: 0 });
+const save = () => store.savePlayer(S.me, me()).catch(e => toast('Save failed: ' + e.message));
+
+// ---------- streak ----------
+function markStreak(p, d) {
+  const s = p.streak;
+  dayRec(p, d).done = true;
+  if (s.last === d) return;
+  if (!s.last) s.current = 1;
+  else {
+    const gap = daysBetween(s.last, d) - 1;      // missed days
+    if (gap <= 0) s.current += 1;
+    else if (gap <= s.freezes) { s.freezes -= gap; s.current += 1; }
+    else s.current = 1;
+  }
+  s.last = d;
+  s.best = Math.max(s.best, s.current);
+  if (s.current % 7 === 0) s.freezes = Math.min(2, s.freezes + 1);
+}
+function shownStreak(p, d) {
+  const s = p.streak;
+  if (!s.last) return 0;
+  const gap = daysBetween(s.last, d) - 1;
+  return gap <= 0 || gap <= s.freezes ? s.current : 0;
+}
+function checkDayComplete(p, d) {
+  const plan = getDayPlan(d, p.id);
+  const rec = dayRec(p, d);
+  if (plan.blocks.length && plan.blocks.every(b => rec.blocks[b.id])) markStreak(p, d);
+}
+
+// ---------- boot ----------
+async function loadConfig() {
+  let c = {};
+  try { c = (await import('../config.js')).default; } catch { /* no config: demo mode */ }
+  return { ...DEFAULTS, ...c, players: c.players?.length === 2 ? c.players : DEFAULTS.players };
+}
+
+async function boot() {
+  CFG = await loadConfig();
+  try { store = await createStore(CFG); }
+  catch (e) { console.error(e); CFG.mode = 'local'; store = await createStore(CFG); toast('Firebase failed to load. Running on this device only.'); }
+
+  if (store.mode === 'firebase') {
+    if (!store.user) return renderGate('signin');
+    const mine = CFG.players.find(p => p.email && p.email.toLowerCase() === (store.user.email || '').toLowerCase());
+    if (!mine) return renderGate('denied');
+    S.me = mine.id;
+  } else {
+    try { S.me = localStorage.getItem(ME_KEY); } catch { /* blocked */ }
+    S.me ||= CFG.players[0].id;
+    if (!CFG.players.some(p => p.id === S.me)) S.me = CFG.players[0].id;
+  }
+
+  const { source, questions } = await loadQuestions();
+  S.qs = questions; S.qsrc = source;
+
+  for (const p of CFG.players) {
+    store.subscribePlayer(p.id, data => { S.players[p.id] = withDefaults(p.id, data); render(); });
+  }
+  store.todos.subscribe(items => { S.todos = items; render(); });
+  store.cards.subscribe(items => { S.cards = items; render(); });
+
+  document.body.addEventListener('click', onClick);
+  document.body.addEventListener('submit', onSubmit);
+  window.addEventListener('hashchange', () => { S.view = location.hash.slice(1) || 'today'; render(); });
+  S.view = location.hash.slice(1) || 'today';
+  setInterval(tick, 1000);
+  render();
+}
+
+function renderGate(kind) {
+  $('#main').innerHTML = kind === 'signin'
+    ? `<section class="card gate"><h2>UPSC 2027</h2><p>Sign in with the Google account listed in config.js.</p>
+       <button class="btn primary" data-act="signin">Sign in with Google</button></section>`
+    : `<section class="card gate"><h2>Not on the list</h2><p>${esc(store.user.email)} isn't one of the two players in config.js.</p>
+       <button class="btn" data-act="signout">Sign out</button></section>`;
+  $('#nav').hidden = true;
+  document.body.addEventListener('click', onClick);
+}
+
+// ---------- render ----------
+function render() {
+  if (!S.me || !me() || !CFG.players.every(p => S.players[p.id])) return;
+  // keep what's being typed when the partner's data arrives
+  const keep = {};
+  document.querySelectorAll('[data-keep]').forEach(el => { keep[el.name] = el.value; });
+  const focused = document.activeElement?.name;
+
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + S.view));
+  $('#nav').hidden = false;
+  const views = { today: viewToday, play: viewPlay, revise: viewRevise, board: viewBoard, stats: viewStats };
+  $('#main').innerHTML = (views[S.view] || viewToday)() + footer();
+
+  document.querySelectorAll('[data-keep]').forEach(el => { if (keep[el.name] != null) el.value = keep[el.name]; });
+  if (focused) document.querySelector(`[name="${focused}"]`)?.focus();
+  tick();
+}
+
+function footer() {
+  const who = store.mode === 'local'
+    ? `<div class="row"><span>Playing as</span>${CFG.players.map(p => `<button class="chip ${p.id === S.me ? 'on' : ''}" data-act="switch" data-id="${p.id}">${esc(p.name)}</button>`).join('')}</div>
+       <p>Demo mode: data stays on this device. Set up Firebase (SETUP.md) to share between two phones.</p>`
+    : `<p>Signed in as ${esc(store.user.email)} · <a href="#" data-act="signout">Sign out</a></p>`;
+  const bank = S.qsrc.includes('sample') ? `Question bank: ${S.qs.length} sample questions. The full bank replaces it when data/questions.json is added.` : `Question bank: ${S.qs.length} questions.`;
+  return `<footer class="foot">${who}<p>${bank}</p></footer>`;
+}
+
+function playerCard(id, d) {
+  const p = S.players[id];
+  const plan = getDayPlan(d, id);
+  const rec = p.days[d] || { blocks: {} };
+  const done = plan.blocks.filter(b => rec.blocks[b.id]).length;
+  const st = shownStreak(p, d);
+  return `<div class="pcard ${id === S.me ? 'mine' : ''}">
+    <div class="pname">${esc(nameOf(id))}${id === S.me ? ' <small>you</small>' : ''}</div>
+    <div class="ptitle">Optional: ${esc((OPTIONALS[optionalOf(id)] || OPTIONALS.sociology).name)}</div>
+    <div class="rating">${p.rating}</div>
+    <div class="ptitle">${title(p.rating)}</div>
+    <div class="pmeta"><span title="Streak">🔥 ${st}</span>${p.streak.freezes ? `<span title="Streak freezes">❄ ${p.streak.freezes}</span>` : ''}<span>${done}/${plan.blocks.length} today</span></div>
+  </div>`;
+}
+
+function viewToday() {
+  const d = today();
+  const plan = getDayPlan(d);
+  const rec = dayRec(me(), d);
+  const toP = daysBetween(d, PRELIMS), toM = daysBetween(d, MAINS);
+  const total = plan.blocks.reduce((a, b) => a + b.minutes, 0);
+  const blocks = plan.blocks.map(b => blockRow(b, rec, plan)).join('');
+  return `
+  <section class="hero">
+    <div class="count"><b>${Math.max(0, toP)}</b> days to Prelims <span>·</span> <b>${Math.max(0, toM)}</b> to Mains</div>
+    <div class="phase">${esc(plan.phaseName)} · ${fmtDate(d)}</div>
+    <h1>${esc(plan.title)}</h1>
+  </section>
+  <section class="duo">${CFG.players.map(p => playerCard(p.id, d)).join('')}</section>
+  ${plan.warn ? `<p class="warn">Mains with an optional needs more than 2 hours a day. Plan for 4 after Prelims.</p>` : ''}
+  <section class="card"><div class="row between"><h2>Today</h2><span class="muted">${total} min</span></div>${blocks || '<p>Nothing scheduled.</p>'}</section>
+  ${upcomingTodos()}`;
+}
+
+function blockRow(b, rec, plan) {
+  const done = rec.blocks[b.id];
+  let action = '';
+  if (done) action = `<span class="ok">Done${b.kind === 'quiz' && rec.delta ? ' · ' + signed(rec.delta) : ''}${b.kind === 'mock' && rec.mock != null ? ' · ' + rec.mock : ''}</span>`;
+  else if (b.kind === 'quiz') action = `<button class="btn primary" data-act="daily">Start round</button>`;
+  else if (b.kind === 'mock') action = `<form class="inline" data-form="mock" data-id="${b.id}"><input name="mock" data-keep type="number" step="0.01" placeholder="Score /200" required><button class="btn">Save</button></form>`;
+  else {
+    const t = S.timer && S.timer.id === b.id;
+    action = `${b.minutes ? `<button class="btn" data-act="timer" data-id="${b.id}" data-min="${b.minutes}">${t ? (S.timer.running ? 'Pause' : 'Resume') : 'Start timer'}</button>` : ''}
+      ${b.kind === 'review' ? `<a class="btn" href="#revise">Open</a>` : ''}
+      <button class="btn" data-act="done" data-id="${b.id}">Done</button>`;
+  }
+  return `<div class="block ${done ? 'is-done' : ''}">
+    <div class="bhead"><b>${esc(b.label)}</b><span class="muted">${b.minutes ? b.minutes + ' min' : ''}${S.timer?.id === b.id ? ` · <span data-timer>--:--</span>` : ''}</span></div>
+    ${b.detail ? `<p class="muted">${esc(b.detail)}</p>` : ''}
+    <div class="bact">${action}</div>
+  </div>`;
+}
+
+function upcomingTodos() {
+  const open = S.todos.filter(t => !t.done && (t.who === S.me || t.who === 'both')).sort(byDue).slice(0, 4);
+  if (!open.length) return '';
+  return `<section class="card"><div class="row between"><h2>On the board for you</h2><a href="#board">All</a></div>${open.map(todoRow).join('')}</section>`;
+}
+
+// ---------- play ----------
+function viewPlay() {
+  const r = S.round;
+  if (!r) {
+    const p = me();
+    const plan = getDayPlan(today());
+    const focus = plan.focus ? SUBJECTS[plan.focus].name : null;
+    return `<section class="card"><h2>Play</h2>
+      <p class="muted">Your rating: <b>${p.rating}</b> (${title(p.rating)}). Right answers against harder questions move it more.</p>
+      <div class="stack">
+        <button class="btn primary" data-act="daily">${dayRec(p, today()).blocks.quiz ? 'Another rated round' : "Today's rated round"} (${plan.n || 15})</button>
+        ${focus ? `<button class="btn" data-act="practice" data-focus="${plan.focus}">${esc(focus)} round (10)</button>` : ''}
+        <button class="btn" data-act="mistakes" ${p.mistakes.length ? '' : 'disabled'}>Mistakes round (${p.mistakes.length})</button>
+      </div></section>`;
+  }
+  if (r.i >= r.qs.length) {
+    const got = r.results.filter(x => x.ok).length, sum = r.results.reduce((a, x) => a + x.d, 0);
+    return `<section class="card center"><h2>Round over</h2>
+      <div class="big">${got}/${r.qs.length}</div>
+      <p>Rating ${signed(sum)} → <b>${me().rating}</b> · ${title(me().rating)}</p>
+      <div class="stack"><button class="btn primary" data-act="endround">Back to today</button><button class="btn" data-act="replay">Play again</button></div></section>`;
+  }
+  const q = r.qs[r.i];
+  const picked = r.picked;
+  const opts = q.options.map((o, i) => {
+    let cls = '';
+    if (picked != null) cls = i === q.answer ? 'right' : i === picked ? 'wrong' : 'dim';
+    return `<button class="opt ${cls}" data-act="pick" data-i="${i}" ${picked != null ? 'disabled' : ''}><span>${String.fromCharCode(65 + i)}</span>${esc(o)}</button>`;
+  }).join('');
+  const last = r.results[r.results.length - 1];
+  return `<section class="card quiz">
+    <div class="row between muted"><span>${r.i + 1}/${r.qs.length} · ${esc(q.subject)}${q.year ? ' · ' + esc(q.year) : ''}</span><span>${me().rating} · Q ${qRating(q)}</span></div>
+    <p class="qtext">${esc(q.question).replace(/\n/g, '<br>')}</p>
+    <div class="opts">${opts}</div>
+    ${picked != null ? `<div class="after">
+      <span class="delta ${last.d >= 0 ? 'up' : 'down'}">${signed(last.d)}</span>
+      ${q.explanation ? `<p>${esc(q.explanation)}</p>` : ''}
+      ${q.source ? `<p class="muted">Source: ${esc(q.source)}</p>` : ''}
+      <button class="btn primary" data-act="next">${r.i + 1 < r.qs.length ? 'Next' : 'Finish'}</button></div>` : ''}
+    <button class="link" data-act="quit">Quit round</button>
+  </section>`;
+}
+
+function startRound(kind, focusKey) {
+  const p = me();
+  const plan = getDayPlan(today());
+  let qs;
+  if (kind === 'mistakes') qs = pickRound(S.qs, p, { n: Math.min(15, p.mistakes.length), onlyIds: p.mistakes });
+  else {
+    const fk = focusKey || plan.focus;
+    qs = pickRound(S.qs, p, { n: kind === 'practice' ? 10 : (plan.n || 15), focus: fk ? SUBJECTS[fk].match : null });
+  }
+  if (!qs.length) return toast('No questions available.');
+  S.round = { kind, focusKey, qs, i: 0, picked: null, results: [] };
+  S.view = 'play'; location.hash = 'play'; render();
+}
+
+function pick(i) {
+  const r = S.round, q = r.qs[r.i], p = me(), d = today();
+  if (r.picked != null) return;
+  r.picked = i;
+  const ok = i === q.answer;
+  const dl = eloDelta(p.rating, qRating(q), ok, p.games);
+  p.rating += dl; p.games += 1; if (ok) p.correct += 1;
+  const sub = (p.subjects[q.subject] ||= { n: 0, c: 0 }); sub.n += 1; if (ok) sub.c += 1;
+  p.recent = [...p.recent.filter(x => x !== q.id), q.id].slice(-400);
+  p.mistakes = ok ? p.mistakes.filter(x => x !== q.id) : [...p.mistakes.filter(x => x !== q.id), q.id].slice(-200);
+  const last = p.history[p.history.length - 1];
+  if (last && last.d === d) last.r = p.rating; else p.history = [...p.history, { d, r: p.rating }].slice(-400);
+  const rec = dayRec(p, d); rec.q += 1; if (ok) rec.c += 1; rec.delta += dl;
+  r.results.push({ id: q.id, ok, d: dl });
+  save(); render();
+}
+
+function nextQ() {
+  const r = S.round;
+  r.i += 1; r.picked = null;
+  if (r.i >= r.qs.length && r.kind !== 'mistakes') {
+    const p = me(), d = today(), rec = dayRec(p, d);
+    if (!rec.blocks.quiz) { rec.blocks.quiz = true; markStreak(p, d); }
+    save();
+  }
+  render();
+}
+
+// ---------- revise: CA cards ----------
+function dueCards() {
+  const d = today(), boxes = me().cardBoxes;
+  return S.cards.filter(c => { const b = boxes[c.id]; return !b || b.due <= d; });
+}
+
+function viewRevise() {
+  const rv = S.review;
+  if (rv) {
+    const c = rv.cards[rv.i];
+    if (!c) return `<section class="card center"><h2>Review done</h2><p>${rv.got}/${rv.cards.length} remembered.</p>
+      <div class="stack">${me().mistakes.length ? `<button class="btn primary" data-act="mistakes">Mistakes round (${me().mistakes.length})</button>` : ''}<button class="btn" data-act="endreview">Back</button></div></section>`;
+    return `<section class="card flash"><div class="muted">${rv.i + 1}/${rv.cards.length} · ${esc(c.subject || 'Current affairs')} · added by ${esc(nameOf(c.addedBy))}</div>
+      <p class="qtext">${esc(c.front)}</p>
+      ${rv.show ? `<p class="answer">${esc(c.back)}</p>
+        <div class="row"><button class="btn" data-act="card" data-ok="0">Missed</button><button class="btn primary" data-act="card" data-ok="1">Got it</button></div>`
+      : `<button class="btn primary" data-act="show">Show answer</button>`}
+      <button class="link" data-act="endreview">Stop</button></section>`;
+  }
+  const due = dueCards();
+  const subjOpts = Object.entries(SUBJECTS).map(([k, s]) => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+  const recent = [...S.cards].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 15);
+  return `<section class="card"><div class="row between"><h2>CA cards</h2><span class="muted">${S.cards.length} shared</span></div>
+    <button class="btn primary wide" data-act="review" ${due.length ? '' : 'disabled'}>Review ${due.length} due</button>
+    <p class="muted">Cards come back after 1, 3, 7, 21 and 60 days. A miss sends a card back to day 1. Each of you has your own schedule.</p></section>
+  <section class="card"><h2>Add a card</h2>
+    <form data-form="card" class="stack">
+      <input name="front" data-keep maxlength="300" placeholder="Prompt, e.g. Which body publishes the Global Gender Gap Report?" required>
+      <input name="back" data-keep maxlength="300" placeholder="Answer, e.g. World Economic Forum" required>
+      <select name="subject" data-keep><option value="Current affairs">Current affairs</option>${subjOpts}</select>
+      <button class="btn">Add for both of us</button>
+    </form></section>
+  ${recent.length ? `<section class="card"><h2>Recent</h2>${recent.map(c => `<div class="item"><div><b>${esc(c.front)}</b><br><span class="muted">${esc(c.back)} · ${esc(nameOf(c.addedBy))}</span></div>
+    ${c.addedBy === S.me ? delBtn('delcard', c.id) : ''}</div>`).join('')}</section>` : ''}`;
+}
+
+function gradeCard(ok) {
+  const rv = S.review, c = rv.cards[rv.i], p = me(), d = today();
+  const cur = p.cardBoxes[c.id]?.box ?? -1;
+  const box = ok ? Math.min(BOX_DAYS.length - 1, cur + 1) : 0;
+  p.cardBoxes[c.id] = { box, due: addDays(d, ok ? BOX_DAYS[box] : 1) };
+  if (ok) rv.got += 1;
+  rv.i += 1; rv.show = false;
+  if (rv.i >= rv.cards.length) { const rec = dayRec(p, d); if (getDayPlan(d).blocks.some(b => b.id === 'review')) { rec.blocks.review = true; checkDayComplete(p, d); } }
+  save(); render();
+}
+
+// ---------- board ----------
+const delBtn = (act, id) => S.armed === id
+  ? `<button class="btn danger" data-act="${act}" data-id="${id}">Delete</button>`
+  : `<button class="x" data-act="arm" data-id="${id}" aria-label="Delete">×</button>`;
+const byDue = (a, b) => (a.due || '9999').localeCompare(b.due || '9999') || (a.createdAt || 0) - (b.createdAt || 0);
+function todoRow(t) {
+  const late = t.due && !t.done && t.due < today();
+  return `<div class="item ${t.done ? 'is-done' : ''}">
+    <label class="check"><input type="checkbox" data-act="toggle" data-id="${t.id}" ${t.done ? 'checked' : ''}><span>${esc(t.text)}</span></label>
+    <span class="tmeta ${late ? 'late' : ''}">${t.who === 'both' ? 'Both' : esc(nameOf(t.who))}${t.due ? ' · ' + fmtDate(t.due) : ''}</span>
+    ${delBtn('deltodo', t.id)}</div>`;
+}
+function viewBoard() {
+  const open = S.todos.filter(t => !t.done).sort(byDue);
+  const done = S.todos.filter(t => t.done).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
+  return `<section class="card"><h2>Shared board</h2>
+    <form data-form="todo" class="stack">
+      <input name="text" data-keep maxlength="200" placeholder="e.g. Finish Laxmikanth ch. 7-9" required>
+      <div class="row">
+        <select name="who" data-keep>${CFG.players.map(p => `<option value="${p.id}" ${p.id === S.me ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}<option value="both">Both</option></select>
+        <input name="due" data-keep type="date">
+        <button class="btn primary">Add</button>
+      </div>
+    </form></section>
+  <section class="card"><h2>Open (${open.length})</h2>${open.map(todoRow).join('') || '<p class="muted">Nothing open.</p>'}</section>
+  <section class="card"><div class="row between"><h2>Done (${done.length})</h2>${done.length ? `<button class="link" data-act="showdone">${S.showDone ? 'Hide' : 'Show'}</button>` : ''}</div>
+    ${S.showDone ? done.slice(0, 30).map(todoRow).join('') : ''}</section>`;
+}
+
+// ---------- stats ----------
+function chart() {
+  const series = CFG.players.map(p => ({ id: p.id, pts: S.players[p.id].history }));
+  const all = series.flatMap(s => s.pts);
+  if (all.length < 2) return '<p class="muted">The chart starts after a couple of days of play.</p>';
+  const d0 = all.reduce((m, x) => x.d < m ? x.d : m, all[0].d), d1 = today();
+  const span = Math.max(1, daysBetween(d0, d1));
+  const rs = all.map(x => x.r).concat(START_RATING);
+  const lo = Math.min(...rs) - 30, hi = Math.max(...rs) + 30;
+  const W = 320, H = 140, pad = 4;
+  const X = d => pad + (W - 2 * pad) * daysBetween(d0, d) / span;
+  const Y = r => H - pad - (H - 2 * pad) * (r - lo) / (hi - lo);
+  const lines = series.map((s, i) => s.pts.length
+    ? `<polyline class="ln ln${i}" points="${[{ d: d0, r: START_RATING }, ...s.pts].map(x => `${X(x.d).toFixed(1)},${Y(x.r).toFixed(1)}`).join(' ')}"/>` : '').join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Rating history">
+    <line class="base" x1="0" x2="${W}" y1="${Y(START_RATING)}" y2="${Y(START_RATING)}"/>${lines}</svg>
+    <div class="legend">${series.map((s, i) => `<span class="lg${i}">${esc(nameOf(s.id))} ${S.players[s.id].rating}</span>`).join('')}<span class="muted">${fmtDate(d0)} – today</span></div>`;
+}
+function heat(p) {
+  const d = today(), cells = [];
+  const monday = addDays(d, -((daysBetween('2026-12-14', d) % 7 + 7) % 7));
+  const start = addDays(monday, -77);   // 12 columns of Mon..Sun
+  for (let i = 0; i < 84; i++) {
+    const day = addDays(start, i);
+    const rec = p.days[day];
+    const cls = day > d ? 'fut' : rec?.done ? 'h2' : rec && (rec.q || Object.keys(rec.blocks).length) ? 'h1' : '';
+    cells.push(`<i class="${cls}" title="${day}"></i>`);
+  }
+  return `<div class="heat">${cells.join('')}</div>`;
+}
+function viewStats() {
+  const p = me();
+  const acc = p.games ? Math.round(100 * p.correct / p.games) : 0;
+  const subs = Object.entries(p.subjects).sort((a, b) => b[1].n - a[1].n);
+  const mocks = Object.entries(p.days).filter(([, r]) => r.mock != null).sort().slice(-10);
+  return `<section class="card"><h2>Rating</h2>${chart()}</section>
+  <section class="card"><h2>${esc(nameOf(S.me))}</h2>
+    <div class="grid4"><div><b>${p.games}</b><span>answered</span></div><div><b>${acc}%</b><span>accuracy</span></div>
+    <div><b>${p.streak.best}</b><span>best streak</span></div><div><b>${p.streak.freezes}</b><span>freezes</span></div></div>
+    <p class="muted">A 7-day streak earns a freeze (max 2). A freeze covers one missed day.</p>
+    <h3>Last 12 weeks</h3>${heat(p)}
+    <h3>Optional subject</h3>
+    <div class="row">${Object.entries(OPTIONALS).map(([k, o]) => `<button class="chip ${optionalOf(S.me) === k ? 'on' : ''}" data-act="optional" data-id="${k}">${esc(o.name)}</button>`).join('')}</div>
+    <p class="muted">Sets the optional blocks in your plan. Each of you has your own.</p></section>
+  ${subs.length ? `<section class="card"><h2>By subject</h2><table class="tbl">${subs.map(([s, v]) => `<tr><td>${esc(s)}</td><td>${v.c}/${v.n}</td><td><div class="bar"><i style="width:${Math.round(100 * v.c / v.n)}%"></i></div></td></tr>`).join('')}</table></section>` : ''}
+  ${mocks.length ? `<section class="card"><h2>Mocks</h2><table class="tbl">${mocks.map(([d, r]) => `<tr><td>${fmtDate(d)}</td><td>${r.mock}</td></tr>`).join('')}</table></section>` : ''}`;
+}
+
+// ---------- events ----------
+async function onClick(e) {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act, id = el.dataset.id;
+  if (el.tagName === 'A') e.preventDefault();
+  const p = me(), d = S.me ? today() : null;
+  switch (act) {
+    case 'signin': return store.signIn().catch(err => toast(err.message));
+    case 'signout': return store.signOut();
+    case 'switch': try { localStorage.setItem(ME_KEY, id); } catch { /* blocked */ } S.me = id; S.round = null; S.review = null; S.timer = null; return render();
+    case 'daily': return startRound('daily');
+    case 'practice': return startRound('practice', el.dataset.focus);
+    case 'mistakes': S.review = null; return startRound('mistakes');
+    case 'replay': return startRound(S.round.kind, S.round.focusKey);
+    case 'pick': return pick(Number(el.dataset.i));
+    case 'next': return nextQ();
+    case 'quit': S.round = null; return render();
+    case 'endround': S.round = null; S.view = 'today'; location.hash = 'today'; return render();
+    case 'timer': {
+      if (S.timer?.id === id) {
+        const t = S.timer;
+        if (t.running) { t.left = t.end - Date.now(); t.running = false; } else { t.end = Date.now() + t.left; t.running = true; }
+      } else S.timer = { id, end: Date.now() + Number(el.dataset.min) * 60000, running: true, left: 0 };
+      return render();
+    }
+    case 'done': {
+      dayRec(p, d).blocks[id] = true;
+      if (S.timer?.id === id) S.timer = null;
+      checkDayComplete(p, d); save(); return render();
+    }
+    case 'review': S.review = { cards: dueCards().sort(() => Math.random() - 0.5).slice(0, 40), i: 0, show: false, got: 0 }; return render();
+    case 'show': S.review.show = true; return render();
+    case 'card': return gradeCard(el.dataset.ok === '1');
+    case 'endreview': S.review = null; return render();
+    case 'arm': S.armed = id; render(); setTimeout(() => { if (S.armed === id) { S.armed = null; render(); } }, 4000); return;
+    case 'delcard': S.armed = null; await store.cards.remove(id); return;
+    case 'toggle': {
+      const t = S.todos.find(x => x.id === id);
+      return store.todos.update(id, { done: !t.done, doneAt: t.done ? null : Date.now(), doneBy: t.done ? null : S.me });
+    }
+    case 'deltodo': S.armed = null; await store.todos.remove(id); return;
+    case 'optional': p.optional = id; save(); return render();
+    case 'showdone': S.showDone = !S.showDone; return render();
+  }
+}
+
+async function onSubmit(e) {
+  const f = e.target.closest('[data-form]');
+  if (!f) return;
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(f));
+  const p = me(), d = today();
+  try {
+    if (f.dataset.form === 'todo') {
+      await store.todos.add({ text: v.text.trim().slice(0, 200), who: v.who, due: v.due || null, done: false, addedBy: S.me, createdAt: Date.now() });
+    } else if (f.dataset.form === 'card') {
+      await store.cards.add({ front: v.front.trim().slice(0, 300), back: v.back.trim().slice(0, 300), subject: v.subject, addedBy: S.me, createdAt: Date.now(), date: d });
+      toast('Card added.');
+    } else if (f.dataset.form === 'mock') {
+      const rec = dayRec(p, d); rec.mock = Number(v.mock); rec.blocks[f.dataset.id] = true;
+      checkDayComplete(p, d); await save();
+    }
+    f.querySelectorAll('[data-keep]').forEach(el => { if (el.tagName === 'INPUT') el.value = ''; });
+    f.reset();
+    render();
+  } catch (err) { toast('Failed: ' + err.message); }
+}
+
+function tick() {
+  const el = document.querySelector('[data-timer]');
+  if (!S.timer) return;
+  const t = S.timer;
+  const left = Math.max(0, t.running ? t.end - Date.now() : t.left);
+  if (el) el.textContent = `${String(Math.floor(left / 60000)).padStart(2, '0')}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`;
+  if (t.running && left === 0) {
+    t.running = false; t.left = 0;
+    navigator.vibrate?.(400);
+    toast('Time. Mark the block done when you are.');
+  }
+}
+
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg; el.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 3000);
+}
+
+boot().catch(e => { console.error(e); $('#main').innerHTML = `<section class="card"><h2>Something broke</h2><p>${esc(e.message)}</p></section>`; });

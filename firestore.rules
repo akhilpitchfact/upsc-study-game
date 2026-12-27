@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Your two Google accounts (lowercase) -> player ids from config.js. Edit these two lines.
+    function players() {
+      return {
+        'akhil-google-email@example.com': 'akhil',
+        'abhini-google-email@example.com': 'abhini'
+      };
+    }
+
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in players();
+    }
+    function me() { return players().get(request.auth.token.email.lower(), ''); }
+    function shortText(field, max) {
+      return request.resource.data[field] is string && request.resource.data[field].size() <= max;
+    }
+
+    // Each of you writes only your own rating/streak doc; both can read both.
+    match /households/{hid}/players/{pid} {
+      allow read: if signedIn();
+      allow write: if signedIn() && pid == me();
+    }
+
+    // Shared to-do board.
+    match /households/{hid}/todos/{id} {
+      allow read, delete: if signedIn();
+      allow create, update: if signedIn() && shortText('text', 200);
+    }
+
+    // Shared CA cards. Only the person who added a card can delete it.
+    match /households/{hid}/cards/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.addedBy == me()
+        && shortText('front', 300) && shortText('back', 300);
+      allow update: if signedIn() && shortText('front', 300) && shortText('back', 300);
+      allow delete: if signedIn() && resource.data.addedBy == me();
+    }
+  }
+}
