@@ -788,7 +788,14 @@ function toast(msg) {
 let installEvt = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; render(); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js').catch(err => console.warn('sw', err));
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(err => console.warn('sw', err));
+  // A new version took over: reload once, unless a round, review or timer is running.
+  let hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) { hadController = true; return; }
+    if (S.round || S.review || S.timer) toast('Update ready. It loads next time you open the app.');
+    else location.reload();
+  });
 }
 const standalone = () => (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 function installHint() {
