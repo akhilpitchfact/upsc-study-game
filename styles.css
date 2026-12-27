@@ -93,7 +93,7 @@ a { color: var(--accent); }
 #ambient i:nth-child(1) { background: radial-gradient(circle, rgba(52, 211, 153, 0.55), transparent 60%); top: -35vmax; left: -20vmax; animation: drift1 38s ease-in-out infinite alternate; }
 #ambient i:nth-child(2) { background: radial-gradient(circle, rgba(139, 124, 246, 0.5), transparent 60%); top: -10vmax; right: -35vmax; animation: drift2 46s ease-in-out infinite alternate; }
 #ambient i:nth-child(3) { background: radial-gradient(circle, rgba(245, 199, 106, 0.28), transparent 60%); bottom: -45vmax; left: 10vmax; animation: drift3 52s ease-in-out infinite alternate; transition: opacity 1.2s ease; }
-@media (prefers-color-scheme: light) { #ambient i { opacity: 0.35; } }
+@media (prefers-color-scheme: light) { #ambient i { opacity: 0.6; } .hero .board { background-image: repeating-conic-gradient(rgba(13, 17, 23, 0.07) 0 25%, transparent 0 50%); } }
 @keyframes drift1 { to { transform: translate(18vmax, 12vmax) scale(1.1); } }
 @keyframes drift2 { to { transform: translate(-16vmax, 18vmax) scale(0.9); } }
 @keyframes drift3 { to { transform: translate(14vmax, -12vmax) scale(1.15); } }

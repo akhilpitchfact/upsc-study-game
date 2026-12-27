@@ -157,7 +157,7 @@ function render() {
   const TITLES = { play: 'Play', revise: 'Revise', board: 'Board', stats: 'Stats', exam: 'Exam' };
   const v = views[S.view] ? S.view : 'today';
   $('#main').innerHTML = v === 'today' ? viewToday()
-    : `<div class="wrap page"><h1 class="page-title">${TITLES[v]}</h1>${views[v]()}${footer()}</div>`;
+    : `<div class="wrap page"><h1 class="page-title">${TITLES[v]}</h1>${views[v]()}${(v === 'play' && S.round) || (v === 'revise' && S.review) ? '' : footer()}</div>`;
   const plan = getDayPlan(today()), rec = me().days[today()] || { blocks: {} };
   document.body.dataset.progress = plan.blocks.length && plan.blocks.every(b => rec.blocks[b.id]) ? 'done' : '';
 

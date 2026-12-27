@@ -1,5 +1,5 @@
 // Offline shell. Bump VERSION on every release so phones pick up the new files.
-const VERSION = 'upsc-2026-12-28a';
+const VERSION = 'upsc-2026-12-28b';
 const SHELL = ['./', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/app.js', 'js/store.js', 'js/plan.js', 'js/elo.js', 'js/questions.js',
   'data/questions.json', 'data/analysis.json', 'config.js',
