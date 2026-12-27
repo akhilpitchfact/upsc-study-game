@@ -80,6 +80,16 @@ async function boot() {
   try { store = await createStore(CFG); }
   catch (e) { console.error(e); CFG.mode = 'local'; store = await createStore(CFG); toast('Firebase failed to load. Running on this device only.'); }
 
+  if (store.mode === 'sheet') {
+    for (;;) {
+      if (!store.hasPasscode()) store.setPasscode(await askPasscode());
+      try { await store.connect(); break; }
+      catch (e) {
+        if (e.message === 'passcode') { askPasscode.wrong = true; continue; }
+        toast('Offline. Showing what this phone saved last.'); break;
+      }
+    }
+  }
   if (store.mode === 'firebase') {
     if (!store.user) return renderGate('signin');
     const mine = CFG.players.find(p => p.email && p.email.toLowerCase() === (store.user.email || '').toLowerCase());
@@ -107,6 +117,17 @@ async function boot() {
   S.view = location.hash.slice(1) || 'today';
   setInterval(tick, 1000);
   render();
+}
+
+function askPasscode() {
+  $('#nav').hidden = true;
+  $('#main').innerHTML = `<section class="card gate"><h2>UPSC 2027</h2>
+    <p>${askPasscode.wrong ? 'That passcode didn\'t work. Try again.' : 'Enter the passcode you set in the Google Sheet script.'}</p>
+    <form id="passform" class="stack"><input name="passcode" type="password" autocomplete="current-password" required>
+    <button class="btn primary">Continue</button></form></section>`;
+  return new Promise(res => {
+    $('#passform').addEventListener('submit', e => { e.preventDefault(); res(new FormData(e.target).get('passcode')); }, { once: true });
+  });
 }
 
 function renderGate(kind) {
@@ -138,10 +159,12 @@ function render() {
 }
 
 function footer() {
+  const switcher = `<div class="row"><span>Playing as</span>${CFG.players.map(p => `<button class="chip ${p.id === S.me ? 'on' : ''}" data-act="switch" data-id="${p.id}">${esc(p.name)}</button>`).join('')}</div>`;
   const who = store.mode === 'local'
-    ? `<div class="row"><span>Playing as</span>${CFG.players.map(p => `<button class="chip ${p.id === S.me ? 'on' : ''}" data-act="switch" data-id="${p.id}">${esc(p.name)}</button>`).join('')}</div>
-       <p>Demo mode: data stays on this device. Set up Firebase (SETUP.md) to share between two phones.</p>`
-    : `<p>Signed in as ${esc(store.user.email)} · <a href="#" data-act="signout">Sign out</a></p>`;
+    ? `${switcher}<p>Demo mode: data stays on this device. Connect the Google Sheet (SETUP.md) to share between two phones.</p>`
+    : store.mode === 'sheet'
+      ? `${switcher}<p>Synced through your Google Sheet. The other phone's changes show within a minute.</p>`
+      : `<p>Signed in as ${esc(store.user.email)} · <a href="#" data-act="signout">Sign out</a></p>`;
   const bank = S.qsrc.includes('sample') ? `Question bank: ${S.qs.length} sample questions. The full bank replaces it when data/questions.json is added.` : `Question bank: ${S.qs.length} questions.`;
   return `<footer class="foot">${who}<p>${bank}</p></footer>`;
 }

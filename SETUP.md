@@ -1,9 +1,10 @@
 # UPSC 2027 — setup
 
-Static site. No build step. Two modes:
+Static site. No build step. Three ways to run it:
 
 - **Local (default):** works as soon as you open it. Data stays in that browser. Fine for trying it out.
-- **Firebase:** you and Abhini sign in with Google on your own phones; ratings, streaks, the board and CA cards sync live.
+- **Google Sheet:** you and Abhini each use your own phone; ratings, streaks, the board and CA cards sync through a Sheet in your Google account, within a minute.
+- **Firebase (appendix):** same, with Google sign-in and live updates.
 
 ## 1. Try it locally (2 minutes)
 
@@ -15,40 +16,21 @@ python3 -m http.server 8080
 
 Opening `index.html` directly from the file system won't work (browsers block module imports from `file://`).
 
-## 2. Firebase (15 minutes, in your existing project)
+## 2. Share between two phones: Google Sheet (5 minutes)
 
-Use your existing Firebase project. Don't create a new one.
+Free, runs on your Google account, a few KB per sync. Each phone checks for the other's changes every minute and whenever the app is reopened.
 
-1. **Firebase console → Build → Authentication → Sign-in method:** enable **Google**.
-2. **Authentication → Settings → Authorized domains:** add your Netlify domain (e.g. `upsc-ak.netlify.app`) once you have it. `localhost` is there by default.
-3. **Build → Firestore Database:** create it if the project doesn't have one (production mode, region `asia-south1`).
-4. **Firestore → Rules:** paste `firestore.rules`, edit the two email lines, Publish.
-   The rules allow only your two verified Google accounts, and each of you can write only your own rating doc.
-5. **Project settings → General → Your apps → Add app → Web.** Copy `apiKey`, `authDomain`, `projectId`, `appId`.
-6. Copy `config.example.js` to `config.js` and fill it in:
+1. Open https://sheets.new and name the sheet **UPSC game data**.
+2. **Extensions → Apps Script.** Delete what's there, paste all of `backend/Code.gs`, and Save.
+3. **Project Settings (gear) → Script properties → Add script property:** name `PASSCODE`, value any phrase you and Abhini will both type once. Save.
+4. **Deploy → New deployment →** type **Web app**. Execute as **Me**, Who has access **Anyone**. Deploy, then allow access when Google asks (Advanced → Go to project, since it's your own script).
+5. Copy the **Web app URL** (ends in `/exec`).
+6. Create `config.js` from `config.example.js` with `mode: 'sheet'` and `sheetUrl: '<that URL>'`, and push it (or send the URL to Claude to do it).
+7. Each of you opens the game, types the passcode once and picks your name under **Playing as**.
 
-```js
-export default {
-  mode: 'firebase',
-  timezone: 'Asia/Kolkata',
-  householdId: 'home',
-  players: [
-    { id: 'akhil', name: 'Akhil', email: 'YOUR_GOOGLE_EMAIL', optional: 'sociology' },
-    { id: 'abhini', name: 'Abhini', email: 'ABHINI_GOOGLE_EMAIL', optional: 'history' },
-  ],
-  firebase: { apiKey: '...', authDomain: '...', projectId: '...', appId: '...' },
-};
-```
+"Anyone" means anyone with the URL can reach the script, but every request needs the passcode. The passcode is never in the repo; it lives only in the script's properties and on your two phones. To change it, edit the script property; both phones will ask again.
 
-The player `id`s must match the ones in `firestore.rules`.
-
-7. **Lock the API key** (Google Cloud console → APIs & Services → Credentials → the "Browser key"):
-   Application restriction = HTTP referrers: `https://YOUR-SITE.netlify.app/*`, `http://localhost:8080/*`.
-   API restriction = Identity Toolkit API, Cloud Firestore API, Token Service API.
-
-About "no hardcoded keys": the Firebase web config is a public identifier, not a secret. Every Firebase web app ships it to the browser. Protection comes from the rules (step 4) and the referrer lock (step 7). Nothing in this app needs a real secret, so there's no Cloud Function or Secret Manager entry.
-
-Cost: two people, ~50 reads/writes a day each. Well inside the free Spark quota.
+If you change `Code.gs` later: **Deploy → Manage deployments → Edit → Version: New version**, so the URL stays the same.
 
 ## 3. Deploy to GitHub Pages (current)
 
@@ -58,7 +40,7 @@ Repo: `akhilpitchfact/upsc-study-game`. It was created private.
 2. Repo **Settings → Pages**: Source **Deploy from a branch**, branch **main**, folder **/ (root)**, Save.
 3. Live in a minute or two at `https://akhilpitchfact.github.io/upsc-study-game/`.
 
-With Firebase: add `akhilpitchfact.github.io` to Authentication → Authorized domains and to the key's referrers (steps 2.2 and 2.7), then commit `config.js`.
+With the Google Sheet, nothing else is needed on the hosting side.
 
 ## 3a. Deploy to Firebase Hosting (alternative)
 
@@ -140,3 +122,39 @@ netlify.toml, vercel.json
 data/sample-questions.json
 sync-questions.sh
 ```
+
+## Appendix: Firebase instead of the Sheet (live updates, more setup)
+
+Use your existing Firebase project. Don't create a new one.
+
+1. **Firebase console → Build → Authentication → Sign-in method:** enable **Google**.
+2. **Authentication → Settings → Authorized domains:** add your Netlify domain (e.g. `upsc-ak.netlify.app`) once you have it. `localhost` is there by default.
+3. **Build → Firestore Database:** create it if the project doesn't have one (production mode, region `asia-south1`).
+4. **Firestore → Rules:** paste `firestore.rules`, edit the two email lines, Publish.
+   The rules allow only your two verified Google accounts, and each of you can write only your own rating doc.
+5. **Project settings → General → Your apps → Add app → Web.** Copy `apiKey`, `authDomain`, `projectId`, `appId`.
+6. Copy `config.example.js` to `config.js` and fill it in:
+
+```js
+export default {
+  mode: 'firebase',
+  timezone: 'Asia/Kolkata',
+  householdId: 'home',
+  players: [
+    { id: 'akhil', name: 'Akhil', email: 'YOUR_GOOGLE_EMAIL', optional: 'sociology' },
+    { id: 'abhini', name: 'Abhini', email: 'ABHINI_GOOGLE_EMAIL', optional: 'history' },
+  ],
+  firebase: { apiKey: '...', authDomain: '...', projectId: '...', appId: '...' },
+};
+```
+
+The player `id`s must match the ones in `firestore.rules`.
+
+7. **Lock the API key** (Google Cloud console → APIs & Services → Credentials → the "Browser key"):
+   Application restriction = HTTP referrers: `https://YOUR-SITE.netlify.app/*`, `http://localhost:8080/*`.
+   API restriction = Identity Toolkit API, Cloud Firestore API, Token Service API.
+
+About "no hardcoded keys": the Firebase web config is a public identifier, not a secret. Every Firebase web app ships it to the browser. Protection comes from the rules (step 4) and the referrer lock (step 7). Nothing in this app needs a real secret, so there's no Cloud Function or Secret Manager entry.
+
+Cost: two people, ~50 reads/writes a day each. Well inside the free Spark quota.
+

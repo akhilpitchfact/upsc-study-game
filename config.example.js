@@ -4,7 +4,8 @@
 // firestore.rules (only your two Google accounts) and by the API key's HTTP-referrer restriction.
 // See SETUP.md.
 export default {
-  mode: 'local',                 // 'local' = this device only; 'firebase' = shared between both of you
+  mode: 'local',                 // 'local' = this device only; 'sheet' = shared through a Google Sheet; 'firebase' also works
+  sheetUrl: '',                  // the Apps Script web app URL ending in /exec (SETUP.md section 2)
   timezone: 'Asia/Kolkata',
   householdId: 'home',           // any short id; both of you use the same one
   players: [

@@ -1,9 +1,11 @@
-// Two backends with the same shape:
+// Three backends with the same shape:
 //  - local: localStorage on this device (demo, or one shared phone/laptop)
-//  - firebase: Firestore + Google sign-in, so both of you see the same board live
+//  - sheet: a Google Sheet through Apps Script (backend/Code.gs); free, a few KB per sync, refreshes every minute
+//  - firebase: Firestore + Google sign-in, live updates
 const FB_VERSION = '10.12.2';
 
 export async function createStore(cfg) {
+  if (cfg.mode === 'sheet' && cfg.sheetUrl) return sheetStore(cfg);
   if (cfg.mode === 'firebase' && cfg.firebase && cfg.firebase.apiKey) return firebaseStore(cfg);
   return localStore();
 }
@@ -34,6 +36,79 @@ function localStore() {
     async signIn() {}, async signOut() {},
     subscribePlayer(pid, cb) { const k = 'player:' + pid; const off = on(k, cb); cb(read(k, null)); return off; },
     async savePlayer(pid, data) { write('player:' + pid, data); emit('player:' + pid); },
+    todos: collection('todos'),
+    cards: collection('cards'),
+  };
+}
+
+function sheetStore(cfg) {
+  const P = 'upsc-game-v1:';
+  const get = k => { try { return localStorage.getItem(P + k); } catch { return null; } };
+  const set = (k, v) => { try { v == null ? localStorage.removeItem(P + k) : localStorage.setItem(P + k, v); } catch { /* blocked */ } };
+  let pass = get('passcode');
+  let st = { rev: -1, players: {}, todos: [], cards: [] };
+  try { const c = JSON.parse(get('sheetcache') || 'null'); if (c && c.players) st = c; } catch { /* none */ }
+  const subs = { todos: [], cards: [], players: {} };
+  const emit = () => {
+    subs.todos.forEach(f => f(st.todos)); subs.cards.forEach(f => f(st.cards));
+    Object.entries(subs.players).forEach(([pid, fs]) => fs.forEach(f => f(st.players[pid] || null)));
+  };
+  const cache = () => set('sheetcache', JSON.stringify(st));
+
+  async function call(body) {
+    // text/plain avoids a CORS preflight, which Apps Script can't answer.
+    const res = await fetch(cfg.sheetUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ ...body, passcode: pass }) });
+    const j = await res.json();
+    if (j.error === 'passcode') { pass = null; set('passcode', null); throw new Error('passcode'); }
+    if (j.error) throw new Error(j.error);
+    return j;
+  }
+  async function pull() {
+    const j = await call({ action: 'get', rev: st.rev });
+    if (j.unchanged) return;
+    st = { rev: j.rev, players: j.players || {}, todos: j.todos || [], cards: j.cards || [] };
+    Object.assign(st.players, pending);   // keep this phone's unsent progress
+    cache(); emit();
+  }
+  // Writes apply on this phone first, then go to the Sheet. If the other phone wrote in between, re-download.
+  let queue = Promise.resolve();
+  function write(body) {
+    queue = queue.then(async () => {
+      try { const j = await call(body); if (j.prevRev !== st.rev) await pull(); else { st.rev = j.rev; cache(); } }
+      catch (e) { console.warn('sync', e); if (e.message === 'passcode') location.reload(); }
+    });
+    return queue;
+  }
+  const pending = {}; let timer = null;
+  const pullQueued = () => { queue = queue.then(() => pull().catch(() => {})); };
+  function flushPlayers() { timer = null; Object.entries(pending).forEach(([pid, data]) => { delete pending[pid]; write({ action: 'savePlayer', pid, data }); }); }
+
+  setInterval(() => { if (document.visibilityState === 'visible' && pass) pullQueued(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && pass) pullQueued(); });
+  window.addEventListener('pagehide', () => { if (timer) { clearTimeout(timer); flushPlayers(); } });
+
+  const collection = name => ({
+    subscribe(cb) { subs[name].push(cb); cb(st[name]); return () => { subs[name] = subs[name].filter(f => f !== cb); }; },
+    async add(item) { const it = { ...item, id: newId() }; st[name] = [...st[name], it]; cache(); emit(); await write({ action: 'add', col: name, item: it }); },
+    async update(id, patch) { st[name] = st[name].map(i => i.id === id ? { ...i, ...patch } : i); cache(); emit(); await write({ action: 'update', col: name, id, patch }); },
+    async remove(id) { st[name] = st[name].filter(i => i.id !== id); cache(); emit(); await write({ action: 'remove', col: name, id }); },
+  });
+
+  return {
+    mode: 'sheet',
+    user: null,
+    hasPasscode: () => !!pass,
+    setPasscode(p) { pass = String(p || '').trim(); set('passcode', pass); },
+    // First download. Throws 'passcode' if it's wrong; other errors mean offline (cached data is used).
+    async connect() { await pull(); },
+    async signIn() {}, async signOut() {},
+    subscribePlayer(pid, cb) { (subs.players[pid] ||= []).push(cb); cb(st.players[pid] || null); return () => {}; },
+    async savePlayer(pid, data) {
+      st.players[pid] = JSON.parse(JSON.stringify(data)); cache();
+      pending[pid] = st.players[pid];
+      clearTimeout(timer); timer = setTimeout(flushPlayers, 2000);   // batch a quiz's answers into one sync
+    },
     todos: collection('todos'),
     cards: collection('cards'),
   };
