@@ -50,7 +50,17 @@ About "no hardcoded keys": the Firebase web config is a public identifier, not a
 
 Cost: two people, ~50 reads/writes a day each. Well inside the free Spark quota.
 
-## 3a. Deploy to Firebase Hosting (recommended)
+## 3. Deploy to GitHub Pages (current)
+
+Repo: `akhilpitchfact/upsc-study-game`. It was created private.
+
+1. Repo **Settings → General → Danger Zone → Change visibility → Public**. GitHub Pages on a private repo needs a paid plan; skip this if the account has one. Nothing in the app is secret.
+2. Repo **Settings → Pages**: Source **Deploy from a branch**, branch **main**, folder **/ (root)**, Save.
+3. Live in a minute or two at `https://akhilpitchfact.github.io/upsc-study-game/`.
+
+With Firebase: add `akhilpitchfact.github.io` to Authentication → Authorized domains and to the key's referrers (steps 2.2 and 2.7), then commit `config.js`.
+
+## 3a. Deploy to Firebase Hosting (alternative)
 
 Same Firebase project as the shared board, as a new Hosting site so your other sites stay untouched. Free.
 
