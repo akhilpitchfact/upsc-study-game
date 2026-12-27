@@ -72,7 +72,10 @@ function checkDayComplete(p, d) {
 async function loadConfig() {
   let c = {};
   try { c = (await import('../config.js')).default; } catch { /* no config: demo mode */ }
-  return { ...DEFAULTS, ...c, players: c.players?.length === 2 ? c.players : DEFAULTS.players };
+  const cfg = { ...DEFAULTS, ...c, players: c.players?.length === 2 ? c.players : DEFAULTS.players };
+  // ?demo opens a device-only copy for trying things without touching the shared Sheet.
+  if (typeof location !== 'undefined' && /[?&]demo\b/.test(location.search || '')) cfg.mode = 'local';
+  return cfg;
 }
 
 async function boot() {
@@ -150,8 +153,13 @@ function render() {
 
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + S.view));
   $('#nav').hidden = false;
-  const views = { today: viewToday, play: viewPlay, revise: viewRevise, board: viewBoard, stats: viewStats, exam: viewExam };
-  $('#main').innerHTML = (views[S.view] || viewToday)() + footer();
+  const views = { play: viewPlay, revise: viewRevise, board: viewBoard, stats: viewStats, exam: viewExam };
+  const TITLES = { play: 'Play', revise: 'Revise', board: 'Board', stats: 'Stats', exam: 'Exam' };
+  const v = views[S.view] ? S.view : 'today';
+  $('#main').innerHTML = v === 'today' ? viewToday()
+    : `<div class="wrap page"><h1 class="page-title">${TITLES[v]}</h1>${views[v]()}${footer()}</div>`;
+  const plan = getDayPlan(today()), rec = me().days[today()] || { blocks: {} };
+  document.body.dataset.progress = plan.blocks.length && plan.blocks.every(b => rec.blocks[b.id]) ? 'done' : '';
 
   document.querySelectorAll('[data-keep]').forEach(el => { if (keep[el.name] != null) el.value = keep[el.name]; });
   if (focused) document.querySelector(`[name="${focused}"]`)?.focus();
@@ -166,7 +174,7 @@ function footer() {
       ? `${switcher}<p>Synced through your Google Sheet. The other phone's changes show within a minute.</p>`
       : `<p>Signed in as ${esc(store.user.email)} · <a href="#" data-act="signout">Sign out</a></p>`;
   const bank = S.qsrc.includes('sample') ? `Question bank: ${S.qs.length} sample questions. The full bank replaces it when data/questions.json is added.` : `Question bank: ${S.qs.length} questions.`;
-  return `<footer class="foot">${who}<p>${bank}</p></footer>`;
+  return `<footer class="foot">${who}<p>${bank}</p>${installHint()}</footer>`;
 }
 
 function playerCard(id, d) {
@@ -184,41 +192,83 @@ function playerCard(id, d) {
   </div>`;
 }
 
-function viewToday() {
-  const d = today();
-  const plan = getDayPlan(d);
-  const rec = dayRec(me(), d);
-  const toP = daysBetween(d, PRELIMS), toM = daysBetween(d, MAINS);
-  const total = plan.blocks.reduce((a, b) => a + b.minutes, 0);
-  const blocks = plan.blocks.map(b => blockRow(b, rec, plan)).join('');
-  return `
-  <section class="hero">
-    <div class="count"><b>${Math.max(0, toP)}</b> days to Prelims <span>·</span> <b>${Math.max(0, toM)}</b> to Mains</div>
-    <div class="phase">${esc(plan.phaseName)} · ${fmtDate(d)}</div>
-    <h1>${esc(plan.title)}</h1>
-  </section>
-  <section class="duo">${CFG.players.map(p => playerCard(p.id, d)).join('')}</section>
-  ${plan.warn ? `<p class="warn">Mains with an optional needs roughly 6-8 hours a day for about 10 weeks. Plan time off or leave.</p>` : ''}
-  <section class="card"><div class="row between"><h2>Today</h2><span class="muted">${total} min</span></div>${blocks || '<p>Nothing scheduled.</p>'}</section>
-  ${upcomingTodos()}`;
+function ring(done, total) {
+  const C = 2 * Math.PI * 36, f = total ? done / total : 0;
+  return `<div class="ring" role="img" aria-label="${done} of ${total} blocks done"><svg viewBox="0 0 88 88">
+    <circle class="track" cx="44" cy="44" r="36"/><circle class="fill" cx="44" cy="44" r="36" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - f)).toFixed(1)}"/></svg>
+    <span>${done}/${total}<small>today</small></span></div>`;
 }
 
-function blockRow(b, rec, plan) {
+function rivalCard(id, d) {
+  const p = S.players[id], plan = getDayPlan(d, id), rec = p.days[d] || { blocks: {} };
+  const done = plan.blocks.filter(b => rec.blocks[b.id]).length;
+  return `<section class="glass rival">
+    <div class="avatar">${esc(nameOf(id).slice(0, 1))}</div>
+    <div class="who"><b>${esc(nameOf(id))}</b>${title(p.rating)} · 🔥 ${shownStreak(p, d)} · ${done}/${plan.blocks.length} today</div>
+    <div class="r">${p.rating}<small>${(OPTIONALS[optionalOf(id)] || OPTIONALS.sociology).name}</small></div>
+  </section>`;
+}
+
+function viewToday() {
+  const d = today(), p = me();
+  const plan = getDayPlan(d);
+  const rec = dayRec(p, d);
+  const toP = Math.max(0, daysBetween(d, PRELIMS));
+  const total = plan.blocks.reduce((a, b) => a + b.minutes, 0);
+  const doneN = plan.blocks.filter(b => rec.blocks[b.id]).length;
+  const next = plan.blocks.find(b => !rec.blocks[b.id]);
+  const st = shownStreak(p, d);
+  const rest = plan.blocks.filter(b => b !== next);
+  return `
+  <section class="hero">
+    <div class="board" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="eyebrow">${esc(plan.phaseName)} · ${fmtDate(d)} · ${esc(nameOf(S.me))}</div>
+      <div class="hero-num"><span class="num" aria-label="Rating">${p.rating}</span>${rec.delta ? `<span class="delta-chip ${rec.delta > 0 ? 'up' : 'down'}">${signed(rec.delta)} today</span>` : ''}</div>
+      <div class="hero-sub"><b>${title(p.rating)}</b> · ${esc((OPTIONALS[optionalOf(S.me)] || OPTIONALS.sociology).name)} optional</div>
+      <div class="chips">
+        <span class="glass stat"><b>${toP}</b> days to Prelims</span>
+        <span class="glass stat"><b>🔥 ${st}</b> day streak${p.streak.freezes ? ` · ❄ ${p.streak.freezes}` : ''}</span>
+        <span class="glass stat"><b>${total}</b> min today</span>
+      </div>
+    </div>
+  </section>
+  <div class="wrap float">
+    <section class="glass card next">
+      ${ring(doneN, plan.blocks.length)}
+      <div>
+        <div class="label">${next ? 'Up next' : 'Day complete'}</div>
+        <h2>${esc(next ? next.label : plan.title)}</h2>
+        <p class="muted">${esc(next ? (next.detail || plan.title) : 'Streak kept. Come back tomorrow.')}</p>
+        ${next ? `<div class="bact">${blockAction(next, rec, true)}</div>` : ''}
+      </div>
+    </section>
+    ${plan.warn ? `<p class="warn">Mains with an optional needs roughly 6-8 hours a day for about 10 weeks. Plan time off or leave.</p>` : ''}
+    ${rest.length ? `<section class="card"><h2>${esc(plan.title)}</h2>${rest.map(b => blockRow(b, rec, plan)).join('')}</section>` : ''}
+    ${rivalCard(other(), d)}
+    ${upcomingTodos()}
+    ${footer()}
+  </div>`;
+}
+
+function blockAction(b, rec, hero = false) {
+  const big = hero ? ' big' : '';
+  if (rec.blocks[b.id]) return `<span class="ok">Done${b.kind === 'quiz' && rec.delta ? ' · ' + signed(rec.delta) : ''}${b.kind === 'mock' && rec.mock != null ? ' · ' + rec.mock : ''}</span>`;
+  if (b.kind === 'quiz') return `<button class="btn primary${big}" data-act="daily">Start round</button>`;
+  if (b.kind === 'mock') return `<form class="inline" data-form="mock" data-id="${b.id}"><input name="mock" data-keep type="number" step="0.01" placeholder="Score /200" required><button class="btn${hero ? ' primary' : ''}">Save</button></form>`;
+  const t = S.timer && S.timer.id === b.id;
+  return `${b.minutes ? `<button class="btn${hero ? ' primary' + big : ''}" data-act="timer" data-id="${b.id}" data-min="${b.minutes}">${t ? (S.timer.running ? 'Pause' : 'Resume') : 'Start ' + b.minutes + ' min'}</button>` : ''}
+    ${t ? `<span class="stat glass"><b data-timer>--:--</b></span>` : ''}
+    ${b.kind === 'review' ? `<a class="btn" href="#revise">Open cards</a>` : ''}
+    <button class="btn" data-act="done" data-id="${b.id}">Done</button>`;
+}
+
+function blockRow(b, rec) {
   const done = rec.blocks[b.id];
-  let action = '';
-  if (done) action = `<span class="ok">Done${b.kind === 'quiz' && rec.delta ? ' · ' + signed(rec.delta) : ''}${b.kind === 'mock' && rec.mock != null ? ' · ' + rec.mock : ''}</span>`;
-  else if (b.kind === 'quiz') action = `<button class="btn primary" data-act="daily">Start round</button>`;
-  else if (b.kind === 'mock') action = `<form class="inline" data-form="mock" data-id="${b.id}"><input name="mock" data-keep type="number" step="0.01" placeholder="Score /200" required><button class="btn">Save</button></form>`;
-  else {
-    const t = S.timer && S.timer.id === b.id;
-    action = `${b.minutes ? `<button class="btn" data-act="timer" data-id="${b.id}" data-min="${b.minutes}">${t ? (S.timer.running ? 'Pause' : 'Resume') : 'Start timer'}</button>` : ''}
-      ${b.kind === 'review' ? `<a class="btn" href="#revise">Open</a>` : ''}
-      <button class="btn" data-act="done" data-id="${b.id}">Done</button>`;
-  }
   return `<div class="block ${done ? 'is-done' : ''}">
-    <div class="bhead"><b>${esc(b.label)}</b><span class="muted">${b.minutes ? b.minutes + ' min' : ''}${S.timer?.id === b.id ? ` · <span data-timer>--:--</span>` : ''}</span></div>
+    <div class="bhead"><b>${esc(b.label)}</b><span class="muted">${b.minutes ? b.minutes + ' min' : ''}</span></div>
     ${b.detail ? `<p class="muted">${esc(b.detail)}</p>` : ''}
-    <div class="bact">${action}</div>
+    <div class="bact">${blockAction(b, rec)}</div>
   </div>`;
 }
 
@@ -235,10 +285,10 @@ function viewPlay() {
     const p = me();
     const plan = getDayPlan(today());
     const focus = plan.focus ? SUBJECTS[plan.focus].name : null;
-    return `<section class="card"><h2>Play</h2>
+    return `<section class="card"><h2>Choose a round</h2>
       <p class="muted">Your rating: <b>${p.rating}</b> (${title(p.rating)}). Right answers against harder questions move it more.</p>
       <div class="stack">
-        <button class="btn primary" data-act="daily">${dayRec(p, today()).blocks.quiz ? 'Another rated round' : "Today's rated round"} (${plan.n || 15})</button>
+        <button class="btn primary big" data-act="daily">${dayRec(p, today()).blocks.quiz ? 'Another rated round' : "Today's rated round"} (${plan.n || 15})</button>
         ${focus ? `<button class="btn" data-act="practice" data-focus="${plan.focus}">${esc(focus)} round (10)</button>` : ''}
         <button class="btn" data-act="mistakes" ${p.mistakes.length ? '' : 'disabled'}>Mistakes round (${p.mistakes.length})</button>
       </div></section>`;
@@ -259,7 +309,8 @@ function viewPlay() {
   }).join('');
   const last = r.results[r.results.length - 1];
   return `<section class="card quiz">
-    <div class="row between muted"><span>${r.i + 1}/${r.qs.length} · ${esc(q.subject)}${q.year ? ' · ' + esc(q.year) : ''}</span><span>${me().rating} · Q ${qRating(q)}</span></div>
+    <div class="meta"><span>${r.i + 1} of ${r.qs.length} · ${esc(q.subject)}${q.year ? ' · ' + esc(q.year) : ''}</span><span>You ${me().rating} · Question ${qRating(q)}</span></div>
+    <div class="progress"><i style="width:${Math.round(100 * (r.i + (picked != null ? 1 : 0)) / r.qs.length)}%"></i></div>
     <p class="qtext">${esc(q.question).replace(/\n/g, '<br>')}</p>
     <div class="opts">${opts}</div>
     ${picked != null ? `<div class="after">
@@ -512,6 +563,7 @@ async function onClick(e) {
     }
     case 'deltodo': S.armed = null; await store.todos.remove(id); return;
     case 'optional': p.optional = id; save(); return render();
+    case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; } return render();
     case 'showdone': S.showDone = !S.showDone; return render();
   }
 }
@@ -556,6 +608,20 @@ function toast(msg) {
   const el = $('#toast');
   el.textContent = msg; el.hidden = false;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 3000);
+}
+
+// ---------- installable app ----------
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; render(); });
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(err => console.warn('sw', err));
+}
+const standalone = () => (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+function installHint() {
+  if (standalone()) return '';
+  if (installEvt) return `<button class="btn" data-act="install">Install app</button>`;
+  if (/iphone|ipad/i.test(navigator.userAgent)) return `<p>Install: tap Share, then Add to Home Screen.</p>`;
+  return '';
 }
 
 boot().catch(e => { console.error(e); $('#main').innerHTML = `<section class="card"><h2>Something broke</h2><p>${esc(e.message)}</p></section>`; });

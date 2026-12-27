@@ -1,0 +1,45 @@
+# UPSC 2027 study game — project brief
+
+Read this first when continuing work in a Claude Project or Claude Code.
+
+## What it is
+A two-player daily study game for UPSC CSE 2027 (Prelims 23 May 2027, Mains from 20 Aug 2027).
+Players: Akhil (optional: Sociology) and Abhini (optional: History). Live at
+https://akhilpitchfact.github.io/upsc-study-game/ (GitHub Pages, repo akhilpitchfact/upsc-study-game, branch main, root).
+
+## Stack
+- Static site, no build step, vanilla ES modules. Must stay fast on low-end Android and light on data.
+- Sync: Google Sheet + Apps Script web app (`backend/Code.gs`), passcode in Script Properties and on each phone only.
+  Whole state is one JSON doc chunked in sheet `data`, column A. `rev` lets polls return `{unchanged:true}`.
+- PWA: `manifest.webmanifest`, `sw.js` (bump `VERSION` on every release), icons in `icons/`.
+- Firebase code still exists in `js/store.js` as an unused option.
+
+## Files
+| File | Role |
+|---|---|
+| `js/app.js` | All screens (Today, Play, Revise, Board, Stats, Exam), events, streaks, install prompt |
+| `js/plan.js` | Day-by-day plan from the analysis: base revision Dec 14–Feb 28, second pass + CSAT Mar 1–Apr 15, mocks Apr 16–May 22, Mains + optional after |
+| `js/elo.js` | Rating: start 1200, question rating from difficulty 1–5 (or its own `rating`), K 40/24/16 |
+| `js/questions.js` | Loads `data/questions.json`, normalises fields, picks rounds weighted by rating gap, today's subject, cluster frequency and the player's weak clusters |
+| `js/store.js` | `local`, `sheet`, `firebase` stores with one interface |
+| `styles.css` | Design tokens: 8 px grid (`--s1`…`--s12`), type scale major third (`--t-xs`…`--t-display`), glass layers, ambient light |
+| `data/questions.json` | 124-question bank; format in `analysis/SCHEMA.md` |
+| `data/analysis.json` | Built by `node build-analysis.mjs` from `analysis/*.csv`; feeds the Exam tab and quiz weighting |
+| `analysis/` | Prelims analysis and plan (Word + Markdown), 2023–26 topic map, cluster and subject counts |
+| `config.js` | Live config: `mode: 'sheet'`, `sheetUrl` |
+
+## Design rules
+- One number matters on Today: the player's rating, full-bleed hero. Everything else floats below on glass.
+- Spacing only from the 8 px tokens; type only from the scale tokens. Dark first, light via `prefers-color-scheme`.
+- Respect `prefers-reduced-motion`. Keep `backdrop-filter` fallbacks.
+- UI copy: dry, direct, short.
+
+## Conventions
+- Never put the passcode or any secret in the repo. The Sheet URL is fine (passcode guards it).
+- `?demo` in the URL runs device-only mode for testing.
+- Changing `backend/Code.gs` needs a new Apps Script deployment version (Deploy → Manage deployments → Edit → New version).
+- After changing app files, bump `VERSION` in `sw.js` so installed phones update.
+
+## Open items
+- Add the weekly current-affairs questions to `data/questions.json` (keep the schema), then `node build-analysis.mjs` if the CSVs changed.
+- Ideas not built: head-to-head daily challenge (same 10 questions for both), weekly league table, offline answer queue, push reminders.
