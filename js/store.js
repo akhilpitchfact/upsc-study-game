@@ -102,6 +102,8 @@ function sheetStore(cfg) {
     setPasscode(p) { pass = String(p || '').trim(); set('passcode', pass); },
     // First download. Throws 'passcode' if it's wrong; other errors mean offline (cached data is used).
     async connect() { await pull(); },
+    // Latest PIB releases, read by the Sheet script from pib.gov.in (refreshed at most every 3 hours).
+    async pib(force = false) { return call({ action: 'pib', force }); },
     async signIn() {}, async signOut() {},
     subscribePlayer(pid, cb) { (subs.players[pid] ||= []).push(cb); cb(st.players[pid] || null); return () => {}; },
     async savePlayer(pid, data) {

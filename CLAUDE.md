@@ -11,13 +11,14 @@ https://akhilpitchfact.github.io/upsc-study-game/ (GitHub Pages, repo akhilpitch
 - Static site, no build step, vanilla ES modules. Must stay fast on low-end Android and light on data.
 - Sync: Google Sheet + Apps Script web app (`backend/Code.gs`), passcode in Script Properties and on each phone only.
   Whole state is one JSON doc chunked in sheet `data`, column A. `rev` lets polls return `{unchanged:true}`.
+- PIB: `Code.gs` action `pib` fetches the PIB RSS (`RssMain.aspx?ModId=6&Lang=1&Regid=3`) with UrlFetchApp, at most every 3 hours, into sheet `pib`; the client caches it per day (`upsc-game-v1:pib`).
 - PWA: `manifest.webmanifest`, `sw.js` (bump `VERSION` on every release), icons in `icons/`.
 - Firebase code still exists in `js/store.js` as an unused option.
 
 ## Files
 | File | Role |
 |---|---|
-| `js/app.js` | All screens (Today, Play, Revise, Board, Stats, Exam), events, streaks, install prompt |
+| `js/app.js` | All screens (Today, Play, Revise, Board, Stats, Exam), events, streaks, daily duel, current-affairs round, PIB card, syllabus tracker, mock chart, install prompt |
 | `js/plan.js` | Day-by-day plan from the analysis: base revision Dec 14–Feb 28, second pass + CSAT Mar 1–Apr 15, mocks Apr 16–May 22, Mains + optional after |
 | `js/elo.js` | Rating: start 1200, question rating from difficulty 1–5 (or its own `rating`), K 40/24/16 |
 | `js/questions.js` | Loads `data/questions.json`, normalises fields, picks rounds weighted by rating gap, today's subject, cluster frequency and the player's weak clusters |
@@ -42,4 +43,6 @@ https://akhilpitchfact.github.io/upsc-study-game/ (GitHub Pages, repo akhilpitch
 
 ## Open items
 - Add the weekly current-affairs questions to `data/questions.json` (keep the schema), then `node build-analysis.mjs` if the CSVs changed.
-- Ideas not built: head-to-head daily challenge (same 10 questions for both), weekly league table, offline answer queue, push reminders.
+- PIB feed language not yet confirmed from Google's servers: pib.gov.in sometimes redirects the English feed to Hindi. `refreshPib` tries two English URLs and keeps whichever is mostly English.
+- Player data added Dec 2026: `syllabus` (`subjectKey|topic` → date), `days[d].duel` (`{c, a, n, t, ids}`), `days[d].mockKind` (`gs`/`csat`).
+- Ideas not built: weekly league table, offline answer queue, push reminders.

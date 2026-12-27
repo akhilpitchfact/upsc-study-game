@@ -111,7 +111,7 @@ const studyIndex = (from, d) => { const n = daysBetween(from, d); return n - Mat
 const GS_PAPERS = ['GS1: history, society, geography', 'GS2: polity, governance, IR', 'GS3: economy, environment, S&T, security',
   'GS4: ethics case study', 'GS2: polity, governance, IR', 'GS3: economy, environment, S&T, security'];
 
-const block = (id, kind, label, minutes, detail = '') => ({ id, kind, label, minutes, detail });
+const block = (id, kind, label, minutes, detail = '', extra = {}) => ({ id, kind, label, minutes, detail, ...extra });
 
 export function getDayPlan(d, optional = 'sociology') {
   const opt = OPTIONALS[optional] || OPTIONALS.sociology;
@@ -135,7 +135,7 @@ export function getDayPlan(d, optional = 'sociology') {
     const s = SUBJECTS[key];
     return { phase: 1, phaseName: 'Base revision', title: s.name + ': ' + topics.join('; '), subject: key, blocks: [
       news, quiz,
-      block('static', 'study', s.name, 80, topics.join('; ') + '. Source: ' + s.source + '. Last day of a subject: its past questions.'),
+      block('static', 'study', s.name, 80, topics.join('; ') + '. Source: ' + s.source + '. Last day of a subject: its past questions.', { key, topics }),
     ], n: 20, focus: key };
   }
   if (d < P3) {
@@ -151,7 +151,7 @@ export function getDayPlan(d, optional = 'sociology') {
     const extra = key === 'economy' ? ' Include Union Budget 2027-28 and the Economic Survey.' : '';
     return { phase: 2, phaseName: 'Second pass', title: 'Second pass: ' + s.name, subject: key, blocks: [
       block('ca', 'ca', 'News', 25, 'Newspaper, plus one month of a CA compilation (from Jan 2025 on).'), quiz,
-      block('static', 'study', 'Second pass: ' + s.name, 80, topics.join('; ') + '. Faster than the first pass; finish with past questions.' + extra),
+      block('static', 'study', 'Second pass: ' + s.name, 80, topics.join('; ') + '. Faster than the first pass; finish with past questions.' + extra, { key, topics }),
     ], n: 20, focus: key };
   }
   if (d < PRELIMS && daysBetween(d, PRELIMS) <= 3) {
@@ -185,15 +185,25 @@ export function getDayPlan(d, optional = 'sociology') {
     if (dow === 6) {
       return { phase: 4, phaseName: 'Mains + optional', title: 'Essay + ' + opt.name, warn: true, blocks: [
         block('essay', 'study', 'Essay', 60, 'One essay, 3 hours if you can spare it; else outline two.'),
-        block('soc', 'study', opt.name, 60, soc),
+        block('soc', 'study', opt.name, 60, soc, { key: 'optional', topics: [soc] }),
       ], n: 0 };
     }
     return { phase: 4, phaseName: 'Mains + optional', title: opt.name + ': ' + soc, warn: true, blocks: [
       block('answer', 'study', 'Answer writing', 40, GS_PAPERS[dow] + '. Two answers, timed.'),
-      block('soc', 'study', opt.name, 50, soc),
+      block('soc', 'study', opt.name, 50, soc, { key: 'optional', topics: [soc] }),
       block('ca', 'ca', 'Current affairs', 30, 'Newspaper. Add 3 CA cards.'),
     ], n: 0 };
   }
   return { phase: 5, phaseName: 'Mains', title: 'Mains is on', blocks: [], n: 0 };
 }
 
+// Syllabus tracker: every topic the plan covers, by subject, plus the player's optional.
+const SYLLABUS_ORDER = ['polity', 'economy', 'geography', 'environment', 'ancient', 'modern', 'culture', 'scitech', 'ir', 'ca'];
+export function syllabus(optional = 'sociology') {
+  const opt = OPTIONALS[optional] || OPTIONALS.sociology;
+  return [
+    ...SYLLABUS_ORDER.map(k => ({ key: k, name: SUBJECTS[k].name, topics: SUBJECTS[k].topics.filter(t => !t.startsWith('Revision')) })),
+    { key: 'optional', name: opt.name + ' (optional)', topics: opt.topics },
+  ];
+}
+export const topicKey = (key, topic) => key + '|' + topic;

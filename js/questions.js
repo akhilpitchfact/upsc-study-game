@@ -57,6 +57,7 @@ export function normalize(q, i) {
     year: q.year || null,
     source: sourceText(q),
     difficulty: q.difficulty,
+    eventDate: clean(q.event_date || q.eventDate) || null,
     rating: typeof q.rating === 'number' ? q.rating : undefined,
   };
 }

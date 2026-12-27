@@ -8,6 +8,13 @@
 const SHEET = 'data';
 const CHUNK = 45000;
 const COLLECTIONS = ['todos', 'cards'];
+const PIB_SHEET = 'pib';
+// PIB's English "all releases" feeds; the first that returns mostly English titles wins.
+const PIB_FEEDS = [
+  'https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3',
+  'https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=3&lang=1',
+];
+const PIB_KEEP_DAYS = 21;
 
 function doGet() {
   return out({ ok: true, app: 'upsc-study-game' });
@@ -19,6 +26,12 @@ function doPost(e) {
   try { req = JSON.parse(e.postData.contents); } catch (err) { return out({ error: 'bad request' }); }
   const pass = PropertiesService.getScriptProperties().getProperty('PASSCODE');
   if (!pass || req.passcode !== pass) return out({ error: 'passcode' });
+  // PIB headlines live on their own sheet and don't touch the game state.
+  if (req.action === 'pib') {
+    const pl = LockService.getScriptLock();
+    pl.waitLock(30000);
+    try { return out(pibFeed(!!req.force)); } finally { pl.releaseLock(); }
+  }
 
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
@@ -87,4 +100,67 @@ function save(st) {
 
 function out(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// ---------- PIB feed ----------
+// Run this once from the editor (select refreshPib, press Run) to allow the script to read pib.gov.in.
+function refreshPib() {
+  const store = pibLoad();
+  const today = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd');
+  let got = null;
+  for (const url of PIB_FEEDS) {
+    try {
+      const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true, headers: { 'Accept-Language': 'en-IN,en;q=0.9' } });
+      if (res.getResponseCode() !== 200) continue;
+      const xml = res.getContentText('UTF-8').replace(/^\uFEFF/, '');
+      const items = XmlService.parse(xml).getRootElement().getChild('channel').getChildren('item').map(it => ({
+        title: String(it.getChildText('title') || '').trim().slice(0, 300),
+        link: String(it.getChildText('link') || '').trim(),
+      })).filter(it => it.title && /^https:\/\/(www\.)?pib\.gov\.in\//.test(it.link));
+      const latin = items.filter(it => /^[\x00-\x7F‘’“”–—₹]*$/.test(it.title)).length;
+      if (!got || latin > items.length / 2) got = items;
+      if (latin > items.length / 2) break;
+    } catch (err) { /* try the next feed */ }
+  }
+  if (got) {
+    const known = {}; store.items.forEach(it => { known[it.id] = true; });
+    got.forEach(it => {
+      const m = it.link.match(/PRID=(\d+)/i);
+      const id = m ? m[1] : it.link;
+      if (!known[id]) { store.items.unshift({ id: id, title: it.title, link: it.link, seen: today }); known[id] = true; }
+    });
+  }
+  const cutoff = Utilities.formatDate(new Date(Date.now() - PIB_KEEP_DAYS * 86400000), 'Asia/Kolkata', 'yyyy-MM-dd');
+  store.items = store.items.filter(it => it.seen >= cutoff).slice(0, 400);
+  store.fetched = new Date().toISOString();
+  store.error = got ? null : 'PIB feed unreachable';
+  pibSave(store);
+  Logger.log((got ? got.length + ' items. First: ' + (got[0] && got[0].title) : 'No feed reached'));
+  return store;
+}
+
+// Refreshes at most every 3 hours, whoever opens the app first.
+function pibFeed(force) {
+  let store = pibLoad();
+  const age = store.fetched ? Date.now() - Date.parse(store.fetched) : Infinity;
+  if (force || age > 3 * 3600000) { try { store = refreshPib(); } catch (err) { store.error = String(err).slice(0, 200); } }
+  const since = Utilities.formatDate(new Date(Date.now() - 7 * 86400000), 'Asia/Kolkata', 'yyyy-MM-dd');
+  return { fetched: store.fetched, items: store.items.filter(it => it.seen >= since), error: store.error || null };
+}
+
+function pibSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  return ss.getSheetByName(PIB_SHEET) || ss.insertSheet(PIB_SHEET);
+}
+function pibLoad() {
+  const sh = pibSheet(), last = sh.getLastRow();
+  if (last < 1) return { fetched: null, items: [] };
+  try { return JSON.parse(sh.getRange(1, 1, last, 1).getValues().map(r => String(r[0])).join('')); }
+  catch (err) { return { fetched: null, items: [] }; }
+}
+function pibSave(store) {
+  const sh = pibSheet(), text = JSON.stringify(store), rows = [];
+  for (let i = 0; i < text.length; i += CHUNK) rows.push([text.slice(i, i + CHUNK)]);
+  sh.clearContents();
+  sh.getRange(1, 1, rows.length, 1).setNumberFormat('@').setValues(rows);
 }

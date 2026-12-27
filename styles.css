@@ -335,3 +335,20 @@ form.inline input { width: 9em; }
 @media (min-width: 720px) {
   .hero { padding-top: calc(var(--s10) + env(safe-area-inset-top)); }
 }
+
+/* ---------- duel, PIB, syllabus, mocks ---------- */
+.duel { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); text-align: center; margin: var(--s1) 0 var(--s2); }
+.duel b { display: block; font: 750 var(--t-2xl, var(--t-xl))/1.1 var(--font-num); font-variant-numeric: tabular-nums; }
+.duel span { font-size: var(--t-xs); color: var(--ink-3); }
+.item.pib { align-items: center; gap: var(--s2); }
+.item.pib a { color: inherit; text-decoration: none; line-height: 1.4; flex: 1; }
+.item.pib a:hover { text-decoration: underline; }
+.sylrow { display: grid; grid-template-columns: 1fr auto; gap: var(--s1) var(--s2); width: 100%; padding: var(--s2) 0; background: none; border: 0; border-top: 1px solid var(--line); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.sylrow .bar { grid-column: 1 / -1; display: block; }
+.syltopics { display: grid; gap: var(--s1); padding: 0 0 var(--s2); }
+.syltopics .check { min-height: var(--s5); }
+.chart.mock { margin-bottom: var(--s2); }
+.chart .cut { stroke: var(--gold, #f5c451); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.chart .axis { fill: var(--ink-3); font-size: 10px; font-family: var(--font-num); }
+.chart .pt { stroke: var(--bg, #0d1117); stroke-width: 1.5; }
+.chart .pt.up { fill: var(--up); } .chart .pt.down { fill: var(--down); }

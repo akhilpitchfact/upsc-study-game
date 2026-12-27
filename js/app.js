@@ -1,6 +1,6 @@
 import { createStore } from './store.js';
 import { START_RATING, qRating, delta as eloDelta, title } from './elo.js';
-import { getDayPlan as planFor, daysBetween, addDays, PRELIMS, MAINS, SUBJECTS, OPTIONALS } from './plan.js';
+import { getDayPlan as planFor, daysBetween, addDays, PRELIMS, MAINS, SUBJECTS, OPTIONALS, syllabus, topicKey } from './plan.js';
 import { loadQuestions, pickRound } from './questions.js';
 
 const DEFAULTS = {
@@ -9,12 +9,17 @@ const DEFAULTS = {
   firebase: {},
 };
 const BOX_DAYS = [1, 3, 7, 21, 60];           // CA card spaced repetition
+// Prelims general-category cutoffs (GS Paper I, out of 200) from UPSC's published marks; CSAT qualifies at 33%.
+const CUTOFF = { year: 2025, gs: 92.66, csat: 66.67, past: { 2020: 92.51, 2021: 87.54, 2022: 88.22, 2023: 75.41, 2024: 87.98, 2025: 92.66 } };
+const DUEL_N = 10;
+const PIB_KEY = 'upsc-game-v1:pib';
 const ME_KEY = 'upsc-game-v1:me';
 
 let CFG, store;
 const S = {
   view: 'today', me: null, players: {}, todos: [], cards: [],
   analysis: null, qs: [], qsrc: '', round: null, review: null, timer: null, showDone: false, armed: null,
+  pib: null, pibState: 'idle', sylOpen: null,
 };
 
 const $ = sel => document.querySelector(sel);
@@ -32,7 +37,7 @@ const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
 function freshPlayer(id) {
   return {
     id, name: nameOf(id), rating: START_RATING, games: 0, correct: 0,
-    history: [], recent: [], mistakes: [], subjects: {}, clusters: {}, days: {}, cardBoxes: {},
+    history: [], recent: [], mistakes: [], subjects: {}, clusters: {}, days: {}, cardBoxes: {}, syllabus: {},
     streak: { current: 0, best: 0, last: null, freezes: 0 },
   };
 }
@@ -246,6 +251,7 @@ function viewToday() {
     ${plan.warn ? `<p class="warn">Mains with an optional needs roughly 6-8 hours a day for about 10 weeks. Plan time off or leave.</p>` : ''}
     ${rest.length ? `<section class="card"><h2>${esc(plan.title)}</h2>${rest.map(b => blockRow(b, rec, plan)).join('')}</section>` : ''}
     ${rivalCard(other(), d)}
+    ${duelCard(d)}
     ${upcomingTodos()}
     ${footer()}
   </div>`;
@@ -255,11 +261,12 @@ function blockAction(b, rec, hero = false) {
   const big = hero ? ' big' : '';
   if (rec.blocks[b.id]) return `<span class="ok">Done${b.kind === 'quiz' && rec.delta ? ' · ' + signed(rec.delta) : ''}${b.kind === 'mock' && rec.mock != null ? ' · ' + rec.mock : ''}</span>`;
   if (b.kind === 'quiz') return `<button class="btn primary${big}" data-act="daily">Start round</button>`;
-  if (b.kind === 'mock') return `<form class="inline" data-form="mock" data-id="${b.id}"><input name="mock" data-keep type="number" step="0.01" placeholder="Score /200" required><button class="btn${hero ? ' primary' : ''}">Save</button></form>`;
+  if (b.kind === 'mock') return `<form class="inline" data-form="mock" data-id="${b.id}"><input name="mock" data-keep type="number" step="0.01" placeholder="Score /200" min="-70" max="200" required><button class="btn${hero ? ' primary' : ''}">Save</button></form>`;
   const t = S.timer && S.timer.id === b.id;
   return `${b.minutes ? `<button class="btn${hero ? ' primary' + big : ''}" data-act="timer" data-id="${b.id}" data-min="${b.minutes}">${t ? (S.timer.running ? 'Pause' : 'Resume') : 'Start ' + b.minutes + ' min'}</button>` : ''}
     ${t ? `<span class="stat glass"><b data-timer>--:--</b></span>` : ''}
     ${b.kind === 'review' ? `<a class="btn" href="#revise">Open cards</a>` : ''}
+    ${b.kind === 'ca' ? `<a class="btn" href="#revise">PIB</a>` : ''}
     <button class="btn" data-act="done" data-id="${b.id}">Done</button>`;
 }
 
@@ -278,6 +285,60 @@ function upcomingTodos() {
   return `<section class="card"><div class="row between"><h2>On the board for you</h2><a href="#board">All</a></div>${open.map(todoRow).join('')}</section>`;
 }
 
+// ---------- head-to-head: the same 10 questions for both, once a day ----------
+function seeded(str) {
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+}
+function duelQs(d) {
+  const rnd = seeded('duel:' + d);
+  const mid = S.qs.filter(q => !q.difficulty || (q.difficulty >= 2 && q.difficulty <= 4));
+  const pool = [...(mid.length >= DUEL_N ? mid : S.qs)].sort((a, b) => a.id.localeCompare(b.id));
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  return pool.slice(0, DUEL_N);
+}
+const duelOf = (id, d) => S.players[id]?.days?.[d]?.duel || null;
+const duelDone = x => x && x.t != null;
+// Higher score wins; a tie goes to the faster finish.
+function duelWinner(a, b) {
+  if (!duelDone(a) || !duelDone(b)) return null;
+  if (a.c !== b.c) return a.c > b.c ? 1 : -1;
+  return a.t === b.t ? 0 : a.t < b.t ? 1 : -1;
+}
+function duelTally() {
+  const o = other(), t = { w: 0, l: 0, d: 0 };
+  for (const day of Object.keys(me().days)) {
+    const r = duelWinner(duelOf(S.me, day), duelOf(o, day));
+    if (r === 1) t.w += 1; else if (r === -1) t.l += 1; else if (r === 0) t.d += 1;
+  }
+  return t;
+}
+const secs = ms => ms == null ? '' : Math.floor(ms / 60000) + ':' + String(Math.round(ms / 1000) % 60).padStart(2, '0');
+function duelCard(d = today()) {
+  const mine = duelOf(S.me, d), theirs = duelOf(other(), d), on = nameOf(other());
+  const t = duelTally();
+  const tally = t.w + t.l + t.d ? `<span class="muted">You ${t.w} · ${esc(on)} ${t.l}${t.d ? ' · ' + t.d + ' tied' : ''}</span>` : '';
+  let body;
+  if (!mine) body = `<p class="muted">${duelDone(theirs) ? esc(on) + ' has played today. Their score shows once you finish.' : 'Same 10 questions for both of you. One go a day; ties go to the faster one.'}</p>
+      <button class="btn primary" data-act="duel">Play today's duel</button>`;
+  else if (!duelDone(mine)) body = `<p class="muted">You left today's duel at ${mine.c}/${mine.a || 0}. It counts as it stands.</p>`;
+  else {
+    const r = duelWinner(mine, theirs);
+    body = `<div class="duel"><div><b>${mine.c}/${mine.n}</b><span>You · ${secs(mine.t)}</span></div>
+      <div><b>${duelDone(theirs) ? theirs.c + '/' + theirs.n : '–'}</b><span>${esc(on)}${duelDone(theirs) ? ' · ' + secs(theirs.t) : ' · not yet'}</span></div></div>
+      <p class="muted">${r === 1 ? 'You won today.' : r === -1 ? esc(on) + ' won today.' : r === 0 ? 'A tie today.' : 'Waiting for ' + esc(on) + '.'}</p>`;
+  }
+  return `<section class="card"><div class="row between"><h2>Daily duel</h2>${tally}</div>${body}</section>`;
+}
+
+// Current affairs: newest questions first, ones you haven't seen ahead of repeats.
+function caQs(p, n = 10) {
+  const dyn = S.qs.filter(q => q.type === 'dynamic').sort((a, b) => (b.eventDate || '').localeCompare(a.eventDate || ''));
+  const seen = new Set(p.recent);
+  return [...dyn.filter(q => !seen.has(q.id)), ...dyn.filter(q => seen.has(q.id))].slice(0, n);
+}
+
 // ---------- play ----------
 function viewPlay() {
   const r = S.round;
@@ -290,15 +351,19 @@ function viewPlay() {
       <div class="stack">
         <button class="btn primary big" data-act="daily">${dayRec(p, today()).blocks.quiz ? 'Another rated round' : "Today's rated round"} (${plan.n || 15})</button>
         ${focus ? `<button class="btn" data-act="practice" data-focus="${plan.focus}">${esc(focus)} round (10)</button>` : ''}
+        <button class="btn" data-act="caround" ${caQs(p).length ? '' : 'disabled'}>Current affairs round (${Math.min(10, caQs(p).length)})</button>
         <button class="btn" data-act="mistakes" ${p.mistakes.length ? '' : 'disabled'}>Mistakes round (${p.mistakes.length})</button>
-      </div></section>`;
+      </div>
+      <p class="muted">The current affairs round takes the newest questions first. New ones land in the bank every week.</p></section>
+    ${duelCard()}`;
   }
   if (r.i >= r.qs.length) {
     const got = r.results.filter(x => x.ok).length, sum = r.results.reduce((a, x) => a + x.d, 0);
     return `<section class="card center"><h2>Round over</h2>
       <div class="big">${got}/${r.qs.length}</div>
       <p>Rating ${signed(sum)} → <b>${me().rating}</b> · ${title(me().rating)}</p>
-      <div class="stack"><button class="btn primary" data-act="endround">Back to today</button><button class="btn" data-act="replay">Play again</button></div></section>`;
+      <div class="stack"><button class="btn primary" data-act="endround">Back to today</button>${r.kind === 'duel' ? '' : '<button class="btn" data-act="replay">Play again</button>'}</div></section>
+    ${r.kind === 'duel' ? duelCard() : ''}`;
   }
   const q = r.qs[r.i];
   const picked = r.picked;
@@ -309,7 +374,7 @@ function viewPlay() {
   }).join('');
   const last = r.results[r.results.length - 1];
   return `<section class="card quiz">
-    <div class="meta"><span>${r.i + 1} of ${r.qs.length} · ${esc(q.subject)}${q.year ? ' · ' + esc(q.year) : ''}</span><span>You ${me().rating} · Question ${qRating(q)}</span></div>
+    <div class="meta"><span>${r.kind === 'duel' ? 'Duel · ' : ''}${r.i + 1} of ${r.qs.length} · ${esc(q.subject)}${q.year ? ' · ' + esc(q.year) : ''}${q.eventDate && q.type === 'dynamic' ? ' · ' + fmtDate(q.eventDate) : ''}</span><span>You ${me().rating} · Question ${qRating(q)}</span></div>
     <div class="progress"><i style="width:${Math.round(100 * (r.i + (picked != null ? 1 : 0)) / r.qs.length)}%"></i></div>
     <p class="qtext">${esc(q.question).replace(/\n/g, '<br>')}</p>
     <div class="opts">${opts}</div>
@@ -318,7 +383,7 @@ function viewPlay() {
       ${q.explanation ? `<p>${esc(q.explanation)}</p>` : ''}
       ${q.source ? `<p class="muted">Source: ${esc(q.source)}</p>` : ''}
       <button class="btn primary" data-act="next">${r.i + 1 < r.qs.length ? 'Next' : 'Finish'}</button></div>` : ''}
-    <button class="link" data-act="quit">Quit round</button>
+    <button class="link" data-act="quit">${r.kind === 'duel' ? 'Stop (counts as it stands)' : 'Quit round'}</button>
   </section>`;
 }
 
@@ -329,12 +394,22 @@ function startRound(kind, focusKey) {
   const plan = getDayPlan(today());
   let qs;
   if (kind === 'mistakes') qs = pickRound(S.qs, p, { n: Math.min(15, p.mistakes.length), onlyIds: p.mistakes });
-  else {
+  else if (kind === 'ca') qs = caQs(p);
+  else if (kind === 'duel') {
+    const rec = dayRec(p, today());
+    if (rec.duel) return toast("You've had today's duel.");
+    // Use the partner's exact set if they played first, so a mid-day bank update can't split the duel.
+    const theirs = duelOf(other(), today());
+    const byId = theirs?.ids && theirs.ids.map(id => S.qs.find(q => q.id === id)).filter(Boolean);
+    qs = byId && byId.length === theirs.ids.length ? byId : duelQs(today());
+    rec.duel = { c: 0, a: 0, n: qs.length, t: null, at: Date.now(), ids: qs.map(q => q.id) };
+    save();
+  } else {
     const fk = focusKey || plan.focus;
     qs = pickRound(S.qs, p, { n: kind === 'practice' ? 10 : (plan.n || 15), focus: fk ? SUBJECTS[fk].match : null, clusterW: clusterWeights() });
   }
   if (!qs.length) return toast('No questions available.');
-  S.round = { kind, focusKey, qs, i: 0, picked: null, results: [] };
+  S.round = { kind, focusKey, qs, i: 0, picked: null, results: [], t0: Date.now() };
   S.view = 'play'; location.hash = 'play'; render();
 }
 
@@ -353,18 +428,53 @@ function pick(i) {
   if (last && last.d === d) last.r = p.rating; else p.history = [...p.history, { d, r: p.rating }].slice(-400);
   const rec = dayRec(p, d); rec.q += 1; if (ok) rec.c += 1; rec.delta += dl;
   r.results.push({ id: q.id, ok, d: dl });
+  if (r.kind === 'duel' && rec.duel) { rec.duel.a += 1; if (ok) rec.duel.c += 1; }
   save(); render();
 }
 
 function nextQ() {
   const r = S.round;
   r.i += 1; r.picked = null;
-  if (r.i >= r.qs.length && r.kind !== 'mistakes') {
+  if (r.i >= r.qs.length && r.kind === 'duel') {
+    const rec = dayRec(me(), today());
+    if (rec.duel) rec.duel.t = Date.now() - r.t0;
+    save();
+  } else if (r.i >= r.qs.length && r.kind !== 'mistakes') {
     const p = me(), d = today(), rec = dayRec(p, d);
     if (!rec.blocks.quiz) { rec.blocks.quiz = true; markStreak(p, d); }
     save();
   }
   render();
+}
+
+// ---------- revise: PIB headlines ----------
+// The Sheet script reads pib.gov.in (refreshed at most every 3 hours); this phone keeps a copy for the day.
+function loadPib(force = false) {
+  if (!store.pib || S.pibState === 'loading' || (S.pibState !== 'idle' && !force)) return;
+  if (!force) {
+    try {
+      const c = JSON.parse(localStorage.getItem(PIB_KEY) || 'null');
+      if (c && c.day === today() && Date.now() - c.at < 3 * 3600000) { S.pib = c.data; S.pibState = 'ok'; return; }
+    } catch { /* no cache */ }
+  }
+  S.pibState = 'loading';
+  store.pib(force).then(data => {
+    S.pib = data; S.pibState = 'ok';
+    try { localStorage.setItem(PIB_KEY, JSON.stringify({ day: today(), at: Date.now(), data })); } catch { /* full */ }
+  }).catch(e => { S.pibState = e.message === 'bad action' ? 'old' : 'err'; }).finally(render);
+}
+function pibCard() {
+  if (!store.pib) return `<section class="card"><h2>PIB</h2><p class="muted">PIB headlines show here once the Google Sheet is connected. Until then: <a href="https://pib.gov.in/allRel.aspx" target="_blank" rel="noopener">pib.gov.in</a>.</p></section>`;
+  if (S.pibState === 'old') return `<section class="card"><h2>PIB</h2><p class="muted">The Sheet script needs its update before PIB headlines can show. SETUP.md, step 2b, has the two clicks.</p></section>`;
+  if (S.pibState === 'err') return `<section class="card"><h2>PIB</h2><p class="muted">Couldn't reach the Sheet for PIB headlines.</p><button class="btn" data-act="pibretry">Try again</button></section>`;
+  if (!S.pib) return `<section class="card"><h2>PIB</h2><p class="muted">Loading headlines…</p></section>`;
+  const items = S.pib.items || [], d = today();
+  const fresh = items.filter(x => x.seen === d), list = (fresh.length >= 5 ? fresh : items).slice(0, 15);
+  return `<section class="card"><div class="row between"><h2>PIB ${fresh.length ? 'today' : 'this week'}</h2><span class="muted">${items.length} in 7 days</span></div>
+    <p class="muted">Pick what fits the syllabus: schemes, reports, bodies, places, firsts. Turn each into a card.</p>
+    ${list.length ? list.map(x => `<div class="item pib"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>
+      <button class="chip" data-act="pibcard" data-id="${esc(x.id)}">Card</button></div>`).join('') : '<p class="muted">No releases yet. PIB posts through the day.</p>'}
+  </section>`;
 }
 
 // ---------- revise: CA cards ----------
@@ -389,12 +499,13 @@ function viewRevise() {
   const due = dueCards();
   const subjOpts = Object.entries(SUBJECTS).map(([k, s]) => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
   const recent = [...S.cards].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 15);
-  return `<section class="card"><div class="row between"><h2>CA cards</h2><span class="muted">${S.cards.length} shared</span></div>
+  loadPib();
+  return `${pibCard()}<section class="card"><div class="row between"><h2>CA cards</h2><span class="muted">${S.cards.length} shared</span></div>
     <button class="btn primary wide" data-act="review" ${due.length ? '' : 'disabled'}>Review ${due.length} due</button>
     <p class="muted">Cards come back after 1, 3, 7, 21 and 60 days. A miss sends a card back to day 1. Each of you has your own schedule.</p></section>
   <section class="card"><h2>Add a card</h2>
     <form data-form="card" class="stack">
-      <input name="front" data-keep maxlength="300" placeholder="Prompt, e.g. Which body publishes the Global Gender Gap Report?" required>
+      <input name="front" id="cardfront" data-keep maxlength="300" placeholder="Prompt, e.g. Which body publishes the Global Gender Gap Report?" required>
       <input name="back" data-keep maxlength="300" placeholder="Answer, e.g. World Economic Forum" required>
       <select name="subject" data-keep><option value="Current affairs">Current affairs</option>${subjOpts}</select>
       <button class="btn">Add for both of us</button>
@@ -477,7 +588,6 @@ function viewStats() {
   const p = me();
   const acc = p.games ? Math.round(100 * p.correct / p.games) : 0;
   const subs = Object.entries(p.subjects).sort((a, b) => b[1].n - a[1].n);
-  const mocks = Object.entries(p.days).filter(([, r]) => r.mock != null).sort().slice(-10);
   return `<section class="card"><h2>Rating</h2>${chart()}</section>
   <section class="card"><h2>${esc(nameOf(S.me))}</h2>
     <div class="grid4"><div><b>${p.games}</b><span>answered</span></div><div><b>${acc}%</b><span>accuracy</span></div>
@@ -488,7 +598,55 @@ function viewStats() {
     <div class="row">${Object.entries(OPTIONALS).map(([k, o]) => `<button class="chip ${optionalOf(S.me) === k ? 'on' : ''}" data-act="optional" data-id="${k}">${esc(o.name)}</button>`).join('')}</div>
     <p class="muted">Sets the optional blocks in your plan. Each of you has your own.</p></section>
   ${subs.length ? `<section class="card"><h2>By subject</h2><table class="tbl">${subs.map(([s, v]) => `<tr><td>${esc(s)}</td><td>${v.c}/${v.n}</td><td><div class="bar"><i style="width:${Math.round(100 * v.c / v.n)}%"></i></div></td></tr>`).join('')}</table></section>` : ''}
-  ${mocks.length ? `<section class="card"><h2>Mocks</h2><table class="tbl">${mocks.map(([d, r]) => `<tr><td>${fmtDate(d)}</td><td>${r.mock}</td></tr>`).join('')}</table></section>` : ''}`;
+  ${mockCard(p)}
+  ${syllabusCard(p)}`;
+}
+
+function coverage(p, id = p.id) {
+  const secs = syllabus(optionalOf(id));
+  const pre = secs.filter(s => s.key !== 'optional');
+  const all = pre.flatMap(s => s.topics.map(t => topicKey(s.key, t)));
+  return { secs, pct: all.length ? Math.round(100 * all.filter(k => p.syllabus[k]).length / all.length) : 0 };
+}
+function syllabusCard(p) {
+  const { secs, pct } = coverage(p), o = other(), op = coverage(S.players[o], o).pct;
+  const rows = secs.map(s => {
+    const done = s.topics.filter(t => p.syllabus[topicKey(s.key, t)]).length, open = S.sylOpen === s.key;
+    return `<button class="sylrow" data-act="syl" data-id="${s.key}" aria-expanded="${open}"><span>${esc(s.name)}</span><span class="muted">${done}/${s.topics.length}</span>
+      <span class="bar"><i style="width:${Math.round(100 * done / s.topics.length)}%"></i></span></button>
+      ${open ? `<div class="syltopics">${s.topics.map(t => { const k = topicKey(s.key, t); return `<label class="check"><input type="checkbox" data-act="topic" data-id="${esc(k)}" ${p.syllabus[k] ? 'checked' : ''}><span>${esc(t)}${p.syllabus[k] ? ` <small class="muted">${fmtDate(p.syllabus[k])}</small>` : ''}</span></label>`; }).join('')}</div>` : ''}`;
+  }).join('');
+  return `<section class="card"><div class="row between"><h2>Syllabus</h2><span class="muted">Prelims: you ${pct}% · ${esc(nameOf(o))} ${op}%</span></div>
+    <p class="muted">Topics tick themselves when you mark a study block Done. Tap a subject to tick or untick by hand.</p>${rows}</section>`;
+}
+
+function mockCard(p) {
+  const all = Object.entries(p.days).filter(([, r]) => r.mock != null).sort(([a], [b]) => a.localeCompare(b));
+  if (!all.length) return `<section class="card"><h2>Mocks</h2><p class="muted">Sunday tests and the April-May mocks show here against the ${CUTOFF.year} cutoff of ${CUTOFF.gs}.</p></section>`;
+  const gs = all.filter(([, r]) => r.mockKind !== 'csat').slice(-20), cs = all.filter(([, r]) => r.mockKind === 'csat').slice(-20);
+  const last = gs[gs.length - 1];
+  const gap = last ? +(last[1].mock - CUTOFF.gs).toFixed(2) : null;
+  return `<section class="card"><div class="row between"><h2>Mocks</h2>${last ? `<span class="delta-chip ${gap >= 0 ? 'up' : 'down'}">${gap >= 0 ? '+' : '−'}${Math.abs(gap)} vs cutoff</span>` : ''}</div>
+    ${gs.length ? mockChart(gs, CUTOFF.gs, `${CUTOFF.year} cutoff ${CUTOFF.gs}`, 'GS Paper I') : ''}
+    ${cs.length ? mockChart(cs, CUTOFF.csat, `Qualifying ${CUTOFF.csat}`, 'CSAT') : ''}
+    <p class="muted">General category. Past cutoffs: ${Object.entries(CUTOFF.past).map(([y, v]) => y + ' ' + v).join(', ')}. Aim 10-15 above the line.</p></section>`;
+}
+function mockChart(rows, line, lineLabel, name) {
+  const W = 320, H = 150, pl = 28, pr = 8, pt = 10, pb = 18;
+  const vals = rows.map(([, r]) => r.mock).concat(line);
+  const lo = Math.max(-70, Math.floor((Math.min(...vals) - 10) / 10) * 10), hi = Math.min(200, Math.ceil((Math.max(...vals) + 10) / 10) * 10);
+  const X = i => pl + (rows.length === 1 ? (W - pl - pr) / 2 : (W - pl - pr) * i / (rows.length - 1));
+  const Y = v => H - pb - (H - pt - pb) * (v - lo) / (hi - lo || 1);
+  const pts = rows.map(([, r], i) => `${X(i).toFixed(1)},${Y(r.mock).toFixed(1)}`).join(' ');
+  return `<h3>${esc(name)} <span class="muted">last ${rows[rows.length - 1][1].mock}</span></h3>
+    <svg viewBox="0 0 ${W} ${H}" class="chart mock" role="img" aria-label="${esc(name)} mock scores against ${esc(lineLabel)}">
+    <line class="cut" x1="${pl}" x2="${W - pr}" y1="${Y(line).toFixed(1)}" y2="${Y(line).toFixed(1)}"/>
+    <text class="axis" x="${W - pr}" y="${(Y(line) - 4).toFixed(1)}" text-anchor="end">${esc(lineLabel)}</text>
+    <text class="axis" x="0" y="${(Y(hi) + 4).toFixed(1)}">${hi}</text><text class="axis" x="0" y="${Y(lo).toFixed(1)}">${lo}</text>
+    ${rows.length > 1 ? `<polyline class="ln ln0" points="${pts}"/>` : ''}
+    ${rows.map(([d, r], i) => `<circle class="${r.mock >= line ? 'pt up' : 'pt down'}" cx="${X(i).toFixed(1)}" cy="${Y(r.mock).toFixed(1)}" r="4"><title>${fmtDate(d)}: ${r.mock}</title></circle>`).join('')}
+    <text class="axis" x="${pl}" y="${H - 4}">${fmtDate(rows[0][0])}</text>${rows.length > 1 ? `<text class="axis" x="${W - pr}" y="${H - 4}" text-anchor="end">${fmtDate(rows[rows.length - 1][0])}</text>` : ''}
+    </svg>`;
 }
 
 // ---------- exam: past-paper analysis ----------
@@ -548,6 +706,8 @@ async function onClick(e) {
     }
     case 'done': {
       dayRec(p, d).blocks[id] = true;
+      const blk = getDayPlan(d).blocks.find(b => b.id === id);
+      if (blk?.topics && blk.key) for (const t of blk.topics) p.syllabus[topicKey(blk.key, t)] ||= d;
       if (S.timer?.id === id) S.timer = null;
       checkDayComplete(p, d); save(); return render();
     }
@@ -565,6 +725,19 @@ async function onClick(e) {
     case 'optional': p.optional = id; save(); return render();
     case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; } return render();
     case 'showdone': S.showDone = !S.showDone; return render();
+    case 'caround': return startRound('ca');
+    case 'duel': return startRound('duel');
+    case 'pibretry': S.pibState = 'idle'; return loadPib(true);
+    case 'pibcard': {
+      const it = S.pib?.items?.find(x => x.id === id), f = document.getElementById('cardfront');
+      if (it && f) { f.value = it.title.slice(0, 300); f.closest('form').querySelector('[name=subject]').value = 'Current affairs'; f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.focus(); toast('Rewrite it as a question, add the answer, save.'); }
+      return;
+    }
+    case 'syl': S.sylOpen = S.sylOpen === id ? null : id; return render();
+    case 'topic': {
+      if (p.syllabus[id]) delete p.syllabus[id]; else p.syllabus[id] = d;
+      save(); return render();
+    }
   }
 }
 
@@ -582,6 +755,7 @@ async function onSubmit(e) {
       toast('Card added.');
     } else if (f.dataset.form === 'mock') {
       const rec = dayRec(p, d); rec.mock = Number(v.mock); rec.blocks[f.dataset.id] = true;
+      rec.mockKind = /csat/i.test(getDayPlan(d).blocks.find(b => b.id === f.dataset.id)?.label || '') ? 'csat' : 'gs';
       checkDayComplete(p, d); await save();
     }
     f.querySelectorAll('[data-keep]').forEach(el => { if (el.tagName === 'INPUT') el.value = ''; });

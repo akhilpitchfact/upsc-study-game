@@ -32,6 +32,14 @@ Free, runs on your Google account, a few KB per sync. Each phone checks for the 
 
 If you change `Code.gs` later: **Deploy → Manage deployments → Edit → Version: New version**, so the URL stays the same.
 
+### 2b. Turn on PIB headlines (2 minutes, once)
+
+The Sheet script reads PIB's press-release feed from pib.gov.in and keeps three weeks of headlines on a sheet called `pib`. It refreshes at most every 3 hours, whenever one of you opens the Revise tab.
+
+1. Open the Sheet → **Extensions → Apps Script.** Select all, paste the new `backend/Code.gs`, Save.
+2. In the function menu next to **Run**, pick **refreshPib** and press **Run**. Google asks again for access because the script now reads an outside site: Review permissions → your account → Advanced → Go to project → Allow. The log at the bottom shows how many headlines it read.
+3. **Deploy → Manage deployments → pencil (Edit) → Version: New version → Deploy.** The URL stays the same.
+
 ## 3. Deploy to GitHub Pages (current)
 
 Repo: `akhilpitchfact/upsc-study-game`. It was created private.
@@ -105,6 +113,11 @@ Then redeploy. Accepted shape per question (extra fields are ignored):
 - **Board:** shared to-dos, assign to either or both, optional due date.
 - **Optional:** per person (Akhil sociology, Abhini history), set in config.js or the Stats tab. Post-Prelims optional blocks follow it.
 - **Plan:** from the analysis. Daily: news 25 min, game quiz 15 (20 questions), subject 80. Base revision Dec 14 – Feb 28; second pass + CSAT (Tue, Fri) Mar 1 – Apr 15; mocks Apr 16 – May 22 (GS Wed and Sun, CSAT Sat); Sundays before that are 100-question tests. The optional waits until after Prelims, then Mains + optional to Aug 19.
+- **Current affairs round:** 10 questions from the bank's current-affairs set, newest event first, unseen ones before repeats. New questions arrive weekly.
+- **Daily duel:** the same 10 questions for both of you, picked from the date. One go a day; leaving early counts as it stands. You can't see the other's score until you've played. Higher score wins; a tie goes to the faster finish. Rated like any round, but it doesn't tick the quiz block.
+- **PIB:** today's PIB headlines in the Revise tab, with a Card button that starts a CA card from the headline. The News block links there.
+- **Syllabus:** every Prelims topic in the plan, plus your optional, in Stats. Marking a study block Done ticks its topics; tap a subject to tick by hand. Shows both players' Prelims coverage.
+- **Mocks:** logged scores on a chart against the 2025 general cutoff (92.66 for GS Paper I) and the CSAT qualifying mark (66.67). Past cutoffs: 2020 92.51, 2021 87.54, 2022 88.22, 2023 75.41, 2024 87.98.
 - **Quiz weighting:** questions near your rating, from today's subject, from clusters that appear most in 2023-2026 papers, and from clusters you get wrong.
 
 ## Files
