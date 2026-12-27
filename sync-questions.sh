@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 SRC="../data/questions.json"
 [ -f "$SRC" ] || { echo "No $SRC yet. The app keeps using data/sample-questions.json."; exit 0; }
 cp "$SRC" data/questions.json
+node build-analysis.mjs
 node --input-type=module -e "
 import fs from 'node:fs';
 import { normalize } from './js/questions.js';

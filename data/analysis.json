@@ -1,0 +1,533 @@
+{
+ "built": "2026-12-27",
+ "source": "upsc/data (Legacy IAS counts; own tagging of 2023-2026 GS Paper I)",
+ "subjects": [
+  {
+   "name": "Polity",
+   "early": 14,
+   "recent": 14.8
+  },
+  {
+   "name": "Economy",
+   "early": 19.2,
+   "recent": 14.5
+  },
+  {
+   "name": "Environment",
+   "early": 17.7,
+   "recent": 14.3
+  },
+  {
+   "name": "Geography",
+   "early": 8,
+   "recent": 14
+  },
+  {
+   "name": "Science & Tech",
+   "early": 12.3,
+   "recent": 13.5
+  },
+  {
+   "name": "History",
+   "early": 11.7,
+   "recent": 11.5
+  },
+  {
+   "name": "International Relations",
+   "early": 6.8,
+   "recent": 8.8
+  },
+  {
+   "name": "Art & Culture",
+   "early": 5.5,
+   "recent": 4.5
+  },
+  {
+   "name": "Society",
+   "early": 5.2,
+   "recent": 3.3
+  }
+ ],
+ "clusters": [
+  {
+   "subject": "History",
+   "cluster": "Ancient India",
+   "total": 23,
+   "trend": "rising",
+   "years": {
+    "2023": 6,
+    "2024": 3,
+    "2025": 6,
+    "2026": 8
+   }
+  },
+  {
+   "subject": "Environment",
+   "cluster": "Species, plants & ecology",
+   "total": 22,
+   "trend": "falling",
+   "years": {
+    "2023": 6,
+    "2024": 10,
+    "2025": 3,
+    "2026": 3
+   }
+  },
+  {
+   "subject": "International Relations",
+   "cluster": "Groupings & institutions",
+   "total": 19,
+   "trend": "rising",
+   "years": {
+    "2023": 5,
+    "2024": 1,
+    "2025": 5,
+    "2026": 8
+   }
+  },
+  {
+   "subject": "Misc & Security",
+   "cluster": "Security, awards, sports, misc",
+   "total": 18,
+   "trend": "falling",
+   "years": {
+    "2023": 5,
+    "2024": 7,
+    "2025": 5,
+    "2026": 1
+   }
+  },
+  {
+   "subject": "International Relations",
+   "cluster": "Places & events in news",
+   "total": 17,
+   "trend": "falling",
+   "years": {
+    "2023": 7,
+    "2024": 3,
+    "2025": 1,
+    "2026": 6
+   }
+  },
+  {
+   "subject": "Science & Tech",
+   "cluster": "Energy, materials & basic science",
+   "total": 17,
+   "trend": "falling",
+   "years": {
+    "2023": 5,
+    "2024": 5,
+    "2025": 4,
+    "2026": 3
+   }
+  },
+  {
+   "subject": "History",
+   "cluster": "Modern India & freedom struggle",
+   "total": 17,
+   "trend": "rising",
+   "years": {
+    "2023": 2,
+    "2024": 4,
+    "2025": 7,
+    "2026": 4
+   }
+  },
+  {
+   "subject": "Economy",
+   "cluster": "Markets & finance",
+   "total": 16,
+   "trend": "falling",
+   "years": {
+    "2023": 4,
+    "2024": 6,
+    "2025": 4,
+    "2026": 2
+   }
+  },
+  {
+   "subject": "Environment",
+   "cluster": "Climate change & frameworks",
+   "total": 14,
+   "trend": "rising",
+   "years": {
+    "2023": 3,
+    "2024": 1,
+    "2025": 6,
+    "2026": 4
+   }
+  },
+  {
+   "subject": "Geography",
+   "cluster": "Climatology",
+   "total": 13,
+   "trend": "falling",
+   "years": {
+    "2023": 2,
+    "2024": 7,
+    "2025": 3,
+    "2026": 1
+   }
+  },
+  {
+   "subject": "Geography",
+   "cluster": "World geography & maps",
+   "total": 12,
+   "trend": "falling",
+   "years": {
+    "2023": 4,
+    "2024": 5,
+    "2025": 3,
+    "2026": 0
+   }
+  },
+  {
+   "subject": "Schemes & Govt bodies",
+   "cluster": "Govt schemes",
+   "total": 12,
+   "trend": "steady",
+   "years": {
+    "2023": 3,
+    "2024": 3,
+    "2025": 3,
+    "2026": 3
+   }
+  },
+  {
+   "subject": "Geography",
+   "cluster": "Geomorphology & earth",
+   "total": 11,
+   "trend": "steady",
+   "years": {
+    "2023": 2,
+    "2024": 3,
+    "2025": 4,
+    "2026": 2
+   }
+  },
+  {
+   "subject": "Science & Tech",
+   "cluster": "Biotech & health",
+   "total": 11,
+   "trend": "falling",
+   "years": {
+    "2023": 5,
+    "2024": 2,
+    "2025": 2,
+    "2026": 2
+   }
+  },
+  {
+   "subject": "Science & Tech",
+   "cluster": "Defence tech",
+   "total": 11,
+   "trend": "rising",
+   "years": {
+    "2023": 1,
+    "2024": 2,
+    "2025": 3,
+    "2026": 5
+   }
+  },
+  {
+   "subject": "Economy",
+   "cluster": "Industry, trade & resources",
+   "total": 11,
+   "trend": "steady",
+   "years": {
+    "2023": 4,
+    "2024": 1,
+    "2025": 3,
+    "2026": 3
+   }
+  },
+  {
+   "subject": "Economy",
+   "cluster": "Banking, RBI & monetary",
+   "total": 10,
+   "trend": "falling",
+   "years": {
+    "2023": 3,
+    "2024": 3,
+    "2025": 1,
+    "2026": 3
+   }
+  },
+  {
+   "subject": "Polity",
+   "cluster": "Parliament & legislation",
+   "total": 10,
+   "trend": "falling",
+   "years": {
+    "2023": 1,
+    "2024": 6,
+    "2025": 1,
+    "2026": 2
+   }
+  },
+  {
+   "subject": "Science & Tech",
+   "cluster": "Emerging tech: AI, quantum, chips",
+   "total": 10,
+   "trend": "rising",
+   "years": {
+    "2023": 0,
+    "2024": 1,
+    "2025": 2,
+    "2026": 7
+   }
+  },
+  {
+   "subject": "Geography",
+   "cluster": "Indian geography & maps",
+   "total": 9,
+   "trend": "steady",
+   "years": {
+    "2023": 3,
+    "2024": 2,
+    "2025": 1,
+    "2026": 3
+   }
+  },
+  {
+   "subject": "Environment",
+   "cluster": "Pollution & resources",
+   "total": 9,
+   "trend": "steady",
+   "years": {
+    "2023": 2,
+    "2024": 3,
+    "2025": 3,
+    "2026": 1
+   }
+  },
+  {
+   "subject": "Economy",
+   "cluster": "Agriculture & commodities",
+   "total": 8,
+   "trend": "falling",
+   "years": {
+    "2023": 3,
+    "2024": 3,
+    "2025": 2,
+    "2026": 0
+   }
+  },
+  {
+   "subject": "Polity",
+   "cluster": "Constitution text & features",
+   "total": 8,
+   "trend": "falling",
+   "years": {
+    "2023": 3,
+    "2024": 2,
+    "2025": 1,
+    "2026": 2
+   }
+  },
+  {
+   "subject": "Science & Tech",
+   "cluster": "Space",
+   "total": 8,
+   "trend": "falling",
+   "years": {
+    "2023": 3,
+    "2024": 2,
+    "2025": 2,
+    "2026": 1
+   }
+  },
+  {
+   "subject": "Art & Culture",
+   "cluster": "Music, literature, religion & heritage lists",
+   "total": 8,
+   "trend": "rising",
+   "years": {
+    "2023": 0,
+    "2024": 3,
+    "2025": 1,
+    "2026": 4
+   }
+  },
+  {
+   "subject": "Economy",
+   "cluster": "Fiscal policy & budget",
+   "total": 7,
+   "trend": "rising",
+   "years": {
+    "2023": 1,
+    "2024": 0,
+    "2025": 5,
+    "2026": 1
+   }
+  },
+  {
+   "subject": "Polity",
+   "cluster": "Rights, writs & judiciary",
+   "total": 7,
+   "trend": "falling",
+   "years": {
+    "2023": 4,
+    "2024": 2,
+    "2025": 0,
+    "2026": 1
+   }
+  },
+  {
+   "subject": "Economy",
+   "cluster": "Payments & digital economy",
+   "total": 7,
+   "trend": "rising",
+   "years": {
+    "2023": 0,
+    "2024": 0,
+    "2025": 2,
+    "2026": 5
+   }
+  },
+  {
+   "subject": "Polity",
+   "cluster": "Federalism & local govt",
+   "total": 6,
+   "trend": "falling",
+   "years": {
+    "2023": 1,
+    "2024": 3,
+    "2025": 2,
+    "2026": 0
+   }
+  },
+  {
+   "subject": "Polity",
+   "cluster": "Executive: President, Governor",
+   "total": 6,
+   "trend": "rising",
+   "years": {
+    "2023": 2,
+    "2024": 0,
+    "2025": 4,
+    "2026": 0
+   }
+  },
+  {
+   "subject": "Polity",
+   "cluster": "Schedules & tribal areas",
+   "total": 6,
+   "trend": "steady",
+   "years": {
+    "2023": 1,
+    "2024": 2,
+    "2025": 2,
+    "2026": 1
+   }
+  },
+  {
+   "subject": "History",
+   "cluster": "Medieval India",
+   "total": 6,
+   "trend": "falling",
+   "years": {
+    "2023": 3,
+    "2024": 1,
+    "2025": 2,
+    "2026": 0
+   }
+  },
+  {
+   "subject": "Society & Ethics",
+   "cluster": "Society & ethics",
+   "total": 6,
+   "trend": "rising",
+   "years": {
+    "2023": 1,
+    "2024": 1,
+    "2025": 0,
+    "2026": 4
+   }
+  },
+  {
+   "subject": "Art & Culture",
+   "cluster": "Architecture, sculpture & painting",
+   "total": 6,
+   "trend": "rising",
+   "years": {
+    "2023": 1,
+    "2024": 0,
+    "2025": 0,
+    "2026": 5
+   }
+  },
+  {
+   "subject": "Economy",
+   "cluster": "Development & misc economy",
+   "total": 6,
+   "trend": "rising",
+   "years": {
+    "2023": 0,
+    "2024": 2,
+    "2025": 1,
+    "2026": 3
+   }
+  },
+  {
+   "subject": "Environment",
+   "cluster": "Protected areas & conventions",
+   "total": 4,
+   "trend": "falling",
+   "years": {
+    "2023": 3,
+    "2024": 0,
+    "2025": 0,
+    "2026": 1
+   }
+  },
+  {
+   "subject": "Polity",
+   "cluster": "Constitutional & statutory bodies",
+   "total": 3,
+   "trend": "steady",
+   "years": {
+    "2023": 1,
+    "2024": 0,
+    "2025": 1,
+    "2026": 1
+   }
+  },
+  {
+   "subject": "Polity",
+   "cluster": "Amendments & basic structure",
+   "total": 2,
+   "trend": "steady",
+   "years": {
+    "2023": 0,
+    "2024": 1,
+    "2025": 1,
+    "2026": 0
+   }
+  },
+  {
+   "subject": "International Relations",
+   "cluster": "Climate diplomacy",
+   "total": 2,
+   "trend": "rising",
+   "years": {
+    "2023": 0,
+    "2024": 0,
+    "2025": 2,
+    "2026": 0
+   }
+  },
+  {
+   "subject": "Geography",
+   "cluster": "Time zones & date line",
+   "total": 2,
+   "trend": "rising",
+   "years": {
+    "2023": 0,
+    "2024": 0,
+    "2025": 2,
+    "2026": 0
+   }
+  }
+ ]
+}

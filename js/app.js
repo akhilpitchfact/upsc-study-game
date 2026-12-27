@@ -14,7 +14,7 @@ const ME_KEY = 'upsc-game-v1:me';
 let CFG, store;
 const S = {
   view: 'today', me: null, players: {}, todos: [], cards: [],
-  qs: [], qsrc: '', round: null, review: null, timer: null, showDone: false, armed: null,
+  analysis: null, qs: [], qsrc: '', round: null, review: null, timer: null, showDone: false, armed: null,
 };
 
 const $ = sel => document.querySelector(sel);
@@ -32,7 +32,7 @@ const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
 function freshPlayer(id) {
   return {
     id, name: nameOf(id), rating: START_RATING, games: 0, correct: 0,
-    history: [], recent: [], mistakes: [], subjects: {}, days: {}, cardBoxes: {},
+    history: [], recent: [], mistakes: [], subjects: {}, clusters: {}, days: {}, cardBoxes: {},
     streak: { current: 0, best: 0, last: null, freezes: 0 },
   };
 }
@@ -93,6 +93,7 @@ async function boot() {
 
   const { source, questions } = await loadQuestions();
   S.qs = questions; S.qsrc = source;
+  try { const r = await fetch('data/analysis.json', { cache: 'no-cache' }); if (r.ok) S.analysis = await r.json(); } catch { /* optional */ }
 
   for (const p of CFG.players) {
     store.subscribePlayer(p.id, data => { S.players[p.id] = withDefaults(p.id, data); render(); });
@@ -128,7 +129,7 @@ function render() {
 
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + S.view));
   $('#nav').hidden = false;
-  const views = { today: viewToday, play: viewPlay, revise: viewRevise, board: viewBoard, stats: viewStats };
+  const views = { today: viewToday, play: viewPlay, revise: viewRevise, board: viewBoard, stats: viewStats, exam: viewExam };
   $('#main').innerHTML = (views[S.view] || viewToday)() + footer();
 
   document.querySelectorAll('[data-keep]').forEach(el => { if (keep[el.name] != null) el.value = keep[el.name]; });
@@ -174,7 +175,7 @@ function viewToday() {
     <h1>${esc(plan.title)}</h1>
   </section>
   <section class="duo">${CFG.players.map(p => playerCard(p.id, d)).join('')}</section>
-  ${plan.warn ? `<p class="warn">Mains with an optional needs more than 2 hours a day. Plan for 4 after Prelims.</p>` : ''}
+  ${plan.warn ? `<p class="warn">Mains with an optional needs roughly 6-8 hours a day for about 10 weeks. Plan time off or leave.</p>` : ''}
   <section class="card"><div class="row between"><h2>Today</h2><span class="muted">${total} min</span></div>${blocks || '<p>Nothing scheduled.</p>'}</section>
   ${upcomingTodos()}`;
 }
@@ -247,6 +248,8 @@ function viewPlay() {
   </section>`;
 }
 
+const clusterWeights = () => S.analysis ? Object.fromEntries(S.analysis.clusters.map(c => [c.cluster, c.total])) : null;
+
 function startRound(kind, focusKey) {
   const p = me();
   const plan = getDayPlan(today());
@@ -254,7 +257,7 @@ function startRound(kind, focusKey) {
   if (kind === 'mistakes') qs = pickRound(S.qs, p, { n: Math.min(15, p.mistakes.length), onlyIds: p.mistakes });
   else {
     const fk = focusKey || plan.focus;
-    qs = pickRound(S.qs, p, { n: kind === 'practice' ? 10 : (plan.n || 15), focus: fk ? SUBJECTS[fk].match : null });
+    qs = pickRound(S.qs, p, { n: kind === 'practice' ? 10 : (plan.n || 15), focus: fk ? SUBJECTS[fk].match : null, clusterW: clusterWeights() });
   }
   if (!qs.length) return toast('No questions available.');
   S.round = { kind, focusKey, qs, i: 0, picked: null, results: [] };
@@ -269,6 +272,7 @@ function pick(i) {
   const dl = eloDelta(p.rating, qRating(q), ok, p.games);
   p.rating += dl; p.games += 1; if (ok) p.correct += 1;
   const sub = (p.subjects[q.subject] ||= { n: 0, c: 0 }); sub.n += 1; if (ok) sub.c += 1;
+  const cl = (p.clusters[q.area || q.subject] ||= { n: 0, c: 0 }); cl.n += 1; if (ok) cl.c += 1;
   p.recent = [...p.recent.filter(x => x !== q.id), q.id].slice(-400);
   p.mistakes = ok ? p.mistakes.filter(x => x !== q.id) : [...p.mistakes.filter(x => x !== q.id), q.id].slice(-200);
   const last = p.history[p.history.length - 1];
@@ -411,6 +415,35 @@ function viewStats() {
     <p class="muted">Sets the optional blocks in your plan. Each of you has your own.</p></section>
   ${subs.length ? `<section class="card"><h2>By subject</h2><table class="tbl">${subs.map(([s, v]) => `<tr><td>${esc(s)}</td><td>${v.c}/${v.n}</td><td><div class="bar"><i style="width:${Math.round(100 * v.c / v.n)}%"></i></div></td></tr>`).join('')}</table></section>` : ''}
   ${mocks.length ? `<section class="card"><h2>Mocks</h2><table class="tbl">${mocks.map(([d, r]) => `<tr><td>${fmtDate(d)}</td><td>${r.mock}</td></tr>`).join('')}</table></section>` : ''}`;
+}
+
+// ---------- exam: past-paper analysis ----------
+function viewExam() {
+  const a = S.analysis;
+  if (!a) return `<section class="card"><h2>Exam trends</h2><p class="muted">data/analysis.json isn't there. Run sync-questions.sh.</p></section>`;
+  const p = me();
+  const max = Math.max(...a.subjects.map(x => x.recent || 0));
+  const bars = a.subjects.map(x => `<tr><td>${esc(x.name)}</td><td><b>${x.recent ?? '–'}</b> <span class="muted">${x.early ?? '–'}</span></td>
+    <td><div class="bar"><i style="width:${Math.round(100 * (x.recent || 0) / max)}%"></i></div></td></tr>`).join('');
+  const acc = c => { const st = p.clusters[c.cluster]; return st && st.n ? `${st.c}/${st.n}` : '–'; };
+  const top = a.clusters.slice(0, 12).map(c => `<tr><td>${esc(c.cluster)}<br><span class="muted">${esc(c.subject)}</span></td>
+    <td><b>${c.total}</b> <span class="muted">${esc(c.trend)}</span></td><td>${acc(c)}</td></tr>`).join('');
+  const weak = a.clusters.filter(c => c.total >= 6).map(c => ({ c, st: p.clusters[c.cluster] }))
+    .filter(x => x.st && x.st.n >= 5 && x.st.c / x.st.n < 0.6)
+    .sort((x, y) => (y.c.total * (1 - y.st.c / y.st.n)) - (x.c.total * (1 - x.st.c / x.st.n))).slice(0, 3);
+  return `<section class="card"><h2>Prelims in short</h2>
+    <p>Six subjects carry about 80 of 100 questions: Polity, Economy, Environment, Geography, Science & Tech, History. None can be skipped.</p>
+    <p>News now shows up inside subject questions, mostly S&T, Environment and IR, from the last 2-3 years.</p>
+    <p>Statement and pairs questions dominate. Exact knowledge wins; half-knowledge loses marks.</p>
+    <p>Two focused hours a day is enough for Prelims, not for the optional too. Park the optional until after May 23.</p></section>
+  <section class="card"><h2>Your weak spots</h2>${weak.length
+    ? weak.map(x => `<div class="item"><div><b>${esc(x.c.cluster)}</b><br><span class="muted">${x.st.c}/${x.st.n} right · ${x.c.total} questions in 4 papers</span></div></div>`).join('')
+    : '<p class="muted">Answer at least 5 questions in a cluster to see it here. Quiz rounds already lean toward high-yield and weak clusters.</p>'}</section>
+  <section class="card"><h2>Questions per paper</h2><p class="muted">Average, 2023-2026 in bold, 2015-2020 in grey. Legacy IAS counts.</p>
+    <table class="tbl">${bars}</table></section>
+  <section class="card"><h2>Most-asked clusters, 2023-2026</h2><p class="muted">Questions across 4 papers, trend, and your score.</p>
+    <table class="tbl">${top}</table>
+    <p class="muted">Full write-up: <a href="analysis/UPSC_2027_Prelims_analysis_and_plan.docx">Prelims analysis and plan (Word)</a></p></section>`;
 }
 
 // ---------- events ----------

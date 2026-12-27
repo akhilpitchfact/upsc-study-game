@@ -3,9 +3,10 @@
 
 export const PRELIMS = '2027-05-23';
 export const MAINS = '2027-08-20';
-const START = '2026-12-14';       // Monday. Phase 1 starts.
-const P2 = '2027-03-15';          // Monday. Prelims revision + mocks.
-const P3 = '2027-05-17';          // Final week.
+// Phases follow upsc/analysis/prelims_analysis_and_plan.md (Dec 13, 2026).
+const START = '2026-12-14';       // Monday. Phase 1: base revision, 11 weeks.
+const P2 = '2027-03-01';          // Monday. Phase 2: second pass + current affairs + CSAT.
+const P3 = '2027-04-16';          // Phase 3: mocks and revision.
 const P4 = '2027-05-24';          // Mains + optional.
 
 export function daysBetween(a, b) { // b - a in days
@@ -83,10 +84,30 @@ export const OPTIONALS = {
   history: { name: 'History', source: 'Old NCERTs, Upinder Singh, Satish Chandra, Bipan Chandra, Norman Lowe', topics: HISTORY },
 };
 
-const P1_WEEKS = ['polity', 'polity', 'economy', 'economy', 'geography', 'geography', 'environment', 'environment',
-  'modern', 'ancient', 'culture', 'scitech', 'ir'];
-const P2_WEEKS = [['polity'], ['economy'], ['modern', 'ancient', 'culture'], ['geography'], ['environment', 'scitech'],
-  ['ca'], ['polity', 'economy'], ['modern', 'geography'], ['environment', 'scitech', 'ir']];
+// Phase 1 study days (Mon-Sat) per subject, from the analysis: Polity 2 wk, Economy 2, Geography 2,
+// Environment 1.5, History + Art & Culture 2 (ancient first), S&T 1, IR 0.5. 66 days = 11 weeks x 6.
+const P1_SEGMENTS = [['polity', 12], ['economy', 12], ['geography', 12], ['environment', 9],
+  ['ancient', 5], ['modern', 4], ['culture', 3], ['scitech', 6], ['ir', 3]];
+// Phase 2 second pass: days per subject (Mon, Wed, Thu, Sat; Tue and Fri are CSAT).
+const P2_SEGMENTS = [['economy', 4], ['polity', 3], ['geography', 3], ['environment', 3], ['ancient', 2], ['modern', 2],
+  ['culture', 1], ['scitech', 3], ['ir', 2], ['ca', 4]];
+
+// Which segment and topics fall on study day i (0-based) of a phase.
+function segmentDay(segments, i) {
+  let k = 0;
+  for (const [key, days] of segments) {
+    if (i < k + days) {
+      const j = i - k, t = SUBJECTS[key].topics;
+      const a = Math.floor(j * t.length / days), b = Math.max(a + 1, Math.floor((j + 1) * t.length / days));
+      return { key, topics: t.slice(a, b) };
+    }
+    k += days;
+  }
+  const [key] = segments[segments.length - 1];
+  return { key, topics: ['Catch-up: weakest cluster on the Exam tab'] };
+}
+const studyIndex = (from, d) => { const n = daysBetween(from, d); return n - Math.floor(n / 7); }; // skips Sundays
+
 const GS_PAPERS = ['GS1: history, society, geography', 'GS2: polity, governance, IR', 'GS3: economy, environment, S&T, security',
   'GS4: ethics case study', 'GS2: polity, governance, IR', 'GS3: economy, environment, S&T, security'];
 
@@ -103,50 +124,55 @@ export function getDayPlan(d, optional = 'sociology') {
       block('ca', 'ca', 'Current affairs', 30, "Read today's paper. Add 3 CA cards."),
     ], n: 15 };
   }
+  const news = block('ca', 'ca', 'News', 25, 'Newspaper summary or PIB. Note facts by subject; add 3 CA cards.');
+  const quiz = block('quiz', 'quiz', 'Game quiz', 15, '20 questions, weighted to high-yield and weak clusters.');
+  const sundayTest = (phase, phaseName) => ({ phase, phaseName, title: '100-question test', blocks: [
+    block('mock', 'mock', '100-question test (offline)', 120, 'A past paper (2013 on) or a full mock, 2 hours, OMR sheet. Log your score.'),
+  ], n: 0 });
   if (d < P2) {
-    const w = Math.floor(daysBetween(START, d) / 7);
-    if (dow === 6) {
-      return { phase: 1, phaseName: 'Foundation', title: opt.name + ' + weekly review', subject: null, blocks: [
-        block('soc', 'study', opt.name, 90, OT[Math.min(w, OT.length - 1)] + '. Source: ' + opt.source + '.'),
-        block('quiz', 'quiz', 'Weekly review round', 30, "20 questions, weighted to this week's subject."),
-      ], n: 20, focus: P1_WEEKS[w] };
-    }
-    const key = P1_WEEKS[w];
+    if (dow === 6) return sundayTest(1, 'Base revision');
+    const { key, topics } = segmentDay(P1_SEGMENTS, studyIndex(START, d));
     const s = SUBJECTS[key];
-    const firstWeek = P1_WEEKS.indexOf(key);
-    const topic = s.topics[Math.min((w - firstWeek) * 6 + dow, s.topics.length - 1)];
-    return { phase: 1, phaseName: 'Foundation', title: s.name + ': ' + topic, subject: key, blocks: [
-      block('quiz', 'quiz', 'Rated round', 20, '15 questions.'),
-      block('static', 'study', s.name, 50, topic + '. Source: ' + s.source + '.'),
-      block('ca', 'ca', 'Current affairs', 30, 'Newspaper. Add 3 CA cards, each linked to a static topic.'),
-      block('review', 'review', 'Cards + mistakes', 20, 'Due CA cards, then your mistakes.'),
-    ], n: 15, focus: key };
+    return { phase: 1, phaseName: 'Base revision', title: s.name + ': ' + topics.join('; '), subject: key, blocks: [
+      news, quiz,
+      block('static', 'study', s.name, 80, topics.join('; ') + '. Source: ' + s.source + '. Last day of a subject: its past questions.'),
+    ], n: 20, focus: key };
   }
   if (d < P3) {
-    const w = Math.floor(daysBetween(P2, d) / 7);
-    if (dow === 6) {
-      return { phase: 2, phaseName: 'Revision + mocks', title: 'Full mock', blocks: [
-        block('mock', 'mock', 'Full GS mock (offline)', 120, '100 questions, 2 hours, OMR sheet. Log your score.'),
-      ], n: 0 };
+    if (dow === 6) return sundayTest(2, 'Second pass');
+    if (dow === 1 || dow === 4) {
+      return { phase: 2, phaseName: 'Second pass', title: 'CSAT practice', blocks: [
+        news, quiz, block('csat', 'study', 'CSAT', 80, 'One timed CSAT set: comprehension, quant, reasoning. It qualifies at 33 per cent; 2023 and 2026 were tough.'),
+      ], n: 20 };
     }
-    const keys = P2_WEEKS[Math.min(w, P2_WEEKS.length - 1)];
-    const all = keys.flatMap(k => SUBJECTS[k].topics.filter(t => !t.startsWith('Revision')));
-    const per = Math.ceil(all.length / 6);
-    const today = all.slice(dow * per, dow * per + per);
-    const names = keys.map(k => SUBJECTS[k].name).join(', ');
-    return { phase: 2, phaseName: 'Revision + mocks', title: 'Second reading: ' + names, subject: keys[0], blocks: [
-      block('quiz', 'quiz', 'Rated round', 30, '20 questions.'),
-      block('static', 'study', 'Revision: ' + names, 45, (today.join('; ') || 'Catch-up') + '. Then 1 PYQ set.'),
-      block('ca', 'ca', 'Current affairs', 25, 'Newspaper + monthly compilation.'),
-      block('review', 'review', 'Cards + mistakes', 20, 'Due CA cards, then your mistakes.'),
-    ], n: 20, focus: keys[0] };
+    const n = daysBetween(P2, d), i = Math.floor(n / 7) * 4 + [0, null, 1, 2, null, 3][dow];
+    const { key, topics } = segmentDay(P2_SEGMENTS, i);
+    const s = SUBJECTS[key];
+    const extra = key === 'economy' ? ' Include Union Budget 2027-28 and the Economic Survey.' : '';
+    return { phase: 2, phaseName: 'Second pass', title: 'Second pass: ' + s.name, subject: key, blocks: [
+      block('ca', 'ca', 'News', 25, 'Newspaper, plus one month of a CA compilation (from Jan 2025 on).'), quiz,
+      block('static', 'study', 'Second pass: ' + s.name, 80, topics.join('; ') + '. Faster than the first pass; finish with past questions.' + extra),
+    ], n: 20, focus: key };
+  }
+  if (d < PRELIMS && daysBetween(d, PRELIMS) <= 3) {
+    return { phase: 3, phaseName: 'Final days', title: 'Light revision. Sleep on time.', blocks: [
+      quiz, block('review', 'review', 'Cards + mistakes', 60, 'Your short notes and mistakes only. No mocks now.'),
+    ], n: 20 };
   }
   if (d < PRELIMS) {
-    return { phase: 3, phaseName: 'Final week', title: 'Light revision. Sleep on time.', blocks: [
-      block('quiz', 'quiz', 'Rated round', 20, '15 questions.'),
-      block('mock', 'mock', 'Half mock (offline)', 60, '50 questions in 60 minutes. Log your score.'),
-      block('review', 'review', 'Revision', 40, 'Due CA cards, mistakes, your own short notes.'),
-    ], n: 15 };
+    if (dow === 2 || dow === 6) {
+      return { phase: 3, phaseName: 'Mocks', title: 'Full GS Paper I mock', blocks: [
+        block('mock', 'mock', 'GS Paper I mock (offline)', 120, '100 questions, 2 hours. Log your score, then list every wrong answer.'),
+      ], n: 0 };
+    }
+    if (dow === 5) {
+      return { phase: 3, phaseName: 'Mocks', title: 'CSAT paper', blocks: [
+        block('mock', 'mock', 'CSAT paper (offline)', 120, '80 questions, 2 hours. Log your score.'),
+      ], n: 0 };
+    }
+    return { phase: 3, phaseName: 'Mocks', title: 'Revise from your notes and mistakes', blocks: [
+      news, quiz, block('review', 'review', 'Cards + mistakes', 80, 'Only your own notes, due CA cards and the mistakes round. No new books.'),
+    ], n: 20 };
   }
   if (d === PRELIMS) {
     return { phase: 3, phaseName: 'Prelims', title: 'Prelims today', blocks: [

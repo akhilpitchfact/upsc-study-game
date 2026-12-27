@@ -1,0 +1,401 @@
+year,qno,subject,sub_subject,cluster,topic,static_or_current,source
+2023,1,Geography,Geography,Indian geography & maps,Indian rivers and lakes,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,2,Geography,Geography,Indian geography & maps,Indian port characteristics,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,3,Environment,Environment,"Species, plants & ecology",Deciduous tree species,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,4,Economy,Economy,Agriculture & commodities,India-China agriculture comparison,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,5,Geography,Geography,Geomorphology & earth,Coastal marshland formation,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,6,Geography,Geography,World geography & maps,Coastal mineral resources,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,7,Geography,Geography,World geography & maps,Global cobalt production,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,8,Geography,Geography,World geography & maps,Congo Basin countries,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,9,Geography,Geography,Indian geography & maps,Indian hill ranges,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,10,International Relations,IR,Places & events in news,India connectivity projects,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,11,Science & Tech,Sci&Tech,"Energy, materials & basic science",Uranium and coal electricity,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,12,Environment,Environment,"Species, plants & ecology",Marsupial distribution,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,13,Environment,Environment,Protected areas & conventions,Invasive Species Specialist Group,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,14,Environment,Environment,"Species, plants & ecology",Nocturnal fauna activity,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,15,Environment,Environment,"Species, plants & ecology",Honeybee waggle dance,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,16,Science & Tech,Sci&Tech,Biotech & health,Medicinal and psychoactive mushrooms,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,17,Environment,Environment,"Species, plants & ecology",Indian squirrel behaviour,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,18,Science & Tech,Sci&Tech,Biotech & health,Extremophile microorganisms,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,19,Environment,Environment,"Species, plants & ecology",Animal tool use,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,20,Science & Tech,Sci&Tech,"Energy, materials & basic science",Hydrofluorocarbon applications,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,21,Economy,Economy,Markets & finance,InvIT taxation and SARFAESI,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,22,Economy,Economy,"Banking, RBI & monetary",Central bank interest rate hikes,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,23,Environment,Environment,Climate change & frameworks,Carbon markets and climate,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,24,Economy,Economy,"Banking, RBI & monetary",RBI sterilization operations,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,25,Economy,Economy,Markets & finance,Capital market segments,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,26,Economy,Economy,Agriculture & commodities,Small Farmer Large Field,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,27,Economy,Economy,Agriculture & commodities,Niger seed MSP and cultivation,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,28,Economy,Economy,Markets & finance,Intangible investments,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,29,Economy,Economy,Fiscal policy & budget,Finance Commission tax devolution,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,30,International Relations,IR,Groupings & institutions,UNOPS S3i infrastructure initiative,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,31,Polity,Polity,"Rights, writs & judiciary",Due process of law,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,32,Polity,Polity,Federalism & local govt,Prison administration under states,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,33,Polity,Polity,Constitution text & features,Purpose of a Constitution,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,34,Polity,Polity,"Rights, writs & judiciary",Amendments overriding Fundamental Rights,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,35,Polity,Polity,Constitutional & statutory bodies,Constitutional versus statutory bodies,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,36,Polity,Polity,"Executive: President, Governor",Presidential election provisions,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,37,Polity,Polity,Parliament & legislation,Money and Finance Bills,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,38,Environment,Environment,Protected areas & conventions,Community Reserve notification,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,39,Polity,Polity,Schedules & tribal areas,Scheduled Areas administration,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,40,Polity,Polity,"Rights, writs & judiciary",Article 335 and reservations,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,41,History,History-Ancient,Ancient India,Dhanyakataka Buddhist centre,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,42,History,History-Ancient,Ancient India,Stupa origin and function,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,43,History,History-Ancient,Ancient India,Sangam-era port towns,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,44,History,History-Ancient,Ancient India,Vattakirutal Sangam practice,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,45,History,History-Medieval,Medieval India,Early medieval dynasties origins,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,46,History,History-Ancient,Ancient India,Ancient literary works and authors,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,47,History,History-Ancient,Ancient India,Jain doctrine of souls,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,48,History,History-Medieval,Medieval India,Vijayanagara irrigation infrastructure,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,49,History,History-Medieval,Medieval India,Gujarat Diu Portuguese surrender,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,50,History,History-Modern,Modern India & freedom struggle,Charter Acts and Governor General,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,51,Schemes & Govt bodies,Schemes,Govt schemes,Janani Suraksha Yojana objectives,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,52,Schemes & Govt bodies,Schemes,Govt schemes,Anaemia Mukt Bharat strategy,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,53,Science & Tech,Sci&Tech,"Energy, materials & basic science",Carbon fibre applications and recycling,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,54,Science & Tech,Sci&Tech,"Energy, materials & basic science",Accelerometer applications,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,55,Science & Tech,Sci&Tech,Biotech & health,Biofilters in aquaculture,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,56,Science & Tech,Sci&Tech,Space,Celestial object definitions,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,57,Science & Tech,Sci&Tech,Space,National satellite navigation systems,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,58,Science & Tech,Sci&Tech,Defence tech,Ballistic and cruise missiles,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,59,Environment,Environment,Pollution & resources,Mercury pollution sources,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,60,Science & Tech,Sci&Tech,"Energy, materials & basic science",Green hydrogen applications,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,61,International Relations,IR,Places & events in news,Countries bordering Ukraine,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,62,Geography,Geography,Climatology,Insolation and atmospheric absorption,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,63,Geography,Geography,World geography & maps,Tropical rainforest soil nutrients,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,64,Geography,Geography,Climatology,Land-ocean temperature contrast,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,65,Geography,Geography,Geomorphology & earth,P and S seismic waves,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,66,Economy,Economy,"Industry, trade & resources",Coal thermal power plants,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,67,Science & Tech,Sci&Tech,Biotech & health,Wolbachia method,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,68,Environment,Environment,Climate change & frameworks,Carbon capture and sequestration,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,69,Science & Tech,Sci&Tech,Biotech & health,Aerial metagenomics,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,70,Science & Tech,Sci&Tech,Space,Microsatellite DNA applications,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,71,Economy,Economy,"Industry, trade & resources",MSMED Act classification,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,72,Economy,Economy,"Banking, RBI & monetary",Central bank digital currencies,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,73,Economy,Economy,Markets & finance,Beta in finance,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,74,Schemes & Govt bodies,Schemes,Govt schemes,Self-Help Group programme,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,75,Society & Ethics,Society,Society & ethics,Decentralized public health care,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,76,Environment,Environment,Pollution & resources,India groundwater extraction,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,77,Polity,Polity,"Rights, writs & judiciary",Preventive detention and PTA,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,78,International Relations,IR,Places & events in news,Somalia famine crisis,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,79,Environment,Environment,Protected areas & conventions,Nagoya Protocol benefit sharing,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,80,Polity,Polity,"Executive: President, Governor",Presidential election vote value,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,81,History,History-Modern,Modern India & freedom struggle,Colonial-era officials and surveys,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,82,Art & Culture,Art&Culture,"Architecture, sculpture & painting",Indian cave shrines,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,83,Misc & Security,Misc,"Security, awards, sports, misc",National Handloom Day,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,84,Polity,Polity,Constitution text & features,Flag Code of India,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,85,Polity,Polity,Constitution text & features,Constitution Day significance,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,86,Economy,Economy,"Industry, trade & resources",Switzerland gold trade,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,87,International Relations,IR,Groupings & institutions,US-EU Trade and Technology Council,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,88,Economy,Economy,"Industry, trade & resources",India exports and PLI scheme,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,89,International Relations,IR,Groupings & institutions,EU Stability and Growth Pact,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,90,International Relations,IR,Groupings & institutions,Global Compact for Migration,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,91,Misc & Security,Misc,"Security, awards, sports, misc",Home Guards role and structure,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,92,Misc & Security,Misc,"Security, awards, sports, misc",Offences under Indian laws,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,93,International Relations,IR,Places & events in news,Conflict regions in news,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,94,International Relations,IR,Places & events in news,Israel-Arab diplomatic relations,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,95,Misc & Security,Misc,"Security, awards, sports, misc",Indian sports awards,Static,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,96,Misc & Security,Misc,"Security, awards, sports, misc",44th Chess Olympiad 2022,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,97,International Relations,IR,Places & events in news,Regional conflict locations,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,98,International Relations,IR,Places & events in news,Coups in Sahel Africa,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,99,Environment,Environment,Climate change & frameworks,Green hydrogen decarbonization role,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2023,100,International Relations,IR,Groupings & institutions,G20 origins and priorities,Current,clearias.com/upsc-prelims-2023-questions-general-studies-paper-1
+2024,1,Polity,Polity,Federalism & local govt,Delimitation Commissions constituted,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,2,Polity,Polity,Schedules & tribal areas,Eighth Schedule language inclusions,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,3,History,History-Modern,Modern India & freedom struggle,Political parties and leaders,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,4,Polity,Polity,Constitution text & features,Constitutional parts structure,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,5,Polity,Polity,Federalism & local govt,Union-State legislative subjects,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,6,Polity,Polity,"Rights, writs & judiciary",Right to privacy basis,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,7,Misc & Security,Misc,"Security, awards, sports, misc",CDS duties and role,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,8,Misc & Security,Misc,"Security, awards, sports, misc",Army local population upliftment operations,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,9,Geography,Geography,World geography & maps,World's longest international border,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,10,Polity,Polity,Parliament & legislation,Lok Sabha Ethics Committee,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,11,History,History-Modern,Modern India & freedom struggle,Constituent Assembly provisional president,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,12,History,History-Modern,Modern India & freedom struggle,Government of India Act 1935,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,13,Art & Culture,Art&Culture,"Music, literature, religion & heritage lists",Bhasa's dramatic works,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,14,History,History-Ancient,Ancient India,Sanghabhuti's Buddhist commentary,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,15,Art & Culture,Art&Culture,"Music, literature, religion & heritage lists",UNESCO World Heritage 2023 inscriptions,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,16,Polity,Polity,Amendments & basic structure,Constitutional amendment procedure Article 368,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,17,Society & Ethics,Society,Society & ethics,Declining birth rates and ageing,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,18,Polity,Polity,Parliament & legislation,Money Bill special procedure,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,19,Misc & Security,Misc,"Security, awards, sports, misc",Equivalent ranks across services,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,20,Polity,Polity,Federalism & local govt,North Eastern Council composition,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,21,Polity,Polity,Constitution text & features,Nari Shakti Vandan Adhiniyam provisions,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,22,International Relations,IR,Places & events in news,Exercise Mitra Shakti 2023,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,23,Polity,Polity,"Rights, writs & judiciary",Writ of Prohibition meaning,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,24,Polity,Polity,Schedules & tribal areas,Scheduled Tribe recognition process,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,25,Polity,Polity,Parliament & legislation,Annual Financial Statement and grants,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,26,Misc & Security,Misc,"Security, awards, sports, misc",Authors of The India Way,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,27,International Relations,IR,Places & events in news,"Argentina, Sudan, Turkey news",Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,28,Geography,Geography,World geography & maps,Sumed pipeline strategic route,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,29,Geography,Geography,World geography & maps,Red Sea precipitation and inflow,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,30,Environment,Environment,Pollution & resources,Largest sulphur dioxide source,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,31,Economy,Economy,"Industry, trade & resources",US debt default implications,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,32,Economy,Economy,Markets & finance,Syndicated lending risk spreading,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,33,Economy,Economy,"Banking, RBI & monetary",Digital rupee features,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,34,History,History-Ancient,Ancient India,Buddha's epithets,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,35,Misc & Security,Misc,"Security, awards, sports, misc",Row matching question,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,36,History,History-Medieval,Medieval India,Portuguese Bhatkal fort permission,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,37,History,History-Modern,Modern India & freedom struggle,Cornwallis revenue settlements,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,38,History,History-Ancient,Ancient India,Upanishads parables and chronology,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,39,Economy,Economy,Agriculture & commodities,International Grains Council membership,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,40,Art & Culture,Art&Culture,"Music, literature, religion & heritage lists",Latest UNESCO intangible heritage,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,41,International Relations,IR,Groupings & institutions,Sahel instability and coups,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,42,Economy,Economy,Agriculture & commodities,Apple imports and GM food,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,43,Polity,Polity,Parliament & legislation,Speaker removal resolution rights,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,44,Polity,Polity,Parliament & legislation,Lapse of pending bills,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,45,Polity,Polity,Parliament & legislation,Prorogation and dissolution powers,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,46,Environment,Environment,Climate change & frameworks,EU Net-Zero Industry Act,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,47,International Relations,IR,Places & events in news,Venezuela economic recovery and oil,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,48,Schemes & Govt bodies,Schemes,Govt schemes,Digital India Land Records Modernisation,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,49,Schemes & Govt bodies,Schemes,Govt schemes,Pradhan Mantri Surakshit Matritva Abhiyan,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,50,Schemes & Govt bodies,Schemes,Govt schemes,PM Shram Yogi Maan-dhan Yojana,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,51,Geography,Geography,Climatology,Atmospheric heating and greenhouse gases,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,52,Geography,Geography,Climatology,Troposphere thickness at equator,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,53,Geography,Geography,Geomorphology & earth,Volcanic eruption products,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,54,Geography,Geography,Climatology,January isotherms inferences,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,55,Geography,Geography,World geography & maps,Largest cocoa producers,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,56,Geography,Geography,Indian geography & maps,Ganga tributaries west-to-east sequence,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,57,Geography,Geography,Geomorphology & earth,Rainwater and rock weathering,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,58,Geography,Geography,World geography & maps,Countries bordering North Sea,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,59,Geography,Geography,Indian geography & maps,Indian waterfalls and rivers matching,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,60,Geography,Geography,Geomorphology & earth,Mountain ranges and types,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,61,Environment,Environment,"Species, plants & ecology","Cicada, froghopper, pond skater",Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,62,Environment,Environment,Pollution & resources,Chewing gum plastic pollution,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,63,Environment,Environment,"Species, plants & ecology",Animals in natural habitats,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,64,Misc & Security,Misc,"Security, awards, sports, misc",World Toilet Organization initiatives,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,65,Environment,Environment,"Species, plants & ecology",Big cat breeding and behaviour,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,66,Economy,Economy,Agriculture & commodities,100 Million Farmers platform,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,67,Science & Tech,Sci&Tech,"Energy, materials & basic science",Distributed Energy Resources components,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,68,Environment,Environment,"Species, plants & ecology",Fig and pollinating insect,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,69,Environment,Environment,"Species, plants & ecology",Poisonous species in animals,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,70,Environment,Environment,"Species, plants & ecology",Native Indian trees,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,71,Misc & Security,Misc,"Security, awards, sports, misc",Greenfield airports in India,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,72,Geography,Geography,Climatology,Water vapour distribution,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,73,Geography,Geography,Climatology,Climate type characteristics,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,74,Geography,Geography,Climatology,Coriolis force properties,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,75,Geography,Geography,Climatology,Daylight duration on June 21,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,76,Environment,Environment,"Species, plants & ecology",Congo Basin tropical peatland,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,77,Environment,Environment,Pollution & resources,PFAS persistence and bioaccumulation,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,78,Environment,Environment,"Species, plants & ecology",Parasitoid organisms identification,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,79,Environment,Environment,"Species, plants & ecology",Pea family plants,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,80,Environment,Environment,"Species, plants & ecology",Indian flying fox status,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,81,Economy,Economy,Development & misc economy,Total fertility rate definition,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,82,Economy,Economy,"Banking, RBI & monetary",Market access for NBFCs and FIIs,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,83,Economy,Economy,Markets & finance,Corporate bond trading participants,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,84,Economy,Economy,Markets & finance,Financial instruments identification,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,85,Economy,Economy,Development & misc economy,Economic activity sector classification,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,86,Science & Tech,Sci&Tech,"Energy, materials & basic science",Sustainable Aviation Fuel feedstocks,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,87,Economy,Economy,Markets & finance,Fixed and working capital,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,88,Science & Tech,Sci&Tech,"Emerging tech: AI, quantum, chips",Metaverse definition,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,89,Economy,Economy,"Banking, RBI & monetary",RBI rules for foreign banks,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,90,Economy,Economy,Markets & finance,CSR expenditure rules,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,91,Science & Tech,Sci&Tech,Space,Radioisotope thermoelectric generators,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,92,Science & Tech,Sci&Tech,Space,Giant versus dwarf stars,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,93,Science & Tech,Sci&Tech,Biotech & health,Nitric oxide in blood vessels,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,94,Science & Tech,Sci&Tech,Defence tech,Radar applications,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,95,Science & Tech,Sci&Tech,Defence tech,Fifth generation fighter aircraft,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,96,Science & Tech,Sci&Tech,"Energy, materials & basic science",Hydrogel applications,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,97,Science & Tech,Sci&Tech,"Energy, materials & basic science",Hydrogen fuel cell exhaust,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,98,Science & Tech,Sci&Tech,"Energy, materials & basic science",Pumped-storage hydropower long-duration storage,Current,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,99,Science & Tech,Sci&Tech,Biotech & health,Membrane bioreactors wastewater treatment,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2024,100,Economy,Economy,Markets & finance,Collateral Borrowing and Lending Obligation,Static,nextias.com/blog/upsc-prelims-2024-question-paper-gs-1
+2025,1,Science & Tech,Sci&Tech,"Energy, materials & basic science",Alternative powertrain vehicles,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,2,Science & Tech,Sci&Tech,Defence tech,UAV types and capabilities,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,3,Science & Tech,Sci&Tech,"Energy, materials & basic science",EV battery cathode elements,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,4,Environment,Environment,Pollution & resources,Plastic content in waste,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,5,Science & Tech,Sci&Tech,"Energy, materials & basic science",Coal gasification applications,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,6,Science & Tech,Sci&Tech,Defence tech,High-energy explosive compounds,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,7,Science & Tech,Sci&Tech,"Emerging tech: AI, quantum, chips",Majorana 1 quantum chip,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,8,Science & Tech,Sci&Tech,Biotech & health,Monoclonal antibodies basics,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,9,Science & Tech,Sci&Tech,Biotech & health,Virus biology facts,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,10,Environment,Environment,Climate change & frameworks,Activated carbon pollutant removal,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,11,Environment,Environment,Climate change & frameworks,Cement industry carbon emissions,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,12,International Relations,IR,Climate diplomacy,COP28 Climate and Health Declaration,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,13,Geography,Geography,Geomorphology & earth,Earth rotation and axis shift,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,14,International Relations,IR,Climate diplomacy,Paris Agreement Article 6,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,15,Economy,Economy,Development & misc economy,Nature Solutions Finance Hub,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,16,Environment,Environment,Climate change & frameworks,Direct air capture technology,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,17,Environment,Environment,"Species, plants & ecology",Peacock tarantula habitat traits,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,18,Environment,Environment,Climate change & frameworks,India CO2 emissions profile,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,19,Environment,Environment,"Species, plants & ecology",Plant morphology classification,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,20,Environment,Environment,"Species, plants & ecology",Oxygen production sources,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,21,History,History-Modern,Modern India & freedom struggle,Raja Ram Mohan Roy ideas,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,22,History,History-Modern,Modern India & freedom struggle,Non-Cooperation Movement programme,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,23,History,History-Ancient,Ancient India,Araghatta irrigation device,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,24,History,History-Ancient,Ancient India,Pallava ruler titles,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,25,History,History-Ancient,Ancient India,Fa-hien's India visit,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,26,History,History-Medieval,Medieval India,Chola campaign against Srivijaya,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,27,History,History-Ancient,Ancient India,Mahajanapadas and rivers,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,28,Art & Culture,Art&Culture,"Music, literature, religion & heritage lists",Gandharva Mahavidyalaya founding,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,29,History,History-Ancient,Ancient India,Ashokan administrative officers,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,30,History,History-Modern,Modern India & freedom struggle,Non-Cooperation Movement objectives,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,31,Economy,Economy,Markets & finance,Alternative Investment Funds categories,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,32,Economy,Economy,"Banking, RBI & monetary",RBI sources of income,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,33,Misc & Security,Misc,"Security, awards, sports, misc",Enforcement and revenue agencies,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,34,Economy,Economy,Markets & finance,BRSR non-financial disclosure,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,35,Economy,Economy,Fiscal policy & budget,Agricultural income tax exemption,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,36,Economy,Economy,"Industry, trade & resources",Critical minerals policy India,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,37,Economy,Economy,Markets & finance,Bondholders versus stockholders risk,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,38,Economy,Economy,Markets & finance,India equity options trading,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,39,Environment,Environment,Pollution & resources,Circular economy benefits,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,40,Economy,Economy,Fiscal policy & budget,Capital receipts classification,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,41,International Relations,IR,Groupings & institutions,NATO membership countries,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,42,Geography,Geography,Geomorphology & earth,Andes mountain countries,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,43,Geography,Geography,World geography & maps,Equator and water bodies,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,44,Economy,Economy,Agriculture & commodities,Turmeric production and exports,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,45,Geography,Geography,Geomorphology & earth,Continental drift evidence,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,46,Geography,Geography,Climatology,Atmospheric dust distribution,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,47,Geography,Geography,Climatology,January isotherms over landmasses,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,48,Geography,Geography,Geomorphology & earth,Rock permeability chalk clay,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,49,Geography,Geography,Climatology,Atmosphere heat trapping,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,50,Schemes & Govt bodies,Schemes,Govt schemes,Rashtriya Gokul Mission objectives,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,51,Polity,Polity,Federalism & local govt,Intermediate level Panchayats,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,52,International Relations,IR,Groupings & institutions,BIMSTEC membership and structure,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,53,Misc & Security,Misc,"Security, awards, sports, misc",Gandhi Peace Prize jury,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,54,Science & Tech,Sci&Tech,Space,GAGAN satellite navigation augmentation,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,55,Science & Tech,Sci&Tech,"Emerging tech: AI, quantum, chips",AI Action Summit 2025,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,56,International Relations,IR,Groupings & institutions,UN International Years,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,57,International Relations,IR,Groupings & institutions,16th BRICS Summit Kazan,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,58,Polity,Polity,Constitutional & statutory bodies,Lokpal composition and jurisdiction,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,59,Misc & Security,Misc,"Security, awards, sports, misc",First Kho Kho World Cup,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,60,Misc & Security,Misc,"Security, awards, sports, misc",Chess records Gukesh Abhimanyu,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,61,Science & Tech,Sci&Tech,"Energy, materials & basic science",Rare earth elements applications,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,62,Schemes & Govt bodies,Schemes,Govt schemes,Kavach train protection system,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,63,Science & Tech,Sci&Tech,Space,Space missions microgravity research,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,64,Science & Tech,Sci&Tech,Defence tech,Indian defence aircraft types,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,65,Environment,Environment,Pollution & resources,Cloud seeding chemicals,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,66,Polity,Polity,"Executive: President, Governor",President's pardoning power,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,67,Polity,Polity,Parliament & legislation,Speaker tenure and removal,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,68,Polity,Polity,Schedules & tribal areas,Tenth Schedule disqualification,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,69,Economy,Economy,"Industry, trade & resources",Minor minerals concession rules,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,70,Environment,Environment,Climate change & frameworks,EU Nature Restoration Law,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,71,Economy,Economy,Fiscal policy & budget,Revenue and fiscal deficit,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,72,International Relations,IR,Places & events in news,International North-South Transport Corridor,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,73,Economy,Economy,Agriculture & commodities,Ethanol production Brazil US,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,74,Environment,Environment,Climate change & frameworks,Wet-bulb temperature warning,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,75,Economy,Economy,Fiscal policy & budget,Gross primary deficit calculation,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,76,Economy,Economy,Fiscal policy & budget,15th Finance Commission recommendations,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,77,International Relations,IR,Groupings & institutions,IBRD functions and purpose,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,78,Economy,Economy,Payments & digital economy,RTGS versus NEFT,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,79,Economy,Economy,Payments & digital economy,UPI international merchant payments,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,80,Schemes & Govt bodies,Schemes,Govt schemes,PM Surya Ghar Yojana,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,81,Polity,Polity,"Executive: President, Governor",Ordinance making power limits,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,82,Geography,Geography,Indian geography & maps,Northeast states formation history,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,83,Polity,Polity,Federalism & local govt,Inter-State and Zonal Councils,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,84,Polity,Polity,"Executive: President, Governor",Governor discretion and bill reservation,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,85,Polity,Polity,Constitution text & features,Constitutional provisions placement,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,86,Polity,Polity,Schedules & tribal areas,Fifth Schedule administration,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,87,Misc & Security,Misc,"Security, awards, sports, misc",Organizations under ministries,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,88,Polity,Polity,Amendments & basic structure,Amendments requiring state ratification,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,89,Polity,Polity,"Executive: President, Governor",Governor immunity provisions,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,90,Economy,Economy,"Industry, trade & resources",PNGRB regulated petroleum activities,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,91,History,History-Modern,Modern India & freedom struggle,Gandhi's sedition statement context,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,92,History,History-Ancient,Ancient India,Dancing Girl figurine material,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,93,History,History-Modern,Modern India & freedom struggle,Chauri Chaura legal defence,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,94,History,History-Modern,Modern India & freedom struggle,Gandhi's untouchability programme trigger,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,95,History,History-Medieval,Medieval India,Portuguese introduced fruits,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,96,Geography,Geography,Time zones & date line,Countries with many time zones,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,97,Geography,Geography,Time zones & date line,International date line,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,98,History,History-Modern,Modern India & freedom struggle,Self-Respect Movement founder,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,99,Geography,Geography,World geography & maps,Countries' mineral resource endowments,Current,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2025,100,Geography,Geography,World geography & maps,European regions and countries,Static,nextias.com/blog/upsc-prelims-2025-question-paper-gs-1
+2026,1,History,History-Ancient,Ancient India,Pleistocene river drainage changes,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,2,Art & Culture,Art&Culture,"Architecture, sculpture & painting",Empty seat Buddhist symbolism,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,3,History,History-Ancient,Ancient India,Vedic river names,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,4,Art & Culture,Art&Culture,"Architecture, sculpture & painting",Amaravati Stupa sculpture,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,5,History,History-Ancient,Ancient India,Early Tamilakam dynasties,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,6,History,History-Modern,Modern India & freedom struggle,Forward Bloc formation,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,7,History,History-Modern,Modern India & freedom struggle,Awadh annexation revenue policy,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,8,History,History-Modern,Modern India & freedom struggle,Montague-Chelmsford communal alliances,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,9,Art & Culture,Art&Culture,"Music, literature, religion & heritage lists",Mallikarjun Mansur gharana,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,10,History,History-Ancient,Ancient India,Kshetra-patni textual origin,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,11,Art & Culture,Art&Culture,"Music, literature, religion & heritage lists",Carnatic raga equivalent to Bilawal,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,12,Economy,Economy,Development & misc economy,Hilton-Young Commission exchange rate,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,13,History,History-Ancient,Ancient India,Pali texts and coinage,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,14,Art & Culture,Art&Culture,"Architecture, sculpture & painting",Nagara shikhara temples,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,15,Art & Culture,Art&Culture,"Music, literature, religion & heritage lists",Jain forms of existence,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,16,Art & Culture,Art&Culture,"Architecture, sculpture & painting",Hallisalasya painting Bagh Caves,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,17,History,History-Ancient,Ancient India,Place-value system in inscriptions,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,18,History,History-Ancient,Ancient India,Harappan town archaeological findings,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,19,History,History-Modern,Modern India & freedom struggle,Eka Movement and Bardoli Satyagraha,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,20,History,History-Ancient,Ancient India,Rigvedic well irrigation and draught animals,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,21,Geography,Geography,Geomorphology & earth,Tungurahua Volcano Global Geopark,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,22,Environment,Environment,Protected areas & conventions,Madhav National Park status,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,23,Geography,Geography,Climatology,Andaman and Nicobar climate,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,24,Geography,Geography,Geomorphology & earth,Peninsular Block landforms,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,25,Schemes & Govt bodies,Schemes,Govt schemes,Sagarmala Programme and Sagarmala 2.0,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,26,Environment,Environment,"Species, plants & ecology",Rhynchostylis retusa orchid,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,27,Art & Culture,Art&Culture,"Architecture, sculpture & painting",Moidams of Tai-Ahom kingdom,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,28,Environment,Environment,Climate change & frameworks,UNOC 2025 Blue Transformation,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,29,Geography,Geography,Indian geography & maps,Lake Turkana features,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,30,Environment,Environment,Climate change & frameworks,First Plan Vivo REDD+ project,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,31,Environment,Environment,Climate change & frameworks,India LT-LEDS and BUR-4,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,32,Environment,Environment,"Species, plants & ecology",Western Hoolock Gibbon ecology,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,33,Environment,Environment,Climate change & frameworks,Mangrove protection and climate resilience,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,34,Economy,Economy,"Industry, trade & resources",Vizhinjam International Seaport significance,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,35,Geography,Geography,Indian geography & maps,River identification from clues,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,36,Geography,Geography,Indian geography & maps,Indian states boundary facts,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,37,Environment,Environment,"Species, plants & ecology",Amur Falcon migration at Doyang,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,38,Schemes & Govt bodies,Schemes,Govt schemes,Rainfed Area Development under NMSA,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,39,Economy,Economy,"Industry, trade & resources",Oeko-Tex certification for Eri Silk,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,40,International Relations,IR,Places & events in news,Strait of Hormuz shipping routes,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,41,International Relations,IR,Groupings & institutions,INTERPOL notice colours,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,42,Environment,Environment,Pollution & resources,NIRANTAR platform verticals,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,43,International Relations,IR,Places & events in news,German Chancellor's India visit outcomes,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,44,Science & Tech,Sci&Tech,"Emerging tech: AI, quantum, chips",DHRUV64 microprocessor,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,45,Science & Tech,Sci&Tech,Defence tech,BIS bomb disposal standard,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,46,Science & Tech,Sci&Tech,"Energy, materials & basic science",2025 Nobel Prize laureates,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,47,Misc & Security,Misc,"Security, awards, sports, misc",Grand Slam tournament governance,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,48,Science & Tech,Sci&Tech,"Emerging tech: AI, quantum, chips",Indian semiconductor plant locations,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,49,Science & Tech,Sci&Tech,"Emerging tech: AI, quantum, chips",Bharat Forecast System weather model,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,50,Art & Culture,Art&Culture,"Music, literature, religion & heritage lists",Film Boong and BAFTA,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,51,Science & Tech,Sci&Tech,"Emerging tech: AI, quantum, chips",Blockchain core features,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,52,Economy,Economy,Payments & digital economy,Dropshipping revenue model,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,53,Economy,Economy,"Banking, RBI & monetary",RBI Financial Inclusion Index,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,54,Economy,Economy,Payments & digital economy,ONDC objectives,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,55,Economy,Economy,"Banking, RBI & monetary",UPI versus Digital Rupee,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,56,Economy,Economy,Payments & digital economy,Real-world asset tokenization,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,57,Economy,Economy,Markets & finance,Sustainability bond definition,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,58,Economy,Economy,Payments & digital economy,M1xchange MSME financing role,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,59,Economy,Economy,Fiscal policy & budget,Crowding out effect,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,60,Economy,Economy,"Industry, trade & resources",Rare earths and critical minerals,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,61,Economy,Economy,Markets & finance,Aviation insurance and Montreal Convention,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,62,Economy,Economy,Payments & digital economy,Crowdfunding features,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,63,Economy,Economy,Development & misc economy,Indian committees and their roles,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,64,Economy,Economy,"Banking, RBI & monetary",NBFC regulation and deposits,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,65,Economy,Economy,Development & misc economy,Multidimensional Poverty Index indicators,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,66,Science & Tech,Sci&Tech,Biotech & health,Genetic medicine mechanisms,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,67,Science & Tech,Sci&Tech,"Emerging tech: AI, quantum, chips",Large Language Model functioning,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,68,Science & Tech,Sci&Tech,Defence tech,Stealth technology principles,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,69,Science & Tech,Sci&Tech,Defence tech,Black box features,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,70,Science & Tech,Sci&Tech,"Energy, materials & basic science",Green hydrogen production methods,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,71,Science & Tech,Sci&Tech,Space,Private participation in space,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,72,Science & Tech,Sci&Tech,Defence tech,Drone swarm communication and defence,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,73,Science & Tech,Sci&Tech,Biotech & health,GenomeIndia Project,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,74,Science & Tech,Sci&Tech,"Emerging tech: AI, quantum, chips",National Quantum Mission components,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,75,Science & Tech,Sci&Tech,"Energy, materials & basic science",Deep Ocean Mission components,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,76,Society & Ethics,Ethics,Society & ethics,Public administration accountability case,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,77,Society & Ethics,Ethics,Society & ethics,Mediation in land conflict,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,78,Society & Ethics,Ethics,Society & ethics,Disclosure of confidential information,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,79,Polity,Polity,"Rights, writs & judiciary",Meaning of law in Article 13,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,80,Polity,Polity,Constitution text & features,Constitution articles on naming and repeal,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,81,Society & Ethics,Society,Society & ethics,Persons with disabilities initiatives,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,82,Polity,Polity,Schedules & tribal areas,Fifth Schedule and SC/ST provisions,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,83,Polity,Polity,Parliament & legislation,Starred and unstarred parliamentary questions,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,84,Polity,Polity,Parliament & legislation,Parliamentary committee on SC/ST welfare,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,85,International Relations,IR,Places & events in news,Mission Sudarshan Chakra objectives,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,86,International Relations,IR,Places & events in news,India's border river bridges,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,87,Polity,Polity,Constitution text & features,Zero FIR under BNSS,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,88,Polity,Polity,Constitutional & statutory bodies,Government organisations and ministries,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,89,International Relations,IR,Groupings & institutions,Conventions not ratified by India,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,90,Science & Tech,Sci&Tech,"Emerging tech: AI, quantum, chips",AI Impact Summit 2026 framework,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,91,International Relations,IR,Groupings & institutions,India-ASEAN connectivity projects,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,92,International Relations,IR,Places & events in news,India-supported projects in neighbours,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,93,Science & Tech,Sci&Tech,Defence tech,Indigenously manufactured defence hardware,Current,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,94,International Relations,IR,Groupings & institutions,Multilateral migration cooperation platforms,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,95,International Relations,IR,Groupings & institutions,UN agencies with multiple Nobel Prizes,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,96,International Relations,IR,Groupings & institutions,UN peacekeeping mission periods,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,97,International Relations,IR,Groupings & institutions,BIMSTEC centres and locations,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,98,International Relations,IR,Places & events in news,Indian Army corps headquarters,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,99,Schemes & Govt bodies,Schemes,Govt schemes,Revamped RGSA features,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1
+2026,100,International Relations,IR,Groupings & institutions,European Union membership,Static,legacyias.com/upsc-prelims-2026-answer-key-paper-1

@@ -110,6 +110,10 @@ Then redeploy. Accepted shape per question (extra fields are ignored):
 
 `answer` can be a 0-based index, a letter (`"b"`), or the exact option text. `options` can be an array of strings or of `{ "text": ... }`. A question with its own `rating` (e.g. 1350) uses that instead of `difficulty`.
 
+## Past-paper analysis
+
+`analysis/` holds the Prelims analysis and plan (Word and Markdown), the 2023-2026 question-by-question topic map, cluster counts, 2015-2026 subject counts and the question bank's format (SCHEMA.md). `node build-analysis.mjs` turns the CSVs into `data/analysis.json`, which feeds the Exam tab and the quiz weighting. The daily plan in `js/plan.js` follows the plan in the analysis.
+
 ## How the game works
 
 - **Rating:** starts at 1200. Each question has a rating (difficulty 1–5 → 900–1700). Elo formula: beat a harder question, gain more; miss an easy one, lose more. Moves fast for the first 30 answers, then settles.
@@ -117,8 +121,9 @@ Then redeploy. Accepted shape per question (extra fields are ignored):
 - **Streak:** a day counts when you finish the rated round, or every block on days without one. A 7-day streak earns a freeze (max 2); a freeze covers one missed day.
 - **CA cards:** either of you adds a prompt/answer; both get it. Each person reviews on their own schedule: 1, 3, 7, 21, 60 days. A miss resets to day 1.
 - **Board:** shared to-dos, assign to either or both, optional due date.
-- **Optional:** per person (Akhil sociology, Abhini history), set in config.js or the Stats tab. Sunday and post-Prelims optional blocks follow it.
-- **Plan:** fixed calendar from Dec 14, 2026: Foundation (static GS by subject, Sunday optional) → Mar 15 revision + Sunday full mocks → May 17 final week → May 23 Prelims → Mains + optional to Aug 19.
+- **Optional:** per person (Akhil sociology, Abhini history), set in config.js or the Stats tab. Post-Prelims optional blocks follow it.
+- **Plan:** from the analysis. Daily: news 25 min, game quiz 15 (20 questions), subject 80. Base revision Dec 14 – Feb 28; second pass + CSAT (Tue, Fri) Mar 1 – Apr 15; mocks Apr 16 – May 22 (GS Wed and Sun, CSAT Sat); Sundays before that are 100-question tests. The optional waits until after Prelims, then Mains + optional to Aug 19.
+- **Quiz weighting:** questions near your rating, from today's subject, from clusters that appear most in 2023-2026 papers, and from clusters you get wrong.
 
 ## Files
 

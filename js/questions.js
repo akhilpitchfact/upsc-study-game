@@ -68,8 +68,9 @@ function matches(q, keywords) {
 }
 
 // Weighted random sample without replacement (Efraimidis-Spirakis).
-// Weight favours questions near your rating, your focus subject, and ones you haven't seen.
-export function pickRound(questions, player, { n = 15, focus = null, onlyIds = null } = {}) {
+// Weight favours questions near your rating, your focus subject, ones you haven't seen,
+// clusterW: past-paper count per cluster (2023-2026). Weak clusters (low accuracy) come up more.
+export function pickRound(questions, player, { n = 15, focus = null, onlyIds = null, clusterW = null } = {}) {
   let pool = onlyIds ? questions.filter(q => onlyIds.includes(q.id)) : questions;
   const recent = new Set(player.recent || []);
   const fresh = pool.filter(q => !recent.has(q.id));
@@ -80,6 +81,9 @@ export function pickRound(questions, player, { n = 15, focus = null, onlyIds = n
       let w = Math.exp(-gap / 300);
       if (matches(q, focus)) w *= 3;
       if (q.type === 'dynamic') w *= 1.3;
+      if (clusterW && q.area) w *= 1 + (clusterW[q.area] || 0) / 20;
+      const st = player.clusters?.[q.area || q.subject];
+      if (st) w *= 1.5 - (st.c + 1) / (st.n + 2);   // 0.5 (always right) .. 1.5 (always wrong)
       return { q, k: Math.pow(Math.random(), 1 / w) };
     })
     .sort((a, b) => b.k - a.k)
