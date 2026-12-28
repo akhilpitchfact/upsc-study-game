@@ -374,5 +374,6 @@ form.inline input { width: 9em; }
 .lnav { margin-top: var(--s2); }
 .sylline { border-top: 1px solid var(--line); padding: var(--s2) 0; }
 .sylline .check span { line-height: 1.5; }
-.sylline .row { margin-top: var(--s1); padding-left: var(--s4); flex-wrap: wrap; }
+.sylline .row { margin-top: var(--s1); padding-left: var(--s4); display: flex; flex-direction: row; flex-wrap: wrap; gap: var(--s1); }
+.sylline .row .chip { font-size: var(--t-xs); min-height: 32px; padding: 4px 12px; }
 .lesson .label, .sylline .label { font-size: var(--t-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
