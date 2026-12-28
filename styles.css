@@ -352,3 +352,27 @@ form.inline input { width: 9em; }
 .chart .axis { fill: var(--ink-3); font-size: 10px; font-family: var(--font-num); }
 .chart .pt { stroke: var(--bg, #0d1117); stroke-width: 1.5; }
 .chart .pt.up { fill: var(--up); } .chart .pt.down { fill: var(--down); }
+
+/* ---------- learn ---------- */
+.seg { margin-bottom: var(--s2); }
+.wrapchips { flex-wrap: wrap; gap: var(--s1); }
+.wrapchips .chip small { opacity: .7; margin-left: 2px; }
+.lrow { grid-template-columns: 1fr auto; }
+.lesson h2 { margin-top: var(--s1); }
+.lesson .idea { font-size: var(--t-lg); line-height: 1.45; font-weight: 600; margin: var(--s2) 0; }
+.lesson p { line-height: 1.6; }
+.lesson .eg { padding: var(--s2) var(--s3); margin: var(--s3) 0; border-radius: var(--r2, 16px); }
+.lesson .eg p { margin: var(--s1) 0 0; }
+.lesson ul { padding-left: var(--s3); margin: var(--s1) 0 var(--s2); }
+.lesson li { margin: var(--s1) 0; line-height: 1.5; }
+.lesson .traps li::marker { color: var(--down); }
+.lesson .facts li::marker { color: var(--accent); }
+.lesson .hook { background: color-mix(in srgb, var(--gold) 14%, transparent); border-radius: 12px; padding: var(--s2); }
+.lesson .hook .label { display: block; margin-bottom: 4px; }
+.lesson .ask { border-left: 3px solid var(--accent); padding-left: var(--s2); color: var(--ink-2, inherit); }
+.lcheck { margin: var(--s2) 0; }
+.lnav { margin-top: var(--s2); }
+.sylline { border-top: 1px solid var(--line); padding: var(--s2) 0; }
+.sylline .check span { line-height: 1.5; }
+.sylline .row { margin-top: var(--s1); padding-left: var(--s4); flex-wrap: wrap; }
+.lesson .label, .sylline .label { font-size: var(--t-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }

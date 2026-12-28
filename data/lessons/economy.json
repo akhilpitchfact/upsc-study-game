@@ -1,0 +1,302 @@
+{
+  "subject": "economy",
+  "lessons": [
+    {
+      "t": "National income and growth",
+      "idea": "GDP adds up the value of all final goods and services produced inside a country in a year.",
+      "plain": [
+        "GDP counts only final goods and services, made inside India's borders, by anyone. Raw materials used up along the way are not counted separately, so nothing is counted twice. GNP adds the income Indians earn abroad and subtracts what foreigners earn in India (net factor income from abroad).",
+        "Gross Value Added (GVA) is what each sector adds: its output minus what it bought from others. GDP equals GVA plus taxes on products minus subsidies on products. Real GDP uses constant prices of a base year, so it shows how much more was actually produced, not just higher prices."
+      ],
+      "eg": "A bakery buys flour and sugar for ₹60 and sells bread for ₹100. Its value added is ₹40. Count the ₹100 of bread sold to customers, not the flour as well, or you'd count the flour twice.",
+      "facts": [
+        "GNP = GDP + net factor income from abroad. NNP = GNP minus depreciation. National income = NNP at factor cost.",
+        "GDP at market prices = GVA at basic prices + product taxes - product subsidies.",
+        "Nominal GDP uses current prices; real GDP uses base-year prices. The GDP deflator = nominal / real x 100.",
+        "Estimates come from the National Statistics Office (NSO) under the Ministry of Statistics (MoSPI).",
+        "Services contribute the largest share of India's GVA; agriculture employs the largest share of workers.",
+        "Per capita income = national income / population."
+      ],
+      "traps": [
+        "Transfer payments such as pensions and scholarships are not part of GDP; nothing is produced in return.",
+        "Sale of a second-hand car is not counted (only the dealer's commission is).",
+        "Income of a foreign company's factory in India counts in India's GDP but not in India's GNP."
+      ],
+      "hook": "GDP = where it is made. GNP = who makes it.",
+      "q": [
+        { "q": "Which of these is included in India's GDP?", "o": ["Old-age pension paid by the government", "Sale of a used scooter", "Rice grown and sold by a farmer", "Money sent home by an Indian working in Dubai"], "a": 2, "w": "Only new production inside India counts. Remittances from abroad count in GNP and national disposable income, not GDP." }
+      ],
+      "read": "NCERT XII Macroeconomics ch. 2"
+    },
+    {
+      "t": "Money and banking",
+      "idea": "Banks collect deposits and lend most of them out, which multiplies the money in the economy.",
+      "plain": [
+        "Money supply is measured in layers. M1 (narrow money) is currency with the public plus demand deposits in banks. M3 (broad money) adds time deposits such as fixed deposits, and is the measure most used in policy.",
+        "When a bank lends out part of your deposit, that loan is spent and lands as a deposit in another bank, which lends again. This is credit creation. Banks must keep some reserves (CRR with the RBI, SLR in safe assets), which limits how far money multiplies."
+      ],
+      "eg": "Think of a bank as a water tank with many taps. Depositors fill it, borrowers draw from it, and the bank keeps a small level at the bottom for safety. Water drawn out mostly flows back into some other tank, which is why the total 'water' in the system grows.",
+      "facts": [
+        "M0 = reserve money (currency in circulation + bankers' deposits with RBI + other deposits with RBI).",
+        "Bank nationalisation: 14 banks in 1969, 6 more in 1980. Regional Rural Banks began in 1975.",
+        "Payments banks take deposits (limit ₹2 lakh per customer) and offer payments but cannot lend. Small finance banks lend to small borrowers.",
+        "NBFCs cannot take demand deposits and are not part of the payment and settlement system.",
+        "Deposit insurance by DICGC: up to ₹5 lakh per depositor per bank (since 2020).",
+        "A loan is a Non-Performing Asset if interest or principal is overdue for more than 90 days. Recovery tools: SARFAESI Act 2002, Insolvency and Bankruptcy Code 2016."
+      ],
+      "traps": [
+        "Payments banks cannot give loans or issue credit cards.",
+        "M1 is narrow money; M3 is broad money.",
+        "Higher reserve requirements mean less lending, so less money creation."
+      ],
+      "hook": "M1 = money in your pocket and current account. M3 = add your FDs.",
+      "q": [
+        { "q": "Which can a payments bank NOT do?", "o": ["Accept savings deposits", "Issue debit cards", "Give loans", "Offer mobile payments"], "a": 2, "w": "Payments banks cannot lend." }
+      ],
+      "read": "NCERT XII Macroeconomics ch. 3"
+    },
+    {
+      "t": "RBI and monetary policy",
+      "idea": "The RBI controls the price and quantity of money to keep inflation near 4 per cent while supporting growth.",
+      "plain": [
+        "The Monetary Policy Committee (MPC) sets the repo rate: the rate at which the RBI lends short-term money to banks against government securities. When the RBI raises it, loans become costlier, people borrow and spend less, and prices cool. When it cuts the rate, borrowing gets cheaper and the economy speeds up.",
+        "The government fixes an inflation target for the RBI every five years: 4 per cent CPI inflation with a band of 2 to 6 per cent. Besides the repo rate, the RBI uses reserve ratios (CRR, SLR) and open market operations (buying or selling government bonds)."
+      ],
+      "eg": "The RBI works like a thermostat. When the room (economy) gets too hot with rising prices, it turns the dial up (raises repo) to cool things. When the room is too cold, it turns the dial down.",
+      "facts": [
+        "RBI: set up in 1935 under the RBI Act 1934; nationalised in 1949.",
+        "MPC (from 2016): six members, three from the RBI including the Governor and three appointed by the government; decisions by majority, the Governor has a casting vote.",
+        "CRR: share of deposits kept with the RBI, earns no interest. SLR: share kept by the bank itself in cash, gold or government securities.",
+        "Standing Deposit Facility is the floor of the policy corridor; the Marginal Standing Facility rate is the ceiling (above repo).",
+        "Open market purchase of bonds adds money to the system; a sale removes it.",
+        "The RBI issues all notes except ₹1 notes, which, like coins, are issued by the Government of India (Ministry of Finance)."
+      ],
+      "traps": [
+        "CRR is kept with the RBI; SLR is kept with the bank itself.",
+        "A rise in CRR reduces money supply; a cut increases it.",
+        "Qualitative tools include moral suasion and margin requirements on loans."
+      ],
+      "hook": "Repo: RBI lends. Reverse repo / SDF: RBI borrows. MSF: emergency window, costlier.",
+      "q": [
+        { "q": "To control high inflation, the RBI is most likely to", "o": ["Cut the repo rate", "Buy government bonds in the open market", "Raise the repo rate", "Lower the CRR"], "a": 2, "w": "Raising the repo rate makes borrowing costlier and cools demand. The other three add money." }
+      ],
+      "read": "NCERT XII Macroeconomics ch. 3; RBI website basics"
+    },
+    {
+      "t": "Inflation",
+      "idea": "Inflation is a sustained rise in the general price level, so each rupee buys less.",
+      "plain": [
+        "Demand-pull inflation happens when people want to buy more than the economy can produce. Cost-push inflation happens when costs rise, for example oil prices or wages, and sellers pass them on. Stagflation is high inflation with slow growth and high unemployment.",
+        "India measures it mainly with the Consumer Price Index (CPI), compiled by the NSO, which is the index the RBI targets. The Wholesale Price Index (WPI) tracks prices at the producer and wholesale level and does not include services."
+      ],
+      "eg": "If the same number of mangoes come to the market but everyone suddenly has more cash, buyers outbid each other and mango prices rise. That is 'too much money chasing too few goods'.",
+      "facts": [
+        "Disinflation: inflation is falling but still positive. Deflation: prices actually fall.",
+        "Core inflation leaves out volatile food and fuel prices.",
+        "Food has a large weight in India's CPI, so vegetable and pulse prices move headline inflation a lot.",
+        "WPI is compiled by the Office of the Economic Adviser in DPIIT. It has no services.",
+        "The GDP deflator covers all goods and services in the economy, so it is the broadest measure.",
+        "Inflation hurts people on fixed incomes and lenders; it helps borrowers, since debt loses real value."
+      ],
+      "traps": [
+        "Disinflation is not deflation.",
+        "WPI does not include services; CPI does.",
+        "Inflation targeting in India uses CPI (combined), not WPI."
+      ],
+      "hook": "Demand pulls, cost pushes.",
+      "q": [
+        { "q": "Inflation falling from 7% to 5% is called", "o": ["Deflation", "Disinflation", "Stagflation", "Reflation"], "a": 1, "w": "Prices are still rising, just more slowly: disinflation." }
+      ],
+      "read": "Ramesh Singh, Inflation chapter"
+    },
+    {
+      "t": "Fiscal policy and Budget",
+      "idea": "The Budget is the government's yearly statement of income and spending; the fiscal deficit is how much it must borrow.",
+      "plain": [
+        "Article 112 calls the Budget the Annual Financial Statement. It splits money into a revenue account (day-to-day income and spending, like taxes and salaries) and a capital account (assets and liabilities, like loans and building roads).",
+        "The fiscal deficit is total spending minus all receipts other than borrowing. In plain words, it is the year's borrowing. Primary deficit is the fiscal deficit minus interest payments, so it shows borrowing for current needs, ignoring old debts."
+      ],
+      "eg": "In a household, your salary is a revenue receipt and a home loan is a capital receipt. Groceries are revenue expenditure; buying a flat is capital expenditure. The money you had to borrow this year is your fiscal deficit.",
+      "facts": [
+        "Revenue deficit = revenue expenditure - revenue receipts. Effective revenue deficit removes grants for creating capital assets.",
+        "Fiscal deficit = total expenditure - (revenue receipts + non-debt capital receipts such as disinvestment and loan recoveries).",
+        "Primary deficit = fiscal deficit - interest payments.",
+        "The Budget is presented on 1 February (since 2017), and the railway budget was merged into it in 2017.",
+        "Consolidated Fund of India (Art 266): money can be withdrawn only by a law passed by Parliament. Contingency Fund (Art 267): at the President's disposal for emergencies. Public Account: money the government holds for others, such as provident funds.",
+        "Charged expenditure (President's salary, judges' salaries, CAG, interest on debt) is discussed but not voted on.",
+        "FRBM Act, 2003 sets targets to keep deficits and debt in check."
+      ],
+      "traps": [
+        "Borrowing is a capital receipt; interest paid is revenue expenditure.",
+        "Disinvestment is a non-debt capital receipt.",
+        "Cut motions: policy cut (reduce to ₹1), economy cut (by a set amount), token cut (by ₹100)."
+      ],
+      "hook": "Revenue = recurring. Capital = creates or reduces assets or liabilities.",
+      "q": [
+        { "q": "Primary deficit equals", "o": ["Fiscal deficit minus revenue deficit", "Fiscal deficit minus interest payments", "Revenue expenditure minus revenue receipts", "Total borrowing minus disinvestment"], "a": 1, "w": "Remove interest on past debt from the fiscal deficit." }
+      ],
+      "read": "NCERT XII Macroeconomics ch. 5"
+    },
+    {
+      "t": "Taxation and GST",
+      "idea": "GST is one tax on the supply of goods and services, collected at each step but charged only on the value added.",
+      "plain": [
+        "Direct taxes fall on the person who pays them, like income tax and corporate tax. Indirect taxes are passed on to buyers, like GST and customs duty. A progressive tax takes a bigger share from those who earn more.",
+        "GST began on 1 July 2017 after the 101st Amendment (2016). It replaced many taxes, including central excise, service tax and state VAT. It is destination-based: the tax goes to the state where the goods are consumed. Each seller claims credit for tax already paid on inputs, so tax is paid only on value added."
+      ],
+      "eg": "GST works like a relay race in which each runner pays a fee only for the distance they ran. The farmer, miller and baker each pay tax on what they added, and claim back the tax the previous runner already paid.",
+      "facts": [
+        "Article 246A gives both Parliament and state legislatures power to make GST laws. Article 269A covers inter-state GST (IGST).",
+        "GST Council (Art 279A): chaired by the Union Finance Minister, with state finance ministers. Decisions need three-quarters of weighted votes: the Centre has one third, states together two thirds.",
+        "Outside GST: alcohol for human drinking (by the Constitution); petrol, diesel, crude, natural gas and ATF until the Council decides; electricity.",
+        "From September 2025, most goods fall in two main slabs, 5 and 18 per cent, with a 40 per cent rate for a few luxury and harmful goods.",
+        "GST Network (GSTN) runs the IT backbone."
+      ],
+      "traps": [
+        "Alcohol for human consumption is kept out of GST by the Constitution itself.",
+        "Petroleum products are in the GST law but not yet taxed under it.",
+        "The GST Council is chaired by the Union Finance Minister, not the Prime Minister."
+      ],
+      "hook": "One nation, one tax, many slabs, paid on value added.",
+      "q": [
+        { "q": "Which is constitutionally outside GST?", "o": ["Petrol", "Alcohol for human consumption", "Electricity", "Tobacco"], "a": 1, "w": "Only alcohol for human consumption is excluded by the Constitution. Petrol is excluded until the Council notifies it." }
+      ],
+      "read": "Ramesh Singh, Tax chapter; GST Council website"
+    },
+    {
+      "t": "External sector: BoP, exchange rate",
+      "idea": "The balance of payments records all money flows between India and the world; the rupee's price is set mostly by the market.",
+      "plain": [
+        "The current account covers trade in goods and services, income such as interest and dividends, and transfers such as remittances. The capital account covers investment and loans: foreign direct investment, portfolio investment and external borrowing. Changes in forex reserves balance the two.",
+        "India usually runs a deficit in goods trade, a surplus in services (IT) and large inflows of remittances, ending with a modest current account deficit. The rupee has been market-determined, with RBI intervention, since 1993."
+      ],
+      "eg": "A country's BoP is like your bank statement. The current account is your salary against monthly spending. The capital account is loans you take or give and investments you make. If you overspend, you must borrow or dip into savings (reserves).",
+      "facts": [
+        "India is the world's largest receiver of remittances.",
+        "Depreciation: the currency loses value through the market. Devaluation: the government cuts it under a fixed rate.",
+        "A weaker rupee helps exporters and hurts importers, including oil importers.",
+        "Current account convertibility since 1994; capital account only partly convertible.",
+        "FEMA, 1999 replaced FERA, 1973.",
+        "Forex reserves = foreign currency assets + gold + Special Drawing Rights + reserve position in the IMF."
+      ],
+      "traps": [
+        "FDI and portfolio investment are in the capital account; remittances are in the current account.",
+        "Devaluation and depreciation are not the same.",
+        "SDRs are part of forex reserves."
+      ],
+      "hook": "Current = flows that don't create a claim. Capital = flows that do.",
+      "q": [
+        { "q": "Remittances from Indians working abroad appear in", "o": ["Capital account", "Current account", "Forex reserves only", "Errors and omissions"], "a": 1, "w": "They are transfers (secondary income) in the current account." }
+      ],
+      "read": "NCERT XII Macroeconomics ch. 6"
+    },
+    {
+      "t": "Agriculture and food security",
+      "idea": "The government supports farmers with minimum support prices and feeds two-thirds of Indians through the National Food Security Act.",
+      "plain": [
+        "Minimum Support Prices are announced for 22 crops on the advice of the Commission for Agricultural Costs and Prices (CACP), and the Cabinet Committee on Economic Affairs decides. Sugarcane has a Fair and Remunerative Price instead. The Food Corporation of India (1965) buys, stores and moves grain.",
+        "The National Food Security Act, 2013 covers up to 75 per cent of the rural and 50 per cent of the urban population. Eligible people get 5 kg of grain per person per month, and the poorest (Antyodaya) households get 35 kg per household."
+      ],
+      "eg": "MSP is like a buy-back promise on a product: if the market price crashes, the government says it will buy at a floor price. In practice this works mainly for wheat and rice, where government buying is large.",
+      "facts": [
+        "Since 2018-19, MSP is fixed at least 1.5 times the A2+FL cost (paid-out costs plus family labour). The Swaminathan Commission asked for 1.5 times C2 (which adds rent and interest).",
+        "CACP is an attached office of the Agriculture Ministry, not a statutory body.",
+        "Kharif crops (sown with the monsoon): rice, maize, cotton, soybean. Rabi (sown in winter): wheat, mustard, gram. Zaid: short summer crops.",
+        "Under NFSA, the eldest woman aged 18 or above is the head of household on the ration card.",
+        "Green Revolution (1960s): high-yielding seeds, irrigation and fertiliser, mainly wheat in Punjab, Haryana and western UP.",
+        "e-NAM (2016) is an online national market for farm produce. PM-KISAN pays ₹6,000 a year in three instalments."
+      ],
+      "traps": [
+        "MSP has no legal guarantee.",
+        "NFSA covers about two-thirds of the population, not everyone.",
+        "Sugarcane gets FRP, not MSP."
+      ],
+      "hook": "CACP advises, CCEA decides, FCI buys.",
+      "q": [
+        { "q": "Under NFSA, an Antyodaya household gets how much grain a month?", "o": ["5 kg per person", "25 kg per household", "35 kg per household", "50 kg per household"], "a": 2, "w": "35 kg per household; other priority households get 5 kg per person." }
+      ],
+      "read": "NCERT XI Indian Economic Development ch. 6; Economic Survey"
+    },
+    {
+      "t": "Industry and infrastructure",
+      "idea": "India moved from a licence-heavy, public-sector-led industry to an open economy in 1991; infrastructure is now built largely through public-private models.",
+      "plain": [
+        "The 1956 Industrial Policy Resolution gave the public sector the 'commanding heights'. The 1991 New Industrial Policy ended most industrial licensing, cut the list of industries reserved for the public sector, opened the door to foreign investment and scrapped the MRTP Act (replaced by the Competition Act, 2002).",
+        "Industrial output is tracked by the Index of Industrial Production (IIP). The eight core industries make up about 40 per cent of the IIP's weight. Big infrastructure is often built by public-private partnership, such as build-operate-transfer or the hybrid annuity model."
+      ],
+      "eg": "The eight core industries are like a kitchen's basic stock of rice, oil, gas and salt. If they run short, almost no dish can be made, so they signal how the whole economy is doing.",
+      "facts": [
+        "Eight core industries: coal, crude oil, natural gas, refinery products, fertilisers, steel, cement, electricity. Refinery products have the largest weight.",
+        "Only atomic energy and railway operations remain reserved for the public sector.",
+        "MSMEs are classified by both investment and turnover (composite criteria since 2020).",
+        "Hybrid Annuity Model (roads): government pays 40 per cent during construction; the developer brings 60 per cent and is repaid in annuities.",
+        "Production Linked Incentive (PLI) schemes since 2020 reward extra output in chosen sectors.",
+        "PM Gati Shakti (2021): a digital national master plan to coordinate infrastructure across ministries."
+      ],
+      "traps": [
+        "Refinery products, not electricity, carry the biggest weight in the core index.",
+        "The Competition Commission of India replaced the MRTP Commission.",
+        "IIP is released by the NSO."
+      ],
+      "hook": "Core eight: 'Coal Can Never Refine Fertile Steel, Cement, Electricity' (coal, crude, natural gas, refinery, fertiliser, steel, cement, electricity).",
+      "q": [
+        { "q": "Which industry has the highest weight in the Index of Eight Core Industries?", "o": ["Electricity", "Steel", "Refinery products", "Coal"], "a": 2, "w": "Refinery products have the largest weight." }
+      ],
+      "read": "Ramesh Singh, Industry and Infrastructure chapters"
+    },
+    {
+      "t": "Poverty, employment, inclusion schemes",
+      "idea": "Poverty is measured both by income lines and by multidimensional deprivation; jobs data now come from the PLFS survey.",
+      "plain": [
+        "Expert groups drew income-based poverty lines: the Tendulkar line put poverty at 21.9 per cent in 2011-12, and the Rangarajan line at 29.5 per cent. NITI Aayog's Multidimensional Poverty Index looks at health, education and living standards together, using 12 indicators.",
+        "Unemployment has many forms. Disguised unemployment means more people work on a farm than needed. Seasonal unemployment comes between harvests. Structural unemployment comes when skills don't match jobs. The Periodic Labour Force Survey (PLFS) by the NSO measures employment."
+      ],
+      "eg": "Disguised unemployment: five family members work a field that needs only three. If two leave for city jobs, the harvest stays the same, which shows those two were not really adding output.",
+      "facts": [
+        "NITI Aayog estimated about 24.8 crore people moved out of multidimensional poverty between 2013-14 and 2022-23.",
+        "MGNREGA (2005) gave every rural household a legal right to 100 days of unskilled wage work a year; at least one third of workers to be women. Parliament passed a law in December 2025 to replace it with a new rural jobs scheme; check the latest rules.",
+        "PLFS started in 2017-18; quarterly urban and annual estimates, with monthly estimates added from 2025.",
+        "Current Weekly Status counts you as employed if you worked at least one hour on any day in the past week.",
+        "Pradhan Mantri Jan Dhan Yojana (2014) opened zero-balance bank accounts; JAM = Jan Dhan, Aadhaar, Mobile, the base for direct benefit transfers."
+      ],
+      "traps": [
+        "MGNREGA's guarantee was per household, not per person.",
+        "The MPI is not an income measure.",
+        "Disguised unemployment is mainly found in agriculture."
+      ],
+      "hook": "Tendulkar 21.9, Rangarajan 29.5, both for 2011-12.",
+      "q": [
+        { "q": "Disguised unemployment means", "o": ["People who can't find work in cities", "Workers whose removal would not reduce output", "Workers idle between harvests", "Workers whose skills don't match jobs"], "a": 1, "w": "Their marginal output is zero." }
+      ],
+      "read": "NCERT XI Indian Economic Development ch. 4, 7"
+    },
+    {
+      "t": "IMF, World Bank, WTO",
+      "idea": "The IMF steadies countries in payment crises, the World Bank funds development, and the WTO sets trade rules.",
+      "plain": [
+        "The IMF and the World Bank (IBRD) were created at Bretton Woods in 1944 and are based in Washington. The IMF lends short term to countries that can't pay for imports (a balance of payments crisis) and creates Special Drawing Rights (SDRs). The World Bank Group lends long term for development projects.",
+        "The WTO started in 1995, replacing GATT (1947), and sits in Geneva. Its top body is the Ministerial Conference, which meets every two years. Its Agreement on Agriculture classifies farm subsidies into boxes."
+      ],
+      "eg": "The IMF is like a family elder who lends you money when you can't pay this month's bills. The World Bank is like a long-term home-improvement loan. The WTO is the residents' association that sets fair rules for trading between houses.",
+      "facts": [
+        "SDR basket: US dollar, euro, Chinese yuan, Japanese yen, pound sterling.",
+        "World Bank Group: IBRD, IDA (soft loans to the poorest), IFC (private sector), MIGA (guarantees), ICSID (investment disputes). India is not a member of ICSID.",
+        "IMF reports: World Economic Outlook, Global Financial Stability Report. World Bank: World Development Report.",
+        "WTO boxes: amber (trade-distorting, limited by de minimis, 10 per cent for developing countries), blue (production-limiting), green (non-distorting, unlimited).",
+        "Peace clause (Bali, 2013) protects India's public food stockholding from disputes for now.",
+        "The WTO Appellate Body has not worked since December 2019 because the US blocked appointments.",
+        "New Development Bank (BRICS) is in Shanghai; AIIB is in Beijing, and India is its second-largest shareholder."
+      ],
+      "traps": [
+        "World Economic Outlook is an IMF report, not a World Bank one.",
+        "India is not a member of ICSID.",
+        "Global Competitiveness and Gender Gap reports are by the World Economic Forum, not the WTO."
+      ],
+      "hook": "IMF = crisis loan, World Bank = project loan, WTO = rulebook.",
+      "q": [
+        { "q": "Which World Bank Group body is India NOT a member of?", "o": ["IDA", "IFC", "MIGA", "ICSID"], "a": 3, "w": "India has stayed out of ICSID." }
+      ],
+      "read": "Ramesh Singh, International organisations chapter"
+    }
+  ]
+}

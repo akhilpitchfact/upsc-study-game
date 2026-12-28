@@ -1,0 +1,802 @@
+{
+ "source": "UPSC Civil Services Examination notice (syllabus unchanged in recent years); text lightly edited for reading on a phone.",
+ "papers": [
+  {
+   "id": "pre1",
+   "stage": "Prelims",
+   "name": "GS Paper I",
+   "about": "200 marks, 100 questions, 2 hours, minus one third for a wrong answer. Decides who reaches Mains.",
+   "items": [
+    {
+     "t": "Current events of national and international importance.",
+     "links": [
+      "ca",
+      "ir",
+      "scitech"
+     ]
+    },
+    {
+     "t": "History of India and Indian National Movement.",
+     "links": [
+      "ancient",
+      "modern",
+      "culture"
+     ]
+    },
+    {
+     "t": "Indian and World Geography: Physical, Social, Economic Geography of India and the World.",
+     "links": [
+      "geography"
+     ]
+    },
+    {
+     "t": "Indian Polity and Governance: Constitution, Political System, Panchayati Raj, Public Policy, Rights Issues, etc.",
+     "links": [
+      "polity"
+     ]
+    },
+    {
+     "t": "Economic and Social Development: Sustainable Development, Poverty, Inclusion, Demographics, Social Sector Initiatives, etc.",
+     "links": [
+      "economy",
+      "ir"
+     ]
+    },
+    {
+     "t": "General issues on Environmental Ecology, Bio-diversity and Climate Change, that do not require subject specialisation.",
+     "links": [
+      "environment"
+     ]
+    },
+    {
+     "t": "General Science.",
+     "links": [
+      "scitech"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "csat",
+   "stage": "Prelims",
+   "name": "GS Paper II (CSAT)",
+   "about": "200 marks, 80 questions, 2 hours. Qualifying: you need 33 per cent (66.67 marks).",
+   "items": [
+    {
+     "t": "Comprehension.",
+     "links": []
+    },
+    {
+     "t": "Interpersonal skills including communication skills.",
+     "links": []
+    },
+    {
+     "t": "Logical reasoning and analytical ability.",
+     "links": []
+    },
+    {
+     "t": "Decision making and problem solving.",
+     "links": []
+    },
+    {
+     "t": "General mental ability.",
+     "links": []
+    },
+    {
+     "t": "Basic numeracy (numbers and their relations, orders of magnitude, etc.) (Class X level); Data interpretation (charts, graphs, tables, data sufficiency, etc.) (Class X level).",
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "essay",
+   "stage": "Mains",
+   "name": "Essay",
+   "about": "250 marks, 3 hours, two essays.",
+   "items": [
+    {
+     "t": "Candidates may be required to write essays on multiple topics. They will be expected to keep closely to the subject of the essay, to arrange their ideas in orderly fashion, and to write concisely. Credit will be given for effective and exact expression.",
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "gs1",
+   "stage": "Mains",
+   "name": "GS I: Heritage, history, society, geography",
+   "about": "250 marks, 3 hours.",
+   "items": [
+    {
+     "t": "Indian culture: salient aspects of art forms, literature and architecture from ancient to modern times.",
+     "links": [
+      "culture"
+     ]
+    },
+    {
+     "t": "Modern Indian history from about the middle of the eighteenth century until the present: significant events, personalities, issues.",
+     "links": [
+      "modern"
+     ]
+    },
+    {
+     "t": "The Freedom Struggle: its various stages and important contributors and contributions from different parts of the country.",
+     "links": [
+      "modern"
+     ]
+    },
+    {
+     "t": "Post-independence consolidation and reorganisation within the country.",
+     "links": []
+    },
+    {
+     "t": "History of the world: events from the 18th century such as the Industrial Revolution, world wars, redrawal of national boundaries, colonisation, decolonisation, political philosophies like communism, capitalism, socialism, their forms and effect on society.",
+     "links": []
+    },
+    {
+     "t": "Salient features of Indian society, diversity of India.",
+     "links": [
+      "sociology"
+     ]
+    },
+    {
+     "t": "Role of women and women's organisations, population and associated issues, poverty and developmental issues, urbanisation, their problems and remedies.",
+     "links": [
+      "sociology"
+     ]
+    },
+    {
+     "t": "Effects of globalisation on Indian society.",
+     "links": [
+      "sociology"
+     ]
+    },
+    {
+     "t": "Social empowerment, communalism, regionalism and secularism.",
+     "links": [
+      "sociology"
+     ]
+    },
+    {
+     "t": "Salient features of world's physical geography.",
+     "links": [
+      "geography"
+     ]
+    },
+    {
+     "t": "Distribution of key natural resources across the world (including South Asia and the Indian sub-continent); factors responsible for the location of primary, secondary and tertiary sector industries in various parts of the world (including India).",
+     "links": [
+      "geography"
+     ]
+    },
+    {
+     "t": "Important geophysical phenomena such as earthquakes, tsunami, volcanic activity, cyclones etc.; geographical features and their location; changes in critical geographical features (including water bodies and ice caps) and in flora and fauna, and the effects of such changes.",
+     "links": [
+      "geography"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gs2",
+   "stage": "Mains",
+   "name": "GS II: Polity, governance, social justice, IR",
+   "about": "250 marks, 3 hours.",
+   "items": [
+    {
+     "t": "Indian Constitution: historical underpinnings, evolution, features, amendments, significant provisions and basic structure.",
+     "links": [
+      "polity"
+     ]
+    },
+    {
+     "t": "Functions and responsibilities of the Union and the States, issues and challenges pertaining to the federal structure, devolution of powers and finances up to local levels and challenges therein.",
+     "links": [
+      "polity"
+     ]
+    },
+    {
+     "t": "Separation of powers between various organs, dispute redressal mechanisms and institutions.",
+     "links": [
+      "polity"
+     ]
+    },
+    {
+     "t": "Comparison of the Indian constitutional scheme with that of other countries.",
+     "links": [
+      "polity"
+     ]
+    },
+    {
+     "t": "Parliament and State legislatures: structure, functioning, conduct of business, powers and privileges and issues arising out of these.",
+     "links": [
+      "polity"
+     ]
+    },
+    {
+     "t": "Structure, organisation and functioning of the Executive and the Judiciary; Ministries and Departments of the Government; pressure groups and formal and informal associations and their role in the polity.",
+     "links": [
+      "polity"
+     ]
+    },
+    {
+     "t": "Salient features of the Representation of People's Act.",
+     "links": [
+      "polity"
+     ]
+    },
+    {
+     "t": "Appointment to various constitutional posts, powers, functions and responsibilities of various constitutional bodies.",
+     "links": [
+      "polity"
+     ]
+    },
+    {
+     "t": "Statutory, regulatory and various quasi-judicial bodies.",
+     "links": [
+      "polity"
+     ]
+    },
+    {
+     "t": "Government policies and interventions for development in various sectors and issues arising out of their design and implementation.",
+     "links": [
+      "ir"
+     ]
+    },
+    {
+     "t": "Development processes and the development industry: the role of NGOs, SHGs, various groups and associations, donors, charities, institutional and other stakeholders.",
+     "links": []
+    },
+    {
+     "t": "Welfare schemes for vulnerable sections of the population by the Centre and States and the performance of these schemes; mechanisms, laws, institutions and bodies constituted for the protection and betterment of these vulnerable sections.",
+     "links": [
+      "ir"
+     ]
+    },
+    {
+     "t": "Issues relating to development and management of social sector and services relating to health, education, human resources.",
+     "links": [
+      "ir"
+     ]
+    },
+    {
+     "t": "Issues relating to poverty and hunger.",
+     "links": [
+      "economy"
+     ]
+    },
+    {
+     "t": "Important aspects of governance, transparency and accountability, e-governance applications, models, successes, limitations and potential; citizens' charters, transparency and accountability and institutional and other measures.",
+     "links": []
+    },
+    {
+     "t": "Role of civil services in a democracy.",
+     "links": []
+    },
+    {
+     "t": "India and its neighbourhood: relations.",
+     "links": [
+      "ir"
+     ]
+    },
+    {
+     "t": "Bilateral, regional and global groupings and agreements involving India and/or affecting India's interests.",
+     "links": [
+      "ir"
+     ]
+    },
+    {
+     "t": "Effect of policies and politics of developed and developing countries on India's interests, Indian diaspora.",
+     "links": [
+      "ir"
+     ]
+    },
+    {
+     "t": "Important international institutions, agencies and fora: their structure, mandate.",
+     "links": [
+      "ir",
+      "economy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gs3",
+   "stage": "Mains",
+   "name": "GS III: Economy, S&T, environment, security, disasters",
+   "about": "250 marks, 3 hours.",
+   "items": [
+    {
+     "t": "Indian economy and issues relating to planning, mobilisation of resources, growth, development and employment.",
+     "links": [
+      "economy"
+     ]
+    },
+    {
+     "t": "Inclusive growth and issues arising from it.",
+     "links": [
+      "economy"
+     ]
+    },
+    {
+     "t": "Government budgeting.",
+     "links": [
+      "economy"
+     ]
+    },
+    {
+     "t": "Major crops, cropping patterns in various parts of the country; different types of irrigation and irrigation systems; storage, transport and marketing of agricultural produce and issues and related constraints; e-technology in the aid of farmers.",
+     "links": [
+      "economy",
+      "geography"
+     ]
+    },
+    {
+     "t": "Issues related to direct and indirect farm subsidies and minimum support prices; Public Distribution System: objectives, functioning, limitations, revamping; issues of buffer stocks and food security; technology missions; economics of animal rearing.",
+     "links": [
+      "economy"
+     ]
+    },
+    {
+     "t": "Food processing and related industries in India: scope and significance, location, upstream and downstream requirements, supply chain management.",
+     "links": []
+    },
+    {
+     "t": "Land reforms in India.",
+     "links": [
+      "sociology"
+     ]
+    },
+    {
+     "t": "Effects of liberalisation on the economy, changes in industrial policy and their effects on industrial growth.",
+     "links": [
+      "economy"
+     ]
+    },
+    {
+     "t": "Infrastructure: energy, ports, roads, airports, railways etc.",
+     "links": [
+      "economy"
+     ]
+    },
+    {
+     "t": "Investment models.",
+     "links": [
+      "economy"
+     ]
+    },
+    {
+     "t": "Science and technology: developments and their applications and effects in everyday life.",
+     "links": [
+      "scitech"
+     ]
+    },
+    {
+     "t": "Achievements of Indians in science and technology; indigenisation of technology and developing new technology.",
+     "links": [
+      "scitech"
+     ]
+    },
+    {
+     "t": "Awareness in the fields of IT, space, computers, robotics, nanotechnology, biotechnology and issues relating to intellectual property rights.",
+     "links": [
+      "scitech"
+     ]
+    },
+    {
+     "t": "Conservation, environmental pollution and degradation, environmental impact assessment.",
+     "links": [
+      "environment"
+     ]
+    },
+    {
+     "t": "Disaster and disaster management.",
+     "links": []
+    },
+    {
+     "t": "Linkages between development and spread of extremism.",
+     "links": []
+    },
+    {
+     "t": "Role of external state and non-state actors in creating challenges to internal security.",
+     "links": []
+    },
+    {
+     "t": "Challenges to internal security through communication networks, role of media and social networking sites in internal security challenges, basics of cyber security; money laundering and its prevention.",
+     "links": [
+      "scitech"
+     ]
+    },
+    {
+     "t": "Security challenges and their management in border areas; linkages of organised crime with terrorism.",
+     "links": []
+    },
+    {
+     "t": "Various security forces and agencies and their mandate.",
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "gs4",
+   "stage": "Mains",
+   "name": "GS IV: Ethics, integrity and aptitude",
+   "about": "250 marks, 3 hours. Includes case studies.",
+   "items": [
+    {
+     "t": "Ethics and human interface: essence, determinants and consequences of ethics in human actions; dimensions of ethics; ethics in private and public relationships. Human values: lessons from the lives and teachings of great leaders, reformers and administrators; role of family, society and educational institutions in inculcating values.",
+     "links": []
+    },
+    {
+     "t": "Attitude: content, structure, function; its influence and relation with thought and behaviour; moral and political attitudes; social influence and persuasion.",
+     "links": []
+    },
+    {
+     "t": "Aptitude and foundational values for civil service: integrity, impartiality and non-partisanship, objectivity, dedication to public service, empathy, tolerance and compassion towards the weaker sections.",
+     "links": []
+    },
+    {
+     "t": "Emotional intelligence: concepts, and their utilities and application in administration and governance.",
+     "links": []
+    },
+    {
+     "t": "Contributions of moral thinkers and philosophers from India and the world.",
+     "links": []
+    },
+    {
+     "t": "Public and civil service values and ethics in public administration: status and problems; ethical concerns and dilemmas in government and private institutions; laws, rules, regulations and conscience as sources of ethical guidance; accountability and ethical governance; strengthening of ethical and moral values in governance; ethical issues in international relations and funding; corporate governance.",
+     "links": []
+    },
+    {
+     "t": "Probity in governance: concept of public service; philosophical basis of governance and probity; information sharing and transparency in government, right to information, codes of ethics, codes of conduct, citizen's charters, work culture, quality of service delivery, utilisation of public funds, challenges of corruption.",
+     "links": []
+    },
+    {
+     "t": "Case studies on the above issues.",
+     "links": []
+    }
+   ]
+  }
+ ],
+ "optional": {
+  "sociology": [
+   {
+    "id": "soc1",
+    "stage": "Optional",
+    "name": "Sociology Paper I: Fundamentals of sociology",
+    "about": "250 marks, 3 hours.",
+    "items": [
+     {
+      "t": "1. Sociology, the discipline: modernity and social changes in Europe and emergence of sociology; scope of the subject and comparison with other social sciences; sociology and common sense.",
+      "links": []
+     },
+     {
+      "t": "2. Sociology as science: science, scientific method and critique; major theoretical strands of research methodology; positivism and its critique; fact, value and objectivity; non-positivist methodologies.",
+      "links": []
+     },
+     {
+      "t": "3. Research methods and analysis: qualitative and quantitative methods; techniques of data collection; variables, sampling, hypothesis, reliability and validity.",
+      "links": []
+     },
+     {
+      "t": "4. Sociological thinkers: Karl Marx (historical materialism, mode of production, alienation, class struggle); Emile Durkheim (division of labour, social fact, suicide, religion and society); Max Weber (social action, ideal types, authority, bureaucracy, Protestant ethic and the spirit of capitalism); Talcott Parsons (social system, pattern variables); Robert K. Merton (latent and manifest functions, conformity and deviance, reference groups); Mead (self and identity).",
+      "links": []
+     },
+     {
+      "t": "5. Stratification and mobility: concepts (equality, inequality, hierarchy, exclusion, poverty and deprivation); theories of social stratification (structural functionalist, Marxist, Weberian); dimensions (class, status groups, gender, ethnicity and race); social mobility (open and closed systems, types of mobility, sources and causes of mobility).",
+      "links": []
+     },
+     {
+      "t": "6. Works and economic life: social organisation of work in different types of society (slave society, feudal society, industrial capitalist society); formal and informal organisation of work; labour and society.",
+      "links": []
+     },
+     {
+      "t": "7. Politics and society: sociological theories of power; power elite, bureaucracy, pressure groups and political parties; nation, state, citizenship, democracy, civil society, ideology; protest, agitation, social movements, collective action, revolution.",
+      "links": []
+     },
+     {
+      "t": "8. Religion and society: sociological theories of religion; types of religious practices (animism, monism, pluralism, sects, cults); religion in modern society (religion and science, secularisation, religious revivalism, fundamentalism).",
+      "links": []
+     },
+     {
+      "t": "9. Systems of kinship: family, household, marriage; types and forms of family; lineage and descent; patriarchy and sexual division of labour; contemporary trends.",
+      "links": []
+     },
+     {
+      "t": "10. Social change in modern society: sociological theories of social change; development and dependency; agents of social change; education and social change; science, technology and social change.",
+      "links": []
+     }
+    ]
+   },
+   {
+    "id": "soc2",
+    "stage": "Optional",
+    "name": "Sociology Paper II: Indian society, structure and change",
+    "about": "250 marks, 3 hours.",
+    "items": [
+     {
+      "t": "A(i). Perspectives on the study of Indian society: Indology (G. S. Ghurye); structural functionalism (M. N. Srinivas); Marxist sociology (A. R. Desai).",
+      "links": []
+     },
+     {
+      "t": "A(ii). Impact of colonial rule on Indian society: social background of Indian nationalism; modernisation of Indian tradition; protests and movements during the colonial period; social reforms.",
+      "links": []
+     },
+     {
+      "t": "B(i). Rural and agrarian social structure: the idea of the Indian village and village studies; agrarian social structure, evolution of land tenure system, land reforms.",
+      "links": []
+     },
+     {
+      "t": "B(ii). Caste system: perspectives on the study of caste systems (G. S. Ghurye, M. N. Srinivas, Louis Dumont, Andre Beteille); features of caste system; untouchability, forms and perspectives.",
+      "links": []
+     },
+     {
+      "t": "B(iii). Tribal communities in India: definitional problems; geographical spread; colonial policies and tribes; issues of integration and autonomy.",
+      "links": []
+     },
+     {
+      "t": "B(iv). Social classes in India: agrarian class structure; industrial class structure; middle classes in India.",
+      "links": []
+     },
+     {
+      "t": "B(v). Systems of kinship in India: lineage and descent in India; types of kinship systems; family and marriage in India; household dimensions of the family; patriarchy, entitlements and sexual division of labour.",
+      "links": []
+     },
+     {
+      "t": "B(vi). Religion and society: religious communities in India; problems of religious minorities.",
+      "links": []
+     },
+     {
+      "t": "C(i). Visions of social change in India: idea of development planning and mixed economy; Constitution, law and social change; education and social change.",
+      "links": []
+     },
+     {
+      "t": "C(ii). Rural and agrarian transformation in India: programmes of rural development, Community Development Programme, cooperatives, poverty alleviation schemes; Green Revolution and social change; changing modes of production in Indian agriculture; problems of rural labour, bondage, migration.",
+      "links": []
+     },
+     {
+      "t": "C(iii). Industrialisation and urbanisation in India: evolution of modern industry in India; growth of urban settlements in India; working class (structure, growth, class mobilisation); informal sector, child labour; slums and deprivation in urban areas.",
+      "links": []
+     },
+     {
+      "t": "C(iv). Politics and society: nation, democracy and citizenship; political parties, pressure groups, social and political elite; regionalism and decentralisation of power; secularisation.",
+      "links": []
+     },
+     {
+      "t": "C(v). Social movements in modern India: peasants and farmers' movements; women's movement; backward classes and Dalit movements; environmental movements; ethnicity and identity movements.",
+      "links": []
+     },
+     {
+      "t": "C(vi). Population dynamics: population size, growth, composition and distribution; components of population growth (birth, death, migration); population policy and family planning; emerging issues (ageing, sex ratios, child and infant mortality, reproductive health).",
+      "links": []
+     },
+     {
+      "t": "C(vii). Challenges of social transformation: crisis of development (displacement, environmental problems and sustainability); poverty, deprivation and inequalities; violence against women; caste conflicts; ethnic conflicts, communalism, religious revivalism; illiteracy and disparities in education.",
+      "links": []
+     }
+    ]
+   }
+  ],
+  "history": [
+   {
+    "id": "his1",
+    "stage": "Optional",
+    "name": "History Paper I: Ancient and medieval India",
+    "about": "250 marks, 3 hours.",
+    "items": [
+     {
+      "t": "1. Sources: archaeological sources (exploration, excavation, epigraphy, numismatics, monuments); literary sources (indigenous: primary and secondary; poetry, scientific literature, literature in regional languages, religious literature; foreign accounts: Greek, Chinese and Arab writers).",
+      "links": []
+     },
+     {
+      "t": "2. Pre-history and proto-history: geographical factors; hunting and gathering (palaeolithic and mesolithic); beginning of agriculture (neolithic and chalcolithic).",
+      "links": []
+     },
+     {
+      "t": "3. Indus Valley Civilisation: origin, date, extent, characteristics, decline, survival and significance, art and architecture.",
+      "links": []
+     },
+     {
+      "t": "4. Megalithic cultures: distribution of pastoral and farming cultures outside the Indus; development of community life, settlements, agriculture, crafts, pottery and iron industry.",
+      "links": []
+     },
+     {
+      "t": "5. Aryans and Vedic period: expansion of Aryans in India; Vedic period: religious and philosophic literature; transformation from Rig Vedic to later Vedic period; political, social and economic life; significance of the Vedic age; evolution of monarchy and varna system.",
+      "links": []
+     },
+     {
+      "t": "6. Period of Mahajanapadas: formation of states, republics and monarchies; rise of urban centres; trade routes; economic growth; introduction of coinage; spread of Jainism and Buddhism; rise of Magadha and Nandas; Iranian and Macedonian invasions and their impact.",
+      "links": []
+     },
+     {
+      "t": "7. Mauryan Empire: foundation, Chandragupta, Kautilya and Arthashastra; Ashoka, concept of dharma, edicts; polity, administration, economy; art, architecture and sculpture; external contacts; religion, spread of religion; literature; disintegration of the empire; Sungas and Kanvas.",
+      "links": []
+     },
+     {
+      "t": "8. Post-Mauryan period (Indo-Greeks, Sakas, Kushanas, Western Kshatrapas): contact with the outside world; growth of urban centres, economy, coinage, development of religions, Mahayana, social conditions, art, architecture, culture, literature and science.",
+      "links": []
+     },
+     {
+      "t": "9. Early state and society in eastern India, Deccan and south India: Kharavela, the Satavahanas, Tamil states of the Sangam age; administration, economy, land grants, coinage, trade guilds and urban centres; Buddhist centres; Sangam literature and culture; art and architecture.",
+      "links": []
+     },
+     {
+      "t": "10. Guptas, Vakatakas and Vardhanas: polity and administration, economic conditions, coinage of the Guptas, land grants, decline of urban centres, Indian feudalism, caste system, position of women, education and educational institutions (Nalanda, Vikramshila, Vallabhi), literature, scientific literature, art and architecture.",
+      "links": []
+     },
+     {
+      "t": "11. Regional states during the Gupta era: Kadambas, Pallavas, Chalukyas of Badami; polity and administration, trade guilds, literature; growth of Vaishnava and Saiva religions; Tamil Bhakti movement, Shankaracharya, Vedanta; institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras; Arab conquest of Sind; Alberuni; Chalukyas of Kalyana, Cholas, Hoysalas, Pandyas; local government; art and architecture, religious sects, temples and mathas, agraharas, education and literature, economy and society.",
+      "links": []
+     },
+     {
+      "t": "12. Themes in early Indian cultural history: languages and texts, major stages in the evolution of art and architecture, major philosophical thinkers and schools, ideas in science and mathematics.",
+      "links": []
+     },
+     {
+      "t": "13. Early medieval India, 750-1200: polity (northern India and the peninsula, rise of Rajputs); the Cholas (administration, village economy and society); 'Indian feudalism'; agrarian economy and urban settlements; trade and commerce; society (status of the Brahman, new social order); condition of women; Indian science and technology.",
+      "links": []
+     },
+     {
+      "t": "14. Cultural traditions in India, 750-1200: philosophy (Shankaracharya and Vedanta, Ramanuja and Vishishtadvaita, Madhva and Brahma-Mimansa); religion (Tamil devotional cult, growth of Bhakti, Islam and its arrival, Sufism); literature (Sanskrit, Tamil, new languages, Kalhana's Rajatarangini, Alberuni's India); art and architecture (temple architecture, sculpture, painting).",
+      "links": []
+     },
+     {
+      "t": "15. The thirteenth century: Ghurian invasions and factors behind their success; economic, social and cultural consequences; foundation of the Delhi Sultanate and early Turkish Sultans; consolidation under Iltutmish and Balban.",
+      "links": []
+     },
+     {
+      "t": "16. The fourteenth century: 'the Khalji revolution'; Alauddin Khalji (conquests, agrarian and economic measures); Muhammad Tughluq (major projects, agrarian measures, bureaucracy); Firuz Tughluq (agrarian measures, civil engineering and public works, decline of the Sultanate, foreign contacts and Ibn Battuta's account).",
+      "links": []
+     },
+     {
+      "t": "17. Society, culture and economy in the 13th and 14th centuries: rural society, ruling classes, town dwellers, women, religious classes, caste and slavery; Bhakti and Sufi movements; Persian and regional literature; Sultanate architecture; painting; composite culture; agricultural production, urban economy, trade and commerce.",
+      "links": []
+     },
+     {
+      "t": "18. The fifteenth and early sixteenth century, political developments and economy: provincial dynasties (Bengal, Kashmir under Zainul Abedin, Gujarat, Malwa, Bahmanids); the Vijayanagara Empire; Lodis; Mughal Empire first phase (Babur, Humayun); the Sur Empire (Sher Shah's administration); Portuguese colonial enterprise; Bhakti and Sufi movements.",
+      "links": []
+     },
+     {
+      "t": "19. The fifteenth and early sixteenth century, society and culture: regional cultures, literary traditions, provincial architecture, society, culture, literature and the arts in the Vijayanagara Empire.",
+      "links": []
+     },
+     {
+      "t": "20. Akbar: conquests and consolidation; jagir and mansab systems; Rajput policy; religious and social outlook, theory of Sulh-i-kul and religious policy; court patronage of art and technology.",
+      "links": []
+     },
+     {
+      "t": "21. Mughal Empire in the seventeenth century: administrative and religious policies of Jahangir, Shahjahan and Aurangzeb; the Empire and the zamindars; nature of the Mughal state; late 17th-century crisis and revolts; the Ahom kingdom; Shivaji and the early Maratha kingdom.",
+      "links": []
+     },
+     {
+      "t": "22. Economy and society in the 16th and 17th centuries: population, agricultural and craft production; towns, commerce with Europe through Dutch, English and French companies; Indian mercantile classes, banking, insurance and credit; conditions of peasants and women; evolution of the Sikh community and the Khalsa Panth.",
+      "links": []
+     },
+     {
+      "t": "23. Culture in the Mughal Empire: Persian histories and literature; Hindi and religious literature; Mughal architecture and painting; provincial architecture and painting; classical music; science and technology.",
+      "links": []
+     },
+     {
+      "t": "24. The eighteenth century: decline of the Mughal Empire; regional principalities (Nizam's Deccan, Bengal, Awadh); Maratha ascendancy under the Peshwas; Maratha fiscal and financial system; emergence of Afghan power, battle of Panipat 1761; state of politics, culture and economy on the eve of the British conquest.",
+      "links": []
+     }
+    ]
+   },
+   {
+    "id": "his2",
+    "stage": "Optional",
+    "name": "History Paper II: Modern India and world history",
+    "about": "250 marks, 3 hours.",
+    "items": [
+     {
+      "t": "1. European penetration into India: early European settlements; the Portuguese and the Dutch; the English and French East India Companies and their struggle for supremacy; Carnatic wars; Bengal: the English and the Nawabs, Siraj and the English, the battle of Plassey and its significance.",
+      "links": []
+     },
+     {
+      "t": "2. British expansion in India: Bengal (Mir Jafar and Mir Kasim, battle of Buxar); Mysore; the Marathas, the three Anglo-Maratha wars; the Punjab.",
+      "links": []
+     },
+     {
+      "t": "3. Early structure of the British Raj: early administrative structure; from diarchy to direct control; Regulating Act (1773), Pitt's India Act (1784), Charter Act (1833); the voice of free trade and the changing character of colonial rule; English utilitarians and India.",
+      "links": []
+     },
+     {
+      "t": "4. Economic impact of British colonial rule: land revenue settlements (Permanent, Ryotwari, Mahalwari) and their impact; commercialisation of agriculture; rise of landless labourers; impoverishment of rural society; dislocation of traditional trade, de-industrialisation, decline of crafts, drain of wealth; railways, telegraph and post; famine and poverty; European business enterprise and its limitations.",
+      "links": []
+     },
+     {
+      "t": "5. Social and cultural developments: indigenous education and its dislocation; Orientalist-Anglicist controversy; introduction of western education; rise of press, literature and public opinion; modern vernacular literature; progress of science; Christian missionary activities.",
+      "links": []
+     },
+     {
+      "t": "6. Social and religious reform movements in Bengal and other areas: Ram Mohan Roy and the Brahmo movement; Devendranath Tagore; Iswarchandra Vidyasagar; Young Bengal; Dayananda Saraswati; reform on sati, widow remarriage, child marriage; Indian renaissance; Islamic revivalism (Feraizi and Wahabi movements).",
+      "links": []
+     },
+     {
+      "t": "7. Indian response to British rule: peasant and tribal uprisings in the 18th and 19th centuries (Rangpur Dhing 1783, Kol rebellion 1832, Mopla rebellion 1841-1920, Santal Hul 1855, Indigo rebellion 1859-60, Deccan uprising 1875, Munda Ulgulan 1899-1900); the Great Revolt of 1857 (origin, character, causes of failure, consequences); peasant uprisings after 1857; peasant movements of the 1920s and 1930s.",
+      "links": []
+     },
+     {
+      "t": "8. Birth of Indian nationalism: politics of association; foundation of the Indian National Congress; safety-valve thesis; programme of the early Congress; social composition of its leadership; Moderates and Extremists; partition of Bengal (1905); Swadeshi movement; beginning of revolutionary extremism.",
+      "links": []
+     },
+     {
+      "t": "9. Rise of Gandhi: character of Gandhian nationalism and popular appeal; Rowlatt Satyagraha; Khilafat; Non-cooperation; politics up to Civil Disobedience; two phases of Civil Disobedience; Simon Commission; Nehru Report; Round Table Conferences; nationalism and peasant and working-class movements; women, youth and students in politics (1885-1947); 1937 elections and ministries; Cripps Mission; Quit India; Wavell Plan; Cabinet Mission.",
+      "links": []
+     },
+     {
+      "t": "10. Constitutional developments in colonial India between 1858 and 1935.",
+      "links": []
+     },
+     {
+      "t": "11. Other strands in the national movement: revolutionaries (Bengal, Punjab, Maharashtra, UP, Madras Presidency, outside India); the Left (within the Congress: Jawaharlal Nehru, Subhas Chandra Bose, Congress Socialist Party; Communist Party of India; other left parties).",
+      "links": []
+     },
+     {
+      "t": "12. Politics of separatism: the Muslim League, the Hindu Mahasabha; communalism and the politics of partition; transfer of power; independence.",
+      "links": []
+     },
+     {
+      "t": "13. Consolidation as a nation: Nehru's foreign policy; India and her neighbours (1947-1964); linguistic reorganisation of states; regionalism and regional inequality; integration of princely states; princes in electoral politics; the question of national language.",
+      "links": []
+     },
+     {
+      "t": "14. Caste and ethnicity after 1947: backward castes and tribes in post-colonial electoral politics; Dalit movements.",
+      "links": []
+     },
+     {
+      "t": "15. Economic development and political change: land reforms; politics of planning and rural reconstruction; ecology and environmental policy in post-colonial India; progress of science.",
+      "links": []
+     },
+     {
+      "t": "16. Enlightenment and modern ideas: major ideas of the Enlightenment (Kant, Rousseau); spread of Enlightenment in the colonies; rise of socialist ideas up to Marx; spread of Marxian socialism.",
+      "links": []
+     },
+     {
+      "t": "17. Origins of modern politics: European states system; American Revolution and the Constitution; French Revolution and aftermath, 1789-1815; American Civil War, Abraham Lincoln and the abolition of slavery; British democratic politics, 1815-1850 (parliamentary reformers, free traders, Chartists).",
+      "links": []
+     },
+     {
+      "t": "18. Industrialisation: English Industrial Revolution (causes and impact on society); industrialisation in the USA, Germany, Russia, Japan; industrialisation and globalisation.",
+      "links": []
+     },
+     {
+      "t": "19. Nation-state system: rise of nationalism in the 19th century; state-building in Germany and Italy; disintegration of empires as nationalities emerged across the world.",
+      "links": []
+     },
+     {
+      "t": "20. Imperialism and colonialism: South and South-East Asia; Latin America and South Africa; Australia; imperialism and free trade, rise of neo-imperialism.",
+      "links": []
+     },
+     {
+      "t": "21. Revolution and counter-revolution: 19th-century European revolutions; Russian Revolution of 1917-1921; fascist counter-revolution in Italy and Germany; Chinese Revolution of 1949.",
+      "links": []
+     },
+     {
+      "t": "22. World wars: First and Second World Wars as total wars, societal implications; causes and consequences of each.",
+      "links": []
+     },
+     {
+      "t": "23. The world after World War II: emergence of two power blocs; Third World and non-alignment; UNO and global disputes.",
+      "links": []
+     },
+     {
+      "t": "24. Liberation from colonial rule: Latin America (Bolivar); Arab world (Egypt); Africa (apartheid to democracy); South-East Asia (Vietnam).",
+      "links": []
+     },
+     {
+      "t": "25. Decolonisation and underdevelopment: factors constraining development in Latin America and Africa.",
+      "links": []
+     },
+     {
+      "t": "26. Unification of Europe: post-war foundations, NATO and the European Community; consolidation and expansion of the European Community; European Union.",
+      "links": []
+     },
+     {
+      "t": "27. Disintegration of the Soviet Union and the rise of the unipolar world: collapse of Soviet communism, 1985-1991; political changes in Eastern Europe, 1989-2001; end of the Cold War and US ascendancy.",
+      "links": []
+     }
+    ]
+   }
+  ]
+ }
+}

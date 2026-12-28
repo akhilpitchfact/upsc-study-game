@@ -1,0 +1,140 @@
+{
+  "subject": "ir",
+  "lessons": [
+    {
+      "t": "India and neighbours",
+      "idea": "India's 'Neighbourhood First' policy mixes aid, trade and connectivity with long-running border and water disputes.",
+      "plain": [
+        "India follows Neighbourhood First (2014) for South Asia and Act East (2014, grown from the 1991 Look East policy) for Southeast Asia. Its maritime vision, SAGAR (2015), was widened to MAHASAGAR in 2025.",
+        "Each neighbour has a few recurring themes: water treaties, border disputes, connectivity projects and China's influence. UPSC asks about the treaties, places and projects."
+      ],
+      "eg": "Neighbourhood policy is like being a good neighbour in an apartment block: help during emergencies, share utilities like electricity, and settle fence disputes calmly, while watching who else is befriending your neighbours.",
+      "facts": [
+        "Pakistan: Indus Waters Treaty (1960), put in abeyance by India in April 2025; Simla Agreement (1972); Kartarpur Corridor (2019).",
+        "China: Panchsheel (1954), Line of Actual Control, Galwan clash (2020), disengagement deal on Depsang and Demchok (October 2024).",
+        "Nepal: 1950 Treaty of Peace and Friendship, open border; dispute over Kalapani, Lipulekh and Limpiyadhura.",
+        "Bangladesh: Land Boundary Agreement 2015 (100th Amendment, enclaves exchanged); Ganga water-sharing treaty (1996); Teesta dispute.",
+        "Sri Lanka: Katchatheevu island was recognised as Sri Lankan in 1974; 13th Amendment on Tamil devolution.",
+        "Bhutan: hydropower cooperation (Mangdechhu, Punatsangchhu). Myanmar: Kaladan multimodal project; the Free Movement Regime was ended in 2024."
+      ],
+      "traps": [
+        "Katchatheevu went to Sri Lanka in 1974.",
+        "The Land Boundary Agreement needed a constitutional amendment (100th).",
+        "The Ganga water treaty is of 1996."
+      ],
+      "hook": "1960 Indus, 1972 Simla, 1974 Katchatheevu, 1996 Ganga, 2015 enclaves.",
+      "q": [
+        { "q": "The India-Bangladesh Land Boundary Agreement was implemented through which amendment?", "o": ["99th", "100th", "101st", "103rd"], "a": 1, "w": "100th Amendment, 2015." }
+      ],
+      "read": "MEA website; newspaper"
+    },
+    {
+      "t": "Groupings: UN, G20, BRICS, QUAD, SCO",
+      "idea": "Know each grouping's members, purpose, headquarters and India's role.",
+      "plain": [
+        "The UN (1945) has 193 members. Its Security Council has five permanent members with a veto and ten elected members serving two-year terms; India has been elected eight times, most recently for 2021-22.",
+        "Smaller groups serve specific purposes: the G20 for the world economy, BRICS for emerging economies, the Quad for the Indo-Pacific, and the SCO for Eurasian security."
+      ],
+      "eg": "Groupings are like WhatsApp groups: one for family, one for work, one for the society. The same people turn up in several groups, and each group has its own agenda.",
+      "facts": [
+        "G20: India's presidency in 2023 (theme 'Vasudhaiva Kutumbakam: One Earth, One Family, One Future'); the African Union became a permanent member.",
+        "BRICS: Brazil, Russia, India, China, South Africa, then Egypt, Ethiopia, Iran and the UAE (2024) and Indonesia (2025). India chairs BRICS in 2026. New Development Bank is in Shanghai.",
+        "Quad: India, US, Japan, Australia.",
+        "SCO (2001): India and Pakistan joined in 2017, Iran in 2023, Belarus in 2024. Its anti-terror body (RATS) is in Tashkent.",
+        "BIMSTEC: Bangladesh, Bhutan, India, Myanmar, Nepal, Sri Lanka, Thailand; secretariat in Dhaka. SAARC secretariat: Kathmandu.",
+        "ASEAN admitted Timor-Leste as its 11th member in 2025. India is not a member of APEC."
+      ],
+      "traps": [
+        "BIMSTEC's secretariat is in Dhaka; SAARC's is in Kathmandu.",
+        "India is not in APEC.",
+        "The African Union joined the G20 during India's presidency."
+      ],
+      "hook": "BIMSTEC = Bay of Bengal 7, minus Pakistan, Afghanistan and Maldives.",
+      "q": [
+        { "q": "Where is the BIMSTEC secretariat?", "o": ["Kathmandu", "Dhaka", "Colombo", "Bangkok"], "a": 1, "w": "Dhaka, Bangladesh." }
+      ],
+      "read": "MEA website; newspaper"
+    },
+    {
+      "t": "International agreements and summits",
+      "idea": "For each agreement, know what it does, who signed it, where and when; India's trade deals and connectivity projects are frequent topics.",
+      "plain": [
+        "India has signed new trade agreements with the UAE, Australia, the four EFTA countries and the UK, while staying out of the Asia-Pacific RCEP deal. Connectivity projects like Chabahar port and the India-Middle East-Europe Economic Corridor show India's push for routes that bypass Pakistan and balance China.",
+        "When a summit is in the news, note the host city, the main declaration and any new members or funds."
+      ],
+      "eg": "A free trade agreement is like a members-only discount between shops: goods from partner shops get lower charges at the counter, so customers buy more from each other.",
+      "facts": [
+        "India-UAE CEPA (2022), India-Australia ECTA (2022).",
+        "India-EFTA TEPA (Switzerland, Norway, Iceland, Liechtenstein) signed 2024, in force 2025, with a commitment of USD 100 billion investment.",
+        "India-UK trade agreement signed in July 2025.",
+        "India left the RCEP talks in 2019.",
+        "India-US civil nuclear deal (123 Agreement, 2008) followed a special NSG waiver.",
+        "Chabahar port (Iran): India signed a 10-year operating deal in 2024; it links to the International North-South Transport Corridor. IMEC was announced at the G20 summit in 2023."
+      ],
+      "traps": [
+        "India is not part of RCEP.",
+        "EFTA is not the EU; it has four members.",
+        "Chabahar is in Iran; Gwadar is in Pakistan."
+      ],
+      "hook": "Chabahar = India's door to Afghanistan and Central Asia, avoiding Pakistan.",
+      "q": [
+        { "q": "Which country is NOT a member of EFTA?", "o": ["Switzerland", "Norway", "Iceland", "Denmark"], "a": 3, "w": "Denmark is in the EU, not EFTA." }
+      ],
+      "read": "Commerce Ministry, MEA; newspaper"
+    },
+    {
+      "t": "Government schemes: social sector",
+      "idea": "For each scheme, remember four things: who it's for, what it gives, which ministry runs it, and when it started.",
+      "plain": [
+        "Social sector schemes cover health, nutrition, education, housing, water, sanitation and social security. UPSC often swaps one detail, such as the ministry or the benefit amount, to make a wrong option.",
+        "Learn schemes in pairs that get confused: PMJJBY and PMSBY, Ujjwala and Ujala, Jal Jeevan Mission and Swachh Bharat."
+      ],
+      "eg": "Treat each scheme like a recipe card: who it's for (the diner), what it gives (the dish), which ministry cooks it (the kitchen) and when it first appeared on the menu.",
+      "facts": [
+        "Ayushman Bharat PM-JAY (2018): health cover of ₹5 lakh per family per year for hospital care; extended in 2024 to everyone aged 70 and above.",
+        "PMJJBY: life insurance of ₹2 lakh for ₹436 a year. PMSBY: accident insurance of ₹2 lakh for ₹20 a year.",
+        "Jal Jeevan Mission (2019, Jal Shakti Ministry): tap water to every rural household. Swachh Bharat Mission (2014).",
+        "Beti Bachao Beti Padhao (2015, launched at Panipat). Ujjwala (2016): LPG connections for poor households.",
+        "National Education Policy 2020: 5+3+3+4 school structure. PM POSHAN: school meals.",
+        "PM Vishwakarma (2023): support for traditional artisans. Atal Pension Yojana: pension for unorganised workers."
+      ],
+      "traps": [
+        "PMSBY is accident cover; PMJJBY is life cover.",
+        "PM-JAY covers hospitalisation, not routine outpatient visits.",
+        "Jal Jeevan Mission is under the Jal Shakti Ministry, not Rural Development."
+      ],
+      "hook": "Suraksha = safety from accidents (PMSBY); Jeevan Jyoti = life (PMJJBY).",
+      "q": [
+        { "q": "PMSBY provides", "o": ["Life insurance", "Accident insurance", "Health insurance", "Crop insurance"], "a": 1, "w": "Pradhan Mantri Suraksha Bima Yojana covers accidental death and disability." }
+      ],
+      "read": "PIB scheme pages; India Year Book"
+    },
+    {
+      "t": "Government schemes: economy, infra",
+      "idea": "Economic schemes push manufacturing, credit, startups and infrastructure; know the target group and the mechanism of each.",
+      "plain": [
+        "Make in India and the Production Linked Incentive schemes reward factories for producing more in India. MUDRA and Stand-Up India help small and first-time entrepreneurs get loans.",
+        "Infrastructure schemes cover roads (Bharatmala), ports (Sagarmala), regional flights (UDAN), cities (Smart Cities, AMRUT), clean energy (PM Surya Ghar, PM-KUSUM) and coordinated planning (PM Gati Shakti)."
+      ],
+      "eg": "MUDRA loans grow like school grades: Shishu for the child-sized first loan, Kishore for the teenager, Tarun for the young adult business, and Tarun Plus for those who repaid well.",
+      "facts": [
+        "MUDRA (2015): Shishu up to ₹50,000; Kishore up to ₹5 lakh; Tarun up to ₹10 lakh; Tarun Plus up to ₹20 lakh (from 2024). MUDRA refinances lenders; it does not lend to you directly.",
+        "Stand-Up India (2016): loans for SC/ST and women entrepreneurs. Startup India (2016).",
+        "UDAN (2016, Civil Aviation Ministry): cheap regional flights.",
+        "PM Surya Ghar (2024): rooftop solar with up to 300 units of free electricity a month. PM-KUSUM: solar pumps for farmers.",
+        "SVAMITVA (2020, Panchayati Raj Ministry): property cards for village homes using drone surveys.",
+        "PM Gati Shakti (2021): national master plan linking ministries' infrastructure data."
+      ],
+      "traps": [
+        "MUDRA is a refinancing agency, not a direct lender.",
+        "SVAMITVA is under the Panchayati Raj Ministry.",
+        "UDAN is a regional connectivity scheme, not a drone scheme."
+      ],
+      "hook": "Shishu, Kishore, Tarun: child, teen, youth.",
+      "q": [
+        { "q": "SVAMITVA scheme provides", "o": ["Solar pumps", "Property cards for rural homes", "Startup loans", "Street vendor loans"], "a": 1, "w": "Drone-based mapping and property cards in villages." }
+      ],
+      "read": "PIB scheme pages; India Year Book"
+    }
+  ]
+}

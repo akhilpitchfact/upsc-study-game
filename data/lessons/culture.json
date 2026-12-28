@@ -1,0 +1,139 @@
+{
+  "subject": "culture",
+  "lessons": [
+    {
+      "t": "Temple architecture",
+      "idea": "Indian temples follow three styles: Nagara in the north, Dravida in the south, and Vesara, a blend, in the Deccan.",
+      "plain": [
+        "Every Hindu temple has a garbhagriha (sanctum with the main deity), a mandapa (hall) and a tower over the sanctum. In Nagara temples the tower is a curved shikhara topped by an amalaka (ribbed stone disc). In Dravida temples it is a stepped, pyramid-like vimana, and the complex is walled with tall gateways (gopurams).",
+        "Vesara, seen under the Chalukyas and Hoysalas, mixes the two. Hoysala temples at Belur, Halebidu and Somanathapura stand on star-shaped platforms and are carved in soft soapstone."
+      ],
+      "eg": "A Nagara shikhara looks like a tall curved beehive, a Dravida vimana like a stepped pyramid, and Vesara like a fusion dish that borrows from both kitchens.",
+      "facts": [
+        "Nagara sub-styles: Odisha (Konark Sun Temple, Lingaraja, Jagannath), Khajuraho (Chandelas, Kandariya Mahadeva), Solanki (Modhera Sun Temple, Gujarat).",
+        "Pallava: Shore Temple at Mahabalipuram and Kailasanatha at Kanchipuram.",
+        "Chola: Brihadeeswara (Thanjavur), Gangaikondacholapuram and Airavatesvara (Darasuram), together the UNESCO 'Great Living Chola Temples'.",
+        "Pattadakal (Karnataka, UNESCO) has both Nagara and Dravida temples side by side.",
+        "Hoysala temples became a UNESCO site in 2023.",
+        "In later south Indian temples like Madurai, the gopurams grew taller than the main vimana."
+      ],
+      "traps": [
+        "Gopurams are gateways, not the tower over the sanctum.",
+        "Konark is Odisha (Kalinga) style, a Nagara sub-type.",
+        "Pattadakal shows both northern and southern styles."
+      ],
+      "hook": "North: shikhara curves. South: vimana steps. Gopuram: the gate.",
+      "q": [
+        { "q": "Which site has both Nagara and Dravida temples together?", "o": ["Khajuraho", "Pattadakal", "Thanjavur", "Bhubaneswar"], "a": 1, "w": "Pattadakal, built under the Chalukyas of Badami." }
+      ],
+      "read": "NCERT XI An Introduction to Indian Art ch. 6; Nitin Singhania"
+    },
+    {
+      "t": "Cave and Indo-Islamic architecture",
+      "idea": "Rock-cut caves were carved into hills for Buddhist, Jain and Hindu worship; Indo-Islamic buildings brought the true arch, the dome and the minaret.",
+      "plain": [
+        "The oldest rock-cut caves are the Mauryan Barabar caves in Bihar, made for the Ajivika sect. Ajanta (Maharashtra) is entirely Buddhist and famous for paintings. Ellora has Buddhist, Hindu and Jain caves, including the Kailasa temple, carved top-down from a single rock.",
+        "From the 13th century, Indo-Islamic buildings introduced the true arch and dome, calligraphy and geometric decoration. The Mughals added garden tombs, red sandstone and white marble with inlay work."
+      ],
+      "eg": "A chaitya is like a church hall for prayer; a vihara is like a hostel where monks lived. Many cave sites have both, side by side.",
+      "facts": [
+        "Barabar caves (Lomas Rishi) were given to Ajivikas by Ashoka and his grandson Dasharatha.",
+        "Ellora's Kailasa temple (Cave 16) was built under the Rashtrakuta king Krishna I.",
+        "Elephanta (near Mumbai): Shiva caves with the three-faced Maheshmurti. Udayagiri-Khandagiri (Odisha): Jain caves linked to Kharavela.",
+        "Sanchi stupa began under Ashoka; its gateways (toranas) were added later.",
+        "Alai Darwaza (1311): first true arch and dome. Tughlaq buildings: sloping walls. Lodi tombs: double dome.",
+        "Humayun's Tomb: first garden tomb (charbagh) in India. Taj Mahal: pietra dura inlay. Gol Gumbaz (Bijapur): huge dome with a whispering gallery."
+      ],
+      "traps": [
+        "Ajanta is only Buddhist; Ellora has three faiths.",
+        "The Kailasa temple at Ellora is Hindu, built by the Rashtrakutas.",
+        "Gol Gumbaz is in Bijapur (Adil Shahi), not Golconda."
+      ],
+      "hook": "Ajanta = art (paintings), Ellora = everyone (three faiths).",
+      "q": [
+        { "q": "The Kailasa temple at Ellora was built under which dynasty?", "o": ["Chalukyas", "Rashtrakutas", "Pallavas", "Satavahanas"], "a": 1, "w": "Rashtrakuta king Krishna I, 8th century." }
+      ],
+      "read": "NCERT XI An Introduction to Indian Art ch. 3-4, 8"
+    },
+    {
+      "t": "Painting and sculpture",
+      "idea": "Indian painting runs from cave murals to miniatures to living folk styles; sculpture schools differ in stone, style and influences.",
+      "plain": [
+        "Murals survive at Ajanta, Bagh and Sittanavasal. Miniature painting grew under the Palas, the Mughals, the Rajput courts of Rajasthan and the Pahari hill states. Many folk styles, such as Madhubani, Warli and Pattachitra, are still practised today and some have GI tags.",
+        "In sculpture, the Gandhara school (north-west) shows Greek and Roman influence in grey stone. The Mathura school used red sandstone and an Indian style. The Amaravati school (Andhra) used white marble for narrative panels. Chola bronzes, such as Nataraja, used the lost-wax method."
+      ],
+      "eg": "A Gandhara Buddha looks like a Greek statue wearing Indian robes: wavy hair, sharp features, heavy folds. A Mathura Buddha looks plumper, smiling and fully Indian.",
+      "facts": [
+        "Mughal painting peaked under Jahangir; Mansur was known for birds and animals. Akbar's studio produced the Hamzanama.",
+        "Rajasthani schools: Mewar, Bundi, Kishangarh (Bani Thani, called the 'Indian Mona Lisa'). Pahari: Basohli, Guler, Kangra.",
+        "Folk: Madhubani (Bihar), Warli (Maharashtra, geometric), Pattachitra (Odisha, Bengal), Gond (MP), Pithora (Gujarat), Phad (Rajasthan scrolls), Kalighat (Bengal), Tanjore (gold foil), Cheriyal scrolls (Telangana).",
+        "Kalamkari (Andhra): Srikalahasti style is hand-drawn with a pen; Machilipatnam style is block-printed.",
+        "Gandhara: grey schist, Greco-Roman. Mathura: red sandstone, Buddhist, Jain and Hindu images. Amaravati: white marble."
+      ],
+      "traps": [
+        "Gandhara used grey stone; Mathura used red sandstone.",
+        "Bani Thani is from the Kishangarh school.",
+        "Kalamkari has two styles: pen and block."
+      ],
+      "hook": "Gandhara = Greek and grey, Mathura = maroon (red), Amaravati = alabaster-white.",
+      "q": [
+        { "q": "Which sculpture school mainly used red sandstone?", "o": ["Gandhara", "Mathura", "Amaravati", "Chola"], "a": 1, "w": "Mathura school." }
+      ],
+      "read": "NCERT XI An Introduction to Indian Art; Nitin Singhania"
+    },
+    {
+      "t": "Dance, music, theatre",
+      "idea": "India has eight classical dances recognised by the Sangeet Natak Akademi, two classical music systems and many regional theatre and puppet forms.",
+      "plain": [
+        "Classical dances follow Bharata's Natyashastra. Each is tied to a region: Bharatanatyam (Tamil Nadu), Kathak (north), Kathakali and Mohiniyattam (Kerala), Kuchipudi (Andhra), Odissi (Odisha), Manipuri (Manipur) and Sattriya (Assam).",
+        "Hindustani music (north) shows Persian influence and has forms like dhrupad, khayal and thumri. Carnatic music (south) is built around compositions called kritis."
+      ],
+      "eg": "Classical dance is like a language with strict grammar: fixed hand gestures, rhythms and expressions. Folk dance is like everyday conversation: freer, local, and changing with the occasion.",
+      "facts": [
+        "Kathak is the only classical dance with clear Persian/Mughal influence; gharanas: Jaipur, Lucknow, Banaras.",
+        "Kathakali: traditionally male, heavy makeup (green 'pacha' for heroes). Mohiniyattam: female, graceful (lasya).",
+        "Kuchipudi includes tarangam, dancing on the rim of a brass plate. Odissi uses the tribhanga pose. Sattriya was recognised in 2000; it began with Sankaradeva.",
+        "Dhrupad is the oldest surviving Hindustani form. Carnatic trinity: Tyagaraja, Muthuswami Dikshitar, Syama Sastri; Purandara Dasa is called the father of Carnatic music.",
+        "Theatre: Kutiyattam (Kerala, Sanskrit, UNESCO), Yakshagana (Karnataka), Jatra (Bengal), Nautanki (UP), Tamasha (Maharashtra), Bhavai (Gujarat).",
+        "Puppetry: Kathputli (string, Rajasthan), Tholu Bommalata (shadow, Andhra), Putul Nach (rod, Bengal), Pavakoothu (glove, Kerala)."
+      ],
+      "traps": [
+        "Sattriya is the most recent addition to the classical list (2000).",
+        "Mohiniyattam, not Kathakali, is performed mainly by women.",
+        "Dhrupad is older than khayal."
+      ],
+      "hook": "Kerala has two: Kathakali (men, drama), Mohiniyattam (women, grace).",
+      "q": [
+        { "q": "Which classical dance shows Persian influence?", "o": ["Odissi", "Kathak", "Manipuri", "Kuchipudi"], "a": 1, "w": "Kathak developed in Mughal courts as well as temples." }
+      ],
+      "read": "NCERT, CCRT website; Nitin Singhania"
+    },
+    {
+      "t": "Literature, philosophy, festivals",
+      "idea": "Indian philosophy has six orthodox schools and several heterodox ones; key texts and festivals are favourite UPSC one-liners.",
+      "plain": [
+        "The six orthodox (astika) schools accept the Vedas: Nyaya (logic), Vaisheshika (atoms), Samkhya (two realities: spirit and matter), Yoga, Mimamsa (rituals) and Vedanta (the Upanishads). Heterodox (nastika) schools reject the Vedas: Charvaka (materialism), Buddhism, Jainism and Ajivika.",
+        "Classical literature includes Kalidasa's plays and poems in Sanskrit, the Sangam texts in Tamil and Kalhana's Rajatarangini, a history of Kashmir."
+      ],
+      "eg": "The six darshanas are like six departments of one university, each asking 'what is real and how do we know?' and answering in its own way.",
+      "facts": [
+        "Founders: Nyaya (Gautama), Vaisheshika (Kanada), Samkhya (Kapila), Yoga (Patanjali), Mimamsa (Jaimini), Vedanta (Badarayana).",
+        "Vedanta schools: Shankara (Advaita, non-dualism), Ramanuja (Vishishtadvaita, qualified non-dualism), Madhva (Dvaita, dualism).",
+        "Ajivika: Makkhali Gosala, fatalism. Charvaka: materialism, accepts only what is seen.",
+        "Kalidasa: Abhijnanashakuntalam, Meghaduta, Raghuvamsha. Panini: Ashtadhyayi (grammar). Sudraka: Mrichchhakatika.",
+        "Classical languages (11): Tamil (first, 2004), Sanskrit, Telugu, Kannada, Malayalam, Odia, and in 2024 Marathi, Pali, Prakrit, Assamese and Bengali.",
+        "Harvest festivals: Pongal, Bihu, Onam, Lohri, Makar Sankranti. Hornbill Festival (Nagaland, December). Kumbh Mela is on UNESCO's intangible heritage list (2017)."
+      ],
+      "traps": [
+        "Samkhya is dualist; Advaita Vedanta is non-dualist.",
+        "Tamil was the first classical language (2004).",
+        "Charvaka is heterodox, not one of the six orthodox schools."
+      ],
+      "hook": "Orthodox six: 'Nice Very Small Yellow Mangoes Vanish' (Nyaya, Vaisheshika, Samkhya, Yoga, Mimamsa, Vedanta).",
+      "q": [
+        { "q": "Who founded the Vaisheshika school, known for its theory of atoms?", "o": ["Kapila", "Kanada", "Gautama", "Jaimini"], "a": 1, "w": "Kanada." }
+      ],
+      "read": "Nitin Singhania; NCERT XI Themes"
+    }
+  ]
+}

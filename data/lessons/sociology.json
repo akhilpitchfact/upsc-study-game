@@ -1,0 +1,610 @@
+{
+  "subject": "sociology",
+  "lessons": [
+    {
+      "t": "P1: Sociology as a discipline, modernity",
+      "idea": "Sociology was born to make sense of the huge changes that the industrial and French revolutions brought to Europe.",
+      "plain": [
+        "Three upheavals created sociology: the Enlightenment (trust in reason over tradition), the French Revolution (new ideas of rights and citizenship) and the Industrial Revolution (factories, cities, wage labour). Old communities broke up, and thinkers asked what now holds society together. Auguste Comte coined the word 'sociology' in 1838.",
+        "Sociology differs from common sense because it tests beliefs against evidence. C. Wright Mills called this the 'sociological imagination': linking personal troubles to public issues."
+      ],
+      "eg": "If one friend can't find a job, that's a personal trouble. If a third of young graduates can't, that's a public issue rooted in the economy and education system. Sociology trains you to see the second in the first.",
+      "facts": [
+        "Comte's law of three stages: theological, metaphysical, positive (scientific).",
+        "Robert Nisbet called the French and Industrial revolutions the 'two great revolutions' behind sociology.",
+        "Scope debate: the formal (specialist) school, such as Simmel and Weber, versus the synthetic (general) school, such as Durkheim, Hobhouse and Sorokin.",
+        "Sociology overlaps with economics, political science, anthropology, psychology and history, but focuses on social relations and institutions.",
+        "Peter Berger: sociology means 'seeing the general in the particular' and debunking taken-for-granted beliefs."
+      ],
+      "traps": [
+        "Don't write that sociology is 'organised common sense'; stress evidence and method.",
+        "Comte coined the term; Durkheim made it an academic discipline."
+      ],
+      "hook": "E-F-I: Enlightenment, French, Industrial.",
+      "ask": "Practice: 'Sociology is a child of the age of revolution.' Discuss in 150 words.",
+      "q": [
+        { "q": "Who coined the term 'sociological imagination'?", "o": ["Peter Berger", "C. Wright Mills", "Anthony Giddens", "Auguste Comte"], "a": 1, "w": "C. Wright Mills, 1959." }
+      ],
+      "read": "Haralambos ch. 1; IGNOU ESO-11; NCERT XI Sociology book 1, ch. 1"
+    },
+    {
+      "t": "P1: Sociology as science, positivism",
+      "idea": "Positivists say society can be studied like nature, with facts and laws; interpretivists say people act on meanings, which need understanding, not just measurement.",
+      "plain": [
+        "Positivism (Comte, Durkheim) treats social facts as things that can be observed, counted and explained by causes. Durkheim's study of suicide, using rates across groups, is the classic example.",
+        "Critics argue humans are not atoms. Weber's verstehen asks us to understand the meaning behind action. Phenomenology (Schutz) and ethnomethodology (Garfinkel) study how people make sense of everyday life. On values, Weber asked for value neutrality in analysis, while admitting values guide the choice of topic."
+      ],
+      "eg": "A positivist counts how many students drop out of college each year. An interpretivist sits with dropouts and asks what the decision meant to them. Both see something real; neither sees everything.",
+      "facts": [
+        "Scientific method: observation, hypothesis, testing, generalisation.",
+        "Karl Popper: a theory is scientific only if it can be proved false (falsifiability).",
+        "Thomas Kuhn: science moves through paradigms and occasional revolutions.",
+        "Weber: value-free analysis but value relevance in choosing problems. Gunnar Myrdal: values can't be avoided, so state them openly.",
+        "Non-positivist methods: participant observation, case study, life history, unstructured interviews."
+      ],
+      "traps": [
+        "Weber did not reject science; he argued for a different kind of science of action.",
+        "Value neutrality is not the same as having no values."
+      ],
+      "hook": "Positivism counts; interpretivism understands.",
+      "ask": "Practice: Is sociology a science? Answer with reference to positivism and its critics.",
+      "q": [
+        { "q": "Verstehen is associated with", "o": ["Durkheim", "Weber", "Comte", "Marx"], "a": 1, "w": "Weber's method of interpretive understanding." }
+      ],
+      "read": "Haralambos, Methods chapter; IGNOU ESO-13"
+    },
+    {
+      "t": "P1: Research methods and analysis",
+      "idea": "Quantitative methods measure breadth with numbers; qualitative methods capture depth and meaning. Good research often combines both.",
+      "plain": [
+        "Quantitative research uses surveys, questionnaires and statistics on large samples; it is strong on reliability (the same result if repeated). Qualitative research uses participant observation, in-depth interviews and case studies; it is strong on validity (capturing what's really going on).",
+        "Key tools: variables (independent and dependent), hypotheses (testable statements), and sampling. Using several methods to check each other is called triangulation."
+      ],
+      "eg": "A bathroom scale is reliable if it shows the same weight every morning. It's valid only if that weight is correct. A scale that is always 2 kg off is reliable but not valid.",
+      "facts": [
+        "Sampling: simple random, stratified, systematic, cluster, quota, purposive, snowball (for hard-to-reach groups like drug users).",
+        "M. N. Srinivas's study of Rampura is a classic of participant observation in India.",
+        "Hawthorne effect: people change behaviour because they know they are being studied.",
+        "Data collection: observation, interview (structured, unstructured), questionnaire, case study, content analysis.",
+        "Correlation does not prove causation."
+      ],
+      "traps": [
+        "Don't confuse reliability with validity.",
+        "Snowball sampling is non-random."
+      ],
+      "hook": "Reliable = repeatable. Valid = true to life.",
+      "ask": "Practice: Explain reliability and validity with examples from Indian field studies.",
+      "q": [
+        { "q": "Which sampling method suits a study of bonded labourers who are hard to locate?", "o": ["Simple random", "Stratified", "Snowball", "Systematic"], "a": 2, "w": "Each respondent leads you to others." }
+      ],
+      "read": "Haralambos, Methods chapter; IGNOU ESO-13"
+    },
+    {
+      "t": "P1: Karl Marx",
+      "idea": "Marx argued that the economy is the base of society, and history moves through conflict between classes that own and those that work.",
+      "plain": [
+        "In historical materialism, the economic base (forces and relations of production) shapes the superstructure: law, politics, religion and ideas. Each mode of production, such as feudalism or capitalism, has its own ruling and working classes.",
+        "Under capitalism, the bourgeoisie owns the means of production and the proletariat sells its labour. Workers create more value than they are paid, and the difference, surplus value, is profit. Workers become alienated from what they make, how they make it, each other and their own human nature."
+      ],
+      "eg": "A delivery rider doesn't own the app, can't set the price, follows routes decided by an algorithm and rarely meets co-workers. That sense of being a replaceable part is what Marx meant by alienation.",
+      "facts": [
+        "Modes of production: primitive communism, ancient (slave), feudal, capitalist, and, he predicted, socialist/communist.",
+        "Class in itself (common position) versus class for itself (aware and organised).",
+        "Four forms of alienation: from the product, the process, fellow workers and species-being.",
+        "Religion is 'the opium of the people'; ruling ideas are the ideas of the ruling class (false consciousness).",
+        "Critics: economic determinism; growth of the middle class; Weber added status and party; Dahrendorf linked conflict to authority, not ownership."
+      ],
+      "traps": [
+        "Marx did not say the economy is the only factor; but critics call his view deterministic.",
+        "Surplus value is not the same as profit margin in accounting terms; it's unpaid labour time."
+      ],
+      "hook": "Base builds the superstructure.",
+      "ask": "Practice: Is Marx's concept of alienation relevant to the gig economy? Discuss.",
+      "q": [
+        { "q": "For Marx, a 'class for itself' is a class that", "o": ["Owns property", "Shares a position and is conscious and organised", "Has high status", "Controls the state"], "a": 1, "w": "Awareness and organisation make a class 'for itself'." }
+      ],
+      "read": "Ritzer, Classical Sociological Theory; IGNOU ESO-13"
+    },
+    {
+      "t": "P1: Emile Durkheim",
+      "idea": "Durkheim studied what holds society together: social facts, solidarity, and shared beliefs.",
+      "plain": [
+        "Social facts are ways of acting and thinking that exist outside individuals, constrain them and are general across a society, such as language, law and money. Durkheim said they should be treated as things and explained by other social facts.",
+        "In The Division of Labour (1893), simple societies hold together through likeness (mechanical solidarity) and modern ones through interdependence (organic solidarity). In Suicide (1897), he showed suicide rates vary with how integrated and regulated groups are."
+      ],
+      "eg": "During a World Cup final, a stadium full of strangers shouts as one. That surge of shared feeling, which Durkheim called collective effervescence, is how rituals bind people together.",
+      "facts": [
+        "Mechanical solidarity: likeness, repressive law. Organic solidarity: interdependence, restitutive law.",
+        "Anomie: normlessness when rules break down, as in rapid change.",
+        "Types of suicide: egoistic (too little integration), altruistic (too much integration), anomic (too little regulation), fatalistic (too much regulation).",
+        "Protestants had higher suicide rates than Catholics in his data, linked to weaker group integration.",
+        "Elementary Forms of Religious Life (1912): sacred and profane; totemism among Australian aborigines; religion as society worshipping itself.",
+        "Collective conscience: shared beliefs and sentiments of a society."
+      ],
+      "traps": [
+        "Organic solidarity is modern (interdependence); don't reverse it.",
+        "Fatalistic suicide comes from excessive regulation, not weak integration."
+      ],
+      "hook": "Suicide square: integration (egoistic, altruistic), regulation (anomic, fatalistic).",
+      "ask": "Practice: How did Durkheim establish suicide as a social fact?",
+      "q": [
+        { "q": "Suicide due to excessive regulation is called", "o": ["Egoistic", "Altruistic", "Anomic", "Fatalistic"], "a": 3, "w": "Fatalistic, as in slaves or very strict regimes." }
+      ],
+      "read": "Ritzer; IGNOU ESO-13"
+    },
+    {
+      "t": "P1: Max Weber",
+      "idea": "Weber explained society through the meanings behind action, and showed how ideas, such as religious beliefs, can shape economic life.",
+      "plain": [
+        "Weber defined sociology as the interpretive understanding of social action. He classified action as instrumentally rational, value-rational, affective and traditional. He used 'ideal types': simplified models that exaggerate key features to help compare real cases.",
+        "In The Protestant Ethic and the Spirit of Capitalism (1905), he argued that Calvinist beliefs about predestination and hard work as a 'calling' encouraged disciplined saving and reinvestment, helping modern capitalism grow. He also described three types of authority and the rise of bureaucracy."
+      ],
+      "eg": "A passport office is Weber's bureaucracy in action: fixed rules, ranks, files, and officials who are supposed to treat everyone the same regardless of who they know.",
+      "facts": [
+        "Authority: traditional (custom), charismatic (personal qualities), legal-rational (rules). Charisma gets 'routinised' over time.",
+        "Bureaucracy: hierarchy, written rules, impersonality, specialisation, written records, merit-based careers. Weber warned of an 'iron cage' of rationality.",
+        "Stratification: class (market position), status (social honour, lifestyle), party (power).",
+        "An ideal type is not 'ideal' in a moral sense; it is an analytical tool.",
+        "Weber also studied religions of China and India to explain why capitalism didn't arise there first."
+      ],
+      "traps": [
+        "Weber didn't say Protestantism caused capitalism alone; he showed an 'elective affinity'.",
+        "Ideal type means a pure model, not a perfect or desirable one."
+      ],
+      "hook": "Authority: T-C-L (Tradition, Charisma, Law).",
+      "ask": "Practice: Discuss Weber's ideal type of bureaucracy and its relevance to Indian administration.",
+      "q": [
+        { "q": "Weber's three dimensions of stratification are", "o": ["Caste, class, gender", "Class, status, party", "Power, wealth, education", "Base, superstructure, ideology"], "a": 1, "w": "Class, status and party." }
+      ],
+      "read": "Ritzer; IGNOU ESO-13"
+    },
+    {
+      "t": "P1: Parsons and Merton",
+      "idea": "Parsons built a grand theory of society as a system; Merton made functionalism practical with manifest and latent functions and his strain theory.",
+      "plain": [
+        "Talcott Parsons saw society as a system that must meet four needs, AGIL: Adaptation (economy), Goal attainment (polity), Integration (law and norms) and Latency or pattern maintenance (family, education). His pattern variables describe choices in how roles are performed, such as achievement versus ascription.",
+        "Robert K. Merton preferred 'middle-range' theories. He showed that institutions have manifest (intended) and latent (unintended) functions, and sometimes dysfunctions. His strain theory explains deviance as a gap between cultural goals and legitimate means."
+      ],
+      "eg": "College hostels have a manifest function: housing students. A latent function: building friendships, networks and even marriages that last for life.",
+      "facts": [
+        "Pattern variables: affectivity vs affective neutrality; particularism vs universalism; ascription vs achievement; diffuseness vs specificity; collectivity vs self orientation.",
+        "Merton's modes of adaptation: conformity, innovation (goals yes, means no), ritualism (means yes, goals dropped), retreatism (both rejected), rebellion (replace both).",
+        "Reference group and relative deprivation: people judge their position by comparing with a chosen group.",
+        "Anticipatory socialisation: adopting the values of a group you hope to join.",
+        "Self-fulfilling prophecy: a false belief that makes itself come true."
+      ],
+      "traps": [
+        "Innovation in Merton means accepting goals but using illegitimate means, such as cheating.",
+        "Latency in AGIL refers to pattern maintenance, not hidden functions."
+      ],
+      "hook": "AGIL = Agriculture-like economy (A), Government (G), Integration (I), Learning at home and school (L).",
+      "ask": "Practice: Explain Merton's paradigm of deviance with Indian examples.",
+      "q": [
+        { "q": "In Merton's scheme, a student who cheats to top the exam is showing", "o": ["Ritualism", "Innovation", "Retreatism", "Rebellion"], "a": 1, "w": "Accepts the goal (marks), rejects legitimate means." }
+      ],
+      "read": "Ritzer, Modern Sociological Theory; IGNOU ESO-13"
+    },
+    {
+      "t": "P1: Mead, symbolic interactionism",
+      "idea": "Mead showed that the self grows through social interaction, by learning to see ourselves as others see us.",
+      "plain": [
+        "George Herbert Mead split the self into the 'I' (the spontaneous, acting part) and the 'me' (the part that has absorbed others' attitudes). Children develop a self through stages: imitation, play (taking the role of one person, like a parent) and game (understanding many roles at once and the 'generalised other').",
+        "Herbert Blumer named this approach symbolic interactionism: people act on the meanings things have for them, these meanings come from interaction, and they change as people interpret situations."
+      ],
+      "eg": "A child playing 'teacher' with dolls is in the play stage. A child playing cricket must know what the bowler, fielders and umpire will do: that's the game stage, where the generalised other appears.",
+      "facts": [
+        "Stages: preparatory (imitation), play, game.",
+        "Generalised other: the attitudes of the whole community, internalised.",
+        "Charles Cooley: 'looking-glass self' (we see ourselves through others' eyes).",
+        "Erving Goffman: dramaturgy, front stage and back stage, impression management.",
+        "Symbolic interactionism is a micro approach, unlike Parsons or Marx."
+      ],
+      "traps": [
+        "Mead didn't coin 'symbolic interactionism'; Blumer did, in 1937.",
+        "The 'me' is the socialised self; the 'I' is spontaneous."
+      ],
+      "hook": "Me = made by others. I = impulse.",
+      "ask": "Practice: Discuss Mead's idea of self with reference to socialisation in Indian families.",
+      "q": [
+        { "q": "Who coined 'symbolic interactionism'?", "o": ["G. H. Mead", "Herbert Blumer", "Charles Cooley", "Erving Goffman"], "a": 1, "w": "Blumer named the approach Mead inspired." }
+      ],
+      "read": "Ritzer; Haralambos"
+    },
+    {
+      "t": "P1: Stratification and mobility",
+      "idea": "Stratification is the ranking of groups in a lasting hierarchy; mobility is how people move up or down within it.",
+      "plain": [
+        "Functionalists Davis and Moore (1945) argued that inequality is useful: important jobs need talent, and higher rewards attract it. Melvin Tumin replied that stratification wastes talent and creates resentment. Marxists see classes rooted in ownership of property; Weber adds status and party.",
+        "Systems can be open (class, where mobility is possible) or closed (caste, estate, slavery). Mobility can be vertical or horizontal, within one lifetime (intragenerational) or across generations (intergenerational)."
+      ],
+      "eg": "A farmer's daughter who becomes an IAS officer shows upward intergenerational mobility. A clerk moving from one bank to another at the same level shows horizontal mobility.",
+      "facts": [
+        "Concepts: equality, inequality, hierarchy, exclusion, poverty (absolute and relative), deprivation (relative deprivation).",
+        "Dimensions: class, status groups, gender, ethnicity and race.",
+        "Structural mobility comes from changes in the economy (new jobs); exchange mobility is people swapping positions.",
+        "Sources of mobility: education, occupation, migration, sanskritisation, reservation.",
+        "Andre Beteille: in Indian villages, inequality moved from cumulative (caste, class, power overlapping) to dispersed."
+      ],
+      "traps": [
+        "Davis-Moore is functionalist, not Marxist.",
+        "Caste is the classic closed system, but some mobility still happens through sanskritisation."
+      ],
+      "hook": "Davis-Moore says 'more pay, more talent'; Tumin says 'more inequality, less talent used'.",
+      "ask": "Practice: Critically examine the functionalist theory of stratification.",
+      "q": [
+        { "q": "Who criticised the Davis-Moore theory of stratification?", "o": ["Talcott Parsons", "Melvin Tumin", "Ralf Dahrendorf", "Max Weber"], "a": 1, "w": "Tumin, 1953." }
+      ],
+      "read": "Haralambos, Stratification chapter; IGNOU ESO-12"
+    },
+    {
+      "t": "P1: Work and economic life",
+      "idea": "How work is organised shapes social relations, from slaves and serfs to factory and gig workers.",
+      "plain": [
+        "In slave society, workers were owned as property. In feudal society, serfs were tied to land and owed labour or produce to lords. Under industrial capitalism, workers are free to sell their labour for wages, but they don't control what they make or how.",
+        "Formal work has contracts, regulated hours and social security; informal work has none of these. Most Indian workers are in informal work. New debates cover deskilling, flexible work and emotional labour."
+      ],
+      "eg": "A gig worker chooses their hours, which feels free, but has no paid leave, no pension and is managed by an algorithm. That is flexibility for the company and insecurity for the worker.",
+      "facts": [
+        "Keith Hart coined the term 'informal sector' from his study in Ghana in the early 1970s.",
+        "Taylorism: scientific management, breaking jobs into simple tasks. Fordism: assembly-line mass production. Post-Fordism: flexible, specialised production.",
+        "Harry Braverman: capitalism deskills workers (Labor and Monopoly Capital).",
+        "Arlie Hochschild: emotional labour, managing feelings as part of the job (The Managed Heart).",
+        "Feminisation of labour: more women in low-paid, insecure work."
+      ],
+      "traps": [
+        "Informal sector (where) and informal employment (type of job) are not the same.",
+        "Fordism is mass production; post-Fordism is flexible production."
+      ],
+      "hook": "Slave owned, serf bound, worker hired, gig worker logged in.",
+      "ask": "Practice: Discuss the social consequences of informalisation of work in India.",
+      "q": [
+        { "q": "The concept of 'emotional labour' is associated with", "o": ["Harry Braverman", "Arlie Hochschild", "Keith Hart", "Daniel Bell"], "a": 1, "w": "Hochschild, The Managed Heart (1983)." }
+      ],
+      "read": "Haralambos, Work chapter; IGNOU ESO-12"
+    },
+    {
+      "t": "P1: Politics and society",
+      "idea": "Sociologists ask who really holds power, how it's justified, and how people organise to challenge it.",
+      "plain": [
+        "Weber defined power as the ability to get your way even against resistance. Elite theorists (Pareto, Mosca, Mills, Michels) argue a small group always rules. Pluralists like Robert Dahl argue power is spread across competing groups. Marxists link political power to economic ownership.",
+        "Key concepts: nation, state, citizenship, democracy, civil society and ideology. Protest and social movements arise when groups feel deprived or find resources to organise."
+      ],
+      "eg": "Gramsci's hegemony is when people accept rules as plain common sense, so force is rarely needed. Think of how long-hour work culture gets praised as 'hustle' instead of questioned.",
+      "facts": [
+        "Pareto: circulation of elites (lions and foxes). Mosca: ruling class. C. Wright Mills: power elite (military, corporate, political). Michels: iron law of oligarchy.",
+        "Weber: the state has a monopoly on the legitimate use of force.",
+        "T. H. Marshall: citizenship grew in stages: civil, political, then social rights.",
+        "Benedict Anderson: nations are 'imagined communities'.",
+        "Movement theories: relative deprivation, resource mobilisation, new social movements (identity, environment).",
+        "Pressure groups try to influence policy; political parties try to win power."
+      ],
+      "traps": [
+        "The 'iron law of oligarchy' is Michels, not Mills.",
+        "Hegemony (Gramsci) is consent, not coercion."
+      ],
+      "hook": "Pareto's lions use force; foxes use cunning.",
+      "ask": "Practice: Is the elite theory of power relevant to Indian democracy?",
+      "q": [
+        { "q": "Who described nations as 'imagined communities'?", "o": ["Ernest Gellner", "Benedict Anderson", "Antonio Gramsci", "T. H. Marshall"], "a": 1, "w": "Benedict Anderson, 1983." }
+      ],
+      "read": "Haralambos, Power and Politics chapter; IGNOU ESO-12"
+    },
+    {
+      "t": "P1: Religion and society",
+      "idea": "Sociologists study what religion does for society, how it shapes behaviour, and whether it is declining in modern life.",
+      "plain": [
+        "Durkheim saw religion as binding society through shared sacred symbols. Marx saw it as an ideology that dulls the pain of exploitation. Weber showed religious ideas can drive economic change. Malinowski saw religion and magic as ways of coping with anxiety and uncertainty.",
+        "Secularisation theory says religion loses influence as societies modernise. Others point to religious revival and fundamentalism as evidence that religion adapts rather than fades."
+      ],
+      "eg": "Malinowski found that Trobriand Islanders used magic before fishing in the dangerous open sea, but not in the calm lagoon. Ritual appears where uncertainty is highest, like exam-day prayers.",
+      "facts": [
+        "E. B. Tylor: animism (belief in spirits). Max Muller: naturism.",
+        "Types of practice: animism, monism, pluralism, sects (small, strict, breakaway groups), cults (new, loose, often charismatic).",
+        "Troeltsch distinguished church and sect.",
+        "Secularisation: Bryan Wilson argued religion was losing social significance; Peter Berger later spoke of desecularisation.",
+        "Weber's theodicy: how religions explain suffering and fortune."
+      ],
+      "traps": [
+        "Secularisation as decline of religion is different from secularism as state neutrality.",
+        "Sects break away from established churches; cults are new movements."
+      ],
+      "hook": "Durkheim binds, Marx blinds, Weber drives, Malinowski calms.",
+      "ask": "Practice: Is religion declining in modern society? Discuss with reference to secularisation debates.",
+      "q": [
+        { "q": "Malinowski's study of Trobriand fishing shows religion and magic", "o": ["Cause economic growth", "Reduce anxiety in uncertain situations", "Keep the poor quiet", "Decline with science"], "a": 1, "w": "Magic used only where risk was high." }
+      ],
+      "read": "Haralambos, Religion chapter; IGNOU ESO-12"
+    },
+    {
+      "t": "P1: Kinship, family, marriage",
+      "idea": "Kinship is the web of relations by blood and marriage; it decides who lives together, who marries whom and who inherits what.",
+      "plain": [
+        "A family is a kinship group; a household is a group that lives together. Families can be nuclear, joint or extended, and descent can follow the father's line (patrilineal), the mother's (matrilineal) or both. Marriage rules say whom you may marry (endogamy within a group, exogamy outside it).",
+        "Two theories explain kinship: descent theory (Radcliffe-Brown, Fortes) stresses lineages, while alliance theory (Levi-Strauss) stresses marriage as exchange between groups. Feminists highlight patriarchy and the sexual division of labour."
+      ],
+      "eg": "Among the Khasis of Meghalaya, descent is through the mother and the youngest daughter inherits the ancestral house. It turns the usual north Indian pattern upside down.",
+      "facts": [
+        "Residence: patrilocal, matrilocal, neolocal.",
+        "Matrilineal examples: Nairs of Kerala (traditionally), Khasis and Garos of Meghalaya.",
+        "Marriage forms: monogamy, polygyny, polyandry (fraternal polyandry among the Todas and in Jaunsar-Bawar).",
+        "Hypergamy: a woman marrying into a higher-status group; hypogamy is the reverse.",
+        "Sylvia Walby: six structures of patriarchy (household, paid work, state, violence, sexuality, culture).",
+        "Trends: nuclearisation, later marriage, live-in relationships, single-parent families, lower fertility."
+      ],
+      "traps": [
+        "Matrilineal does not mean matriarchal; men may still hold power.",
+        "A household is about co-residence, a family about kinship."
+      ],
+      "hook": "Descent theory looks down the family tree; alliance theory looks across, at marriages.",
+      "ask": "Practice: Is the joint family disappearing in India? Discuss with evidence.",
+      "q": [
+        { "q": "Alliance theory of kinship is associated with", "o": ["Radcliffe-Brown", "Meyer Fortes", "Claude Levi-Strauss", "Iravati Karve"], "a": 2, "w": "Levi-Strauss, The Elementary Structures of Kinship." }
+      ],
+      "read": "Haralambos, Family chapter; IGNOU ESO-12"
+    },
+    {
+      "t": "P1: Social change in modern society",
+      "idea": "Theories of social change ask whether societies evolve in stages, move in cycles, adapt to stay in balance or change through conflict.",
+      "plain": [
+        "Evolutionists (Comte, Spencer) saw societies moving from simple to complex. Cyclical theorists (Spengler, Toynbee, Sorokin) saw rise and decline. Functionalists (Parsons) saw change as gradual adaptation. Conflict theorists (Marx, Dahrendorf) saw change driven by struggle.",
+        "On development, modernisation theory (Rostow) said poor countries would follow the West's path. Dependency theory (A. G. Frank) argued rich countries keep poor ones underdeveloped. Wallerstein added a world system of core, semi-periphery and periphery. Amartya Sen defined development as expanding people's freedoms."
+      ],
+      "eg": "A smartphone reaching a village changes how farmers check prices, how marriages are arranged and how young people see the city. One technology sets off change in economy, family and values at once.",
+      "facts": [
+        "Spencer: from militant to industrial societies; 'survival of the fittest'.",
+        "Sorokin: cultures swing between ideational, idealistic and sensate.",
+        "Rostow's five stages: traditional, preconditions for take-off, take-off, drive to maturity, high mass consumption.",
+        "Agents of change: education, technology, law, leaders, social movements, media.",
+        "Education and change: Durkheim (moral integration), Bowles and Gintis (correspondence principle), Bourdieu (cultural capital), Illich (deschooling)."
+      ],
+      "traps": [
+        "Dependency theory criticises modernisation theory; don't mix them up.",
+        "Toynbee's 'challenge and response' is cyclical, not linear."
+      ],
+      "hook": "Frank: 'development of underdevelopment'.",
+      "ask": "Practice: Critically evaluate dependency theory with reference to India.",
+      "q": [
+        { "q": "Who described development as 'freedom'?", "o": ["W. W. Rostow", "A. G. Frank", "Amartya Sen", "Immanuel Wallerstein"], "a": 2, "w": "Sen, Development as Freedom (1999)." }
+      ],
+      "read": "Haralambos; IGNOU ESO-11"
+    },
+    {
+      "t": "P1: Science, technology and social change",
+      "idea": "Technology changes society, but society also shapes which technologies are made and how they're used.",
+      "plain": [
+        "William Ogburn's 'cultural lag' says material culture (tools, machines) changes faster than non-material culture (norms, laws, values), causing strain. Merton showed how Puritan values encouraged science in 17th-century England and described the norms that guide scientists.",
+        "Technological determinists say technology drives change; social constructivists say social needs and power decide which technologies succeed. Manuel Castells describes today's 'network society'."
+      ],
+      "eg": "Smartphones reached Indian villages before laws or norms on privacy, deepfakes or online harassment caught up. That gap between the gadget and the rules is cultural lag.",
+      "facts": [
+        "Merton's norms of science (CUDOS): communism (shared knowledge), universalism, disinterestedness, organised scepticism.",
+        "Thomas Kuhn: paradigm shifts in science.",
+        "Marshall McLuhan: 'the medium is the message'; 'global village'.",
+        "Digital divide: unequal access to digital technology by class, gender, region and age.",
+        "The Green Revolution shows technology changing class relations, inequality and ecology in rural India."
+      ],
+      "traps": [
+        "Cultural lag is Ogburn, not Durkheim.",
+        "Merton's 'communism' in CUDOS means shared knowledge, not the political system."
+      ],
+      "hook": "Gadgets sprint, norms walk: cultural lag.",
+      "ask": "Practice: Discuss the social impact of digital technology using the idea of cultural lag.",
+      "q": [
+        { "q": "The concept of 'cultural lag' was given by", "o": ["Robert Merton", "William Ogburn", "Manuel Castells", "Thomas Kuhn"], "a": 1, "w": "Ogburn, 1922." }
+      ],
+      "read": "Haralambos; IGNOU ESO-11"
+    },
+    {
+      "t": "P2: Perspectives on Indian society (Ghurye, Dumont, Srinivas)",
+      "idea": "Indian society has been studied through texts (Indology), through fieldwork (structural-functionalism) and through class conflict (Marxism).",
+      "plain": [
+        "Indologists such as G. S. Ghurye relied on ancient texts and historical sources to explain caste and culture. Louis Dumont also took a structural view built around ideas of purity and pollution.",
+        "M. N. Srinivas pushed for the 'field view' over the 'book view': studying villages by living in them. A. R. Desai used Marxist class analysis to explain Indian nationalism and change."
+      ],
+      "eg": "The book view is like learning to cook from a recipe book. The field view is watching how families actually cook, with all the shortcuts and local changes the book never mentions.",
+      "facts": [
+        "Ghurye: Caste and Race in India; six features of caste.",
+        "Dumont: Homo Hierarchicus (1966); hierarchy based on the opposition of pure and impure.",
+        "Srinivas: Rampura village; concepts of sanskritisation, Westernisation and dominant caste.",
+        "A. R. Desai: Social Background of Indian Nationalism (1948), class-based analysis.",
+        "Other voices: D. P. Mukerji (tradition and modernity), S. C. Dube (Shamirpet), subaltern studies (Ranajit Guha)."
+      ],
+      "traps": [
+        "Srinivas is structural-functionalist; Desai is Marxist; Ghurye is Indological.",
+        "Dumont stressed ideology (purity-pollution), not economics."
+      ],
+      "hook": "Ghurye = texts, Srinivas = village, Desai = class.",
+      "ask": "Practice: Compare the Indological and structural-functional perspectives on Indian society.",
+      "q": [
+        { "q": "Who wrote Social Background of Indian Nationalism?", "o": ["G. S. Ghurye", "M. N. Srinivas", "A. R. Desai", "Louis Dumont"], "a": 2, "w": "A. R. Desai, 1948." }
+      ],
+      "read": "IGNOU ESO-14; Nadeem Hasnain, Indian Society"
+    },
+    {
+      "t": "P2: Caste system",
+      "idea": "Caste is a hereditary, endogamous system of ranked groups; it keeps changing but has not disappeared.",
+      "plain": [
+        "Ghurye listed six features: segmental division, hierarchy, restrictions on food and social contact, civil and religious disabilities, restricted choice of occupation, and endogamy. Dumont explained the hierarchy through purity and pollution.",
+        "Srinivas showed caste is not frozen: lower castes rise by adopting upper-caste customs (sanskritisation), and a 'dominant caste' controls a village through numbers, land and political power. Andre Beteille showed caste, class and power separating in modern villages."
+      ],
+      "eg": "In Srinivas's Rampura, the Okkaliga peasant caste was dominant: not the highest in ritual rank, but numerous, landowning and politically powerful, so village affairs revolved around them.",
+      "facts": [
+        "Varna is the four-fold textual scheme; jati is the real local group.",
+        "Dominant caste: numerical strength, economic power (land), political power, Western education and jobs.",
+        "Beteille: Caste, Class and Power (Sripuram, Tanjore).",
+        "Untouchability abolished by Article 17; Protection of Civil Rights Act 1955; SC/ST (Prevention of Atrocities) Act 1989; ban on manual scavenging (2013 Act).",
+        "Ambedkar: Annihilation of Caste (1936). Gandhi used the term Harijan.",
+        "Caste in politics: Rajni Kothari, Caste in Indian Politics. Census 2027 will count caste."
+      ],
+      "traps": [
+        "Sanskritisation is positional change, not structural change of the system.",
+        "The dominant caste is not always the ritually highest."
+      ],
+      "hook": "Ghurye's six: 'Some Hindus Remain Concerned Over Endogamy' (Segmental, Hierarchy, Restrictions, Civil disabilities, Occupation, Endogamy).",
+      "ask": "Practice: Discuss the changing nature of caste in contemporary India.",
+      "q": [
+        { "q": "The concept of 'dominant caste' was given by", "o": ["Louis Dumont", "M. N. Srinivas", "G. S. Ghurye", "Andre Beteille"], "a": 1, "w": "Srinivas, from Rampura." }
+      ],
+      "read": "IGNOU ESO-14; Srinivas, Caste in Modern India"
+    },
+    {
+      "t": "P2: Tribal communities",
+      "idea": "Scheduled Tribes are defined by government notification, not by a clear definition, and the central debate is integration versus autonomy.",
+      "plain": [
+        "The Constitution doesn't define 'tribe'. Under Article 342, the President notifies Scheduled Tribes. The Lokur Committee (1965) used criteria such as primitive traits, distinct culture, geographical isolation, shyness of contact and backwardness.",
+        "Colonial forest laws cut tribes off from forests and triggered revolts. After independence, Verrier Elwin argued for protection, Ghurye saw tribes as 'backward Hindus' to be assimilated, and Nehru's Tribal Panchsheel chose integration with respect for tribal ways."
+      ],
+      "eg": "In Niyamgiri (Odisha), Dongria Kondh gram sabhas voted against bauxite mining on their sacred hill in 2013, after a Supreme Court order. It shows the autonomy debate in action.",
+      "facts": [
+        "STs were 8.6 per cent of India's population in Census 2011; there are 75 Particularly Vulnerable Tribal Groups.",
+        "No STs are notified in Punjab, Haryana, Delhi, Chandigarh and Puducherry.",
+        "Fifth Schedule: tribal areas in several states, with Tribes Advisory Councils. Sixth Schedule: autonomous district councils in Assam, Meghalaya, Tripura and Mizoram.",
+        "PESA Act 1996; Forest Rights Act 2006.",
+        "Revolts: Santhal Hul (1855), Munda Ulgulan led by Birsa Munda (1899-1900)."
+      ],
+      "traps": [
+        "Sixth Schedule covers only four north-eastern states.",
+        "Elwin's 'isolation' and Ghurye's 'assimilation' are opposite positions."
+      ],
+      "hook": "Sixth Schedule = AMTM: Assam, Meghalaya, Tripura, Mizoram.",
+      "ask": "Practice: Discuss the debate on isolation, assimilation and integration of tribes in India.",
+      "q": [
+        { "q": "Which states are covered by the Sixth Schedule?", "o": ["Assam, Meghalaya, Tripura, Mizoram", "Assam, Nagaland, Manipur, Mizoram", "Jharkhand, Odisha, Chhattisgarh, MP", "All north-eastern states"], "a": 0, "w": "Assam, Meghalaya, Tripura and Mizoram." }
+      ],
+      "read": "IGNOU ESO-14; Nadeem Hasnain, Tribal India"
+    },
+    {
+      "t": "P2: Rural and agrarian social structure",
+      "idea": "The Indian village was never an unchanging 'little republic'; land ownership shaped its class and caste relations.",
+      "plain": [
+        "Colonial officials such as Metcalfe pictured villages as self-sufficient 'little republics'. Village studies of the 1950s by Srinivas, Dube and Marriott showed villages were linked to wider markets, states and cultures.",
+        "British land revenue systems (zamindari, ryotwari, mahalwari) reshaped who owned land. After 1947, land reforms abolished zamindari but were weaker on tenancy rights and land ceilings."
+      ],
+      "eg": "West Bengal's Operation Barga (from 1978) recorded sharecroppers' names in official records, so landlords couldn't evict them at will. A simple record changed power in the village.",
+      "facts": [
+        "Permanent Settlement (1793, Cornwallis, Bengal); ryotwari (Munro, Madras); mahalwari (North-West Provinces, Punjab).",
+        "McKim Marriott (Kishan Garhi): little and great traditions; universalisation and parochialisation.",
+        "Jajmani system (William Wiser, Karimpur): hereditary exchange of services between castes.",
+        "Daniel Thorner: agrarian classes as maliks, kisans and mazdoors.",
+        "Zamindari abolition was the most successful reform; ceilings and tenancy reform lagged."
+      ],
+      "traps": [
+        "Ryotwari dealt directly with cultivators; zamindari used intermediaries.",
+        "The 'village republic' image is colonial, not established fact."
+      ],
+      "hook": "Thorner's three: owner (malik), farmer (kisan), labourer (mazdoor).",
+      "ask": "Practice: Evaluate the impact of land reforms on agrarian social structure in India.",
+      "q": [
+        { "q": "The concepts of 'little and great traditions' in India are linked to", "o": ["M. N. Srinivas", "McKim Marriott", "S. C. Dube", "Daniel Thorner"], "a": 1, "w": "Marriott's study of Kishan Garhi (building on Redfield)." }
+      ],
+      "read": "IGNOU ESO-14; NCERT XII Sociology"
+    },
+    {
+      "t": "P2: Industrialisation and urbanisation",
+      "idea": "Industry and cities reshaped Indian society, creating a working class, a large informal sector and growing urban slums.",
+      "plain": [
+        "British rule hurt traditional crafts, while modern industry began with cotton mills in Bombay and jute mills near Calcutta in the 1850s. After independence, planned industrialisation built heavy industry; after 1991, the private sector and services grew fastest.",
+        "Cities grew through migration, but formal jobs didn't keep pace. Most urban workers ended up in informal jobs, and many lived in slums."
+      ],
+      "eg": "Mumbai's Dharavi is both a slum and a thriving hub of small leather, pottery and recycling units. Deprivation and enterprise sit side by side.",
+      "facts": [
+        "First cotton mill: Bombay, 1854. First jute mill: Rishra, 1855. Tata Iron and Steel: 1907.",
+        "A census town needs at least 5,000 people, 75 per cent of male workers outside agriculture, and density of 400 per sq km.",
+        "India's urban population was 31.1 per cent in Census 2011.",
+        "AITUC, India's first national trade union federation, was set up in 1920.",
+        "Child labour law (2016 amendment) bans work by children under 14 in all occupations and by adolescents in hazardous ones."
+      ],
+      "traps": [
+        "Urbanisation in India has been 'over-urbanisation' in the sense of city growth outpacing industrial jobs.",
+        "Statutory towns and census towns are different categories."
+      ],
+      "hook": "Census town: 5,000 people, 75 per cent non-farm men, 400 per sq km.",
+      "ask": "Practice: Discuss the problems of the urban working class in India.",
+      "q": [
+        { "q": "Which is NOT a census-town criterion?", "o": ["Population of at least 5,000", "75% of male workers in non-farm work", "Density of at least 400 per sq km", "Presence of a municipal corporation"], "a": 3, "w": "Having a municipality makes a statutory town, not a census town." }
+      ],
+      "read": "IGNOU ESO-14; NCERT XII Sociology"
+    },
+    {
+      "t": "P2: Social movements",
+      "idea": "Indian social movements by peasants, women, Dalits, environmentalists and ethnic groups have pushed for rights, recognition and resources.",
+      "plain": [
+        "Peasant movements ranged from Tebhaga and Telangana in the 1940s to new farmers' movements of the 1980s and the 2020-21 protests that led to the repeal of three farm laws. The women's movement moved from social reform to campaigns on rape law, dowry and workplace rights.",
+        "Dalit and backward-class movements fought caste discrimination; environmental movements such as Chipko and Narmada Bachao linked ecology to livelihoods; identity movements demanded states or autonomy."
+      ],
+      "eg": "In Chipko (1973), village women in Uttarakhand hugged trees to stop contractors from felling them. The forest wasn't scenery for them; it was fuel, fodder and water.",
+      "facts": [
+        "Peasant: Tebhaga (Bengal, 1946), Telangana (1946-51), Naxalbari (1967), Shetkari Sanghatana (Sharad Joshi), BKU (Mahendra Singh Tikait).",
+        "Women: Towards Equality report (1974), Mathura rape case and the 1983 law changes, SEWA (Ela Bhatt, 1972), post-2012 changes after the Delhi gang rape.",
+        "Dalit: Mahad Satyagraha (Ambedkar, 1927), Dalit Panthers (1972), BSP (Kanshi Ram).",
+        "Environmental: Chipko (1973), Silent Valley (1970s), Appiko (1983), Narmada Bachao Andolan (1985, Medha Patkar).",
+        "Identity: Assam movement (1979-85), Jharkhand, Bodoland, Gorkhaland, Telangana.",
+        "Writers on Indian movements: Ghanshyam Shah, T. K. Oommen, M. S. A. Rao."
+      ],
+      "traps": [
+        "Appiko was in Karnataka; Chipko in Uttarakhand.",
+        "New farmers' movements were led by market-oriented farmers, unlike earlier movements of the landless."
+      ],
+      "hook": "Chipko hugs in the north, Appiko hugs in the south.",
+      "ask": "Practice: How do new social movements differ from old ones? Illustrate with Indian examples.",
+      "q": [
+        { "q": "The Appiko movement took place in", "o": ["Uttarakhand", "Kerala", "Karnataka", "Odisha"], "a": 2, "w": "Uttara Kannada district, Karnataka, 1983." }
+      ],
+      "read": "Ghanshyam Shah, Social Movements in India; IGNOU ESO-14"
+    },
+    {
+      "t": "P2: Population dynamics",
+      "idea": "Population change depends on births, deaths and migration; India is now at replacement-level fertility with new issues of ageing and skewed sex ratios.",
+      "plain": [
+        "The demographic transition model describes societies moving from high birth and death rates to low ones, with fast growth in between. India's total fertility rate fell to 2.0 in NFHS-5 (2019-21), below the replacement level of 2.1.",
+        "India started the world's first national family planning programme in 1952. The National Population Policy 2000 shifted towards meeting unmet need for contraception and improving health, rather than targets."
+      ],
+      "eg": "A demographic dividend is like a household where most members are earning adults and few are small children or elderly. It's a window for saving and growth, but only if those adults find work.",
+      "facts": [
+        "Census 2011: population about 121 crore; sex ratio 943; child sex ratio 919; literacy 74 per cent.",
+        "Census 2027 will be the first digital census and will count caste.",
+        "PCPNDT Act 1994 bans sex selection.",
+        "ICPD Cairo (1994) moved population policy towards reproductive rights.",
+        "Emerging issues: ageing, falling child sex ratio, infant and child mortality, reproductive health, migration.",
+        "Migration theories: push-pull factors; Everett Lee's model."
+      ],
+      "traps": [
+        "Replacement-level fertility is about 2.1, not 2.0.",
+        "Sex ratio in India is women per 1,000 men."
+      ],
+      "hook": "TFR 2.1 = each couple replaces itself.",
+      "ask": "Practice: Discuss the social implications of India's declining fertility.",
+      "q": [
+        { "q": "India's TFR in NFHS-5 (2019-21) was", "o": ["2.2", "2.0", "1.8", "2.4"], "a": 1, "w": "2.0, below replacement level." }
+      ],
+      "read": "IGNOU ESO-14; NCERT XII Sociology ch. 2"
+    },
+    {
+      "t": "P2: Challenges of social transformation",
+      "idea": "Development has brought growth but also displacement, inequality, violence and conflict; these are the core 'problems' questions in Paper 2.",
+      "plain": [
+        "Big projects such as dams and mines have displaced millions, often tribals and the poor, raising questions about who pays for development. Environmental damage threatens sustainability.",
+        "Poverty and inequality persist across caste, gender, region and religion. Violence against women, caste atrocities, ethnic conflict and communalism remain serious challenges, along with gaps in education."
+      ],
+      "eg": "A dam lights up cities and irrigates far-off fields, but drowns the villages near it. The benefits and the costs fall on different people; that's the crisis of development.",
+      "facts": [
+        "Brundtland Report (1987) defined sustainable development as meeting today's needs without compromising future generations.",
+        "Sardar Sarovar on the Narmada became the symbol of displacement debates.",
+        "Laws on violence against women: Protection of Women from Domestic Violence Act 2005; POSH Act 2013; criminal law changes in 2013.",
+        "Caste atrocities such as Khairlanji (2006) and Una (2016) highlight continuing violence.",
+        "Bipan Chandra described communalism in three stages: communal nationalism, liberal communalism and extreme communalism.",
+        "Right to Education Act 2009; surveys such as ASER show learning gaps."
+      ],
+      "traps": [
+        "Displacement is not the same as resettlement; many displaced are never resettled.",
+        "Communalism is a political ideology, not religion itself."
+      ],
+      "hook": "Who gains, who pays: the question behind every development project.",
+      "ask": "Practice: 'Development-induced displacement is a crisis of development.' Discuss.",
+      "q": [
+        { "q": "The Brundtland Report is associated with", "o": ["Population control", "Sustainable development", "Urban planning", "Tribal rights"], "a": 1, "w": "Our Common Future, 1987." }
+      ],
+      "read": "IGNOU ESO-14; NCERT XII Sociology"
+    }
+  ]
+}

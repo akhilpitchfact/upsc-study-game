@@ -1,0 +1,140 @@
+{
+  "subject": "scitech",
+  "lessons": [
+    {
+      "t": "Space",
+      "idea": "ISRO builds rockets and satellites for communication, earth observation, navigation and science, and is moving towards human spaceflight.",
+      "plain": [
+        "ISRO was set up in 1969 under Vikram Sarabhai. Its workhorse rocket, the PSLV, places satellites in polar orbits. The GSLV and the heavier LVM3 carry bigger payloads to higher orbits, using cryogenic engines.",
+        "Chandrayaan-3 landed near the Moon's south pole on 23 August 2023, a first for any country, and India became the fourth country to soft-land on the Moon. Aditya-L1 studies the Sun from a point 1.5 million km away. Gaganyaan aims to send Indians to space on an Indian rocket."
+      ],
+      "eg": "A geostationary satellite is like a CCTV camera fixed on one spot: it stays over the same place all day. A polar satellite is like a lawnmower, scanning the Earth in stripes as the planet turns beneath it.",
+      "facts": [
+        "Aryabhata, India's first satellite, was launched by the Soviet Union in 1975. SLV-3 put Rohini into orbit in 1980.",
+        "Mangalyaan (2013) reached Mars orbit on the first attempt; launched by PSLV.",
+        "Chandrayaan-3 was launched by LVM3. 23 August is National Space Day; the landing site is called Shiv Shakti point.",
+        "Geostationary orbit: about 35,786 km above the equator, period 24 hours. Sun-synchronous orbits pass over a place at the same local time, useful for imaging.",
+        "NavIC is India's regional navigation system. IN-SPACe (2020) authorises private space companies; NSIL is ISRO's commercial arm.",
+        "SPADEX (January 2025) made India the fourth country to dock two spacecraft. Shubhanshu Shukla flew to the International Space Station in 2025, the second Indian in space after Rakesh Sharma (1984)."
+      ],
+      "traps": [
+        "Mangalyaan used the PSLV, not the GSLV.",
+        "A geostationary orbit is possible only above the equator.",
+        "L1 is between the Earth and the Sun, about 1.5 million km from Earth, not near the Moon."
+      ],
+      "hook": "PSLV = polar, GSLV = geo, LVM3 = heavy.",
+      "q": [
+        { "q": "A satellite in geostationary orbit", "o": ["Passes over the poles", "Stays above one point on the equator", "Orbits at about 500 km", "Takes 90 minutes per orbit"], "a": 1, "w": "It circles at Earth's rotation speed above the equator." }
+      ],
+      "read": "ISRO website; newspaper S&T pages"
+    },
+    {
+      "t": "Defence and nuclear",
+      "idea": "India has a no-first-use nuclear doctrine, a full nuclear triad and a growing family of home-built missiles, ships and aircraft.",
+      "plain": [
+        "India tested nuclear devices in 1974 (Pokhran-I) and 1998 (Pokhran-II). Its 2003 doctrine promises no first use, credible minimum deterrence and massive retaliation if attacked. India has not signed the NPT or the CTBT.",
+        "The Integrated Guided Missile Development Programme (1983, led by A. P. J. Abdul Kalam) produced the Prithvi, Agni, Akash and Nag missiles. With the submarine INS Arihant, India can launch nuclear weapons from land, air and sea."
+      ],
+      "eg": "A nuclear triad is like keeping spare house keys in three places: with you, at a neighbour's, and in a safe deposit box. Lose one and you still have a way in, which is what makes deterrence believable.",
+      "facts": [
+        "Nuclear Command Authority: its Political Council is chaired by the Prime Minister.",
+        "Export control regimes: India joined MTCR (2016), Wassenaar (2017) and the Australia Group (2018), but not the Nuclear Suppliers Group.",
+        "Three-stage nuclear programme (Homi Bhabha): natural uranium reactors, then fast breeders (Kalpakkam), then thorium, which India has in plenty.",
+        "Missiles: Prithvi (short range), Agni (intermediate to intercontinental; Agni-V tested with multiple warheads in 2024), Akash (surface-to-air), Nag (anti-tank), BrahMos (supersonic cruise, with Russia).",
+        "INS Vikrant (2022) is India's first home-built aircraft carrier. Tejas is the light combat aircraft.",
+        "Exercises: Malabar (US, Japan, Australia), Yudh Abhyas (US army), Indra (Russia), Varuna (French navy), Garuda (French air force)."
+      ],
+      "traps": [
+        "India is not a member of the Nuclear Suppliers Group.",
+        "BrahMos is supersonic, not hypersonic.",
+        "Akash is a surface-to-air missile, not anti-tank."
+      ],
+      "hook": "BrahMos = Brahmaputra + Moskva.",
+      "q": [
+        { "q": "Which export control regime is India NOT part of?", "o": ["MTCR", "Wassenaar Arrangement", "Australia Group", "Nuclear Suppliers Group"], "a": 3, "w": "NSG membership is still blocked." }
+      ],
+      "read": "Newspaper; DRDO website"
+    },
+    {
+      "t": "Biotech and health",
+      "idea": "Biotechnology changes living things for use in farming and medicine; UPSC asks about GM crops, gene editing, vaccines and disease programmes.",
+      "plain": [
+        "A genetically modified (GM) crop has a gene added from another organism, like Bt cotton, which carries a bacterial gene that kills bollworms. Gene editing, such as CRISPR-Cas9, changes a plant's own genes without adding foreign DNA.",
+        "Vaccines teach the immune system to recognise a germ. They can use a weakened germ, a killed germ, a piece of it, or instructions such as mRNA that make the body produce one harmless protein."
+      ],
+      "eg": "CRISPR works like 'find and replace' in a long document: it finds one exact spelling in the DNA text and edits just that word, leaving the rest unchanged.",
+      "facts": [
+        "Bt cotton (2002) is the only GM crop approved for commercial farming in India. GM mustard DMH-11 got environmental release approval in 2022.",
+        "GM crops are cleared by the Genetic Engineering Appraisal Committee (GEAC) under the Environment Ministry.",
+        "Certain gene-edited plants without foreign DNA (SDN-1, SDN-2) were exempted from GM rules in 2022; India released its first two gene-edited rice varieties in 2025.",
+        "CRISPR's inventors, Jennifer Doudna and Emmanuelle Charpentier, won the 2020 Nobel Prize in Chemistry.",
+        "India was certified polio-free in 2014 and declared free of trachoma as a public health problem by WHO in 2024.",
+        "Antibiotics kill bacteria, not viruses; overuse drives antimicrobial resistance."
+      ],
+      "traps": [
+        "Bt brinjal is not approved in India (it is in Bangladesh).",
+        "GEAC is under the Environment Ministry, not the Agriculture Ministry.",
+        "mRNA vaccines do not change a person's DNA."
+      ],
+      "hook": "GM = add a gene. Gene editing = edit your own gene.",
+      "q": [
+        { "q": "Which is the only GM crop approved for commercial cultivation in India?", "o": ["Bt brinjal", "Bt cotton", "GM mustard", "Golden rice"], "a": 1, "w": "Bt cotton, since 2002." }
+      ],
+      "read": "NCERT XII Biology ch. 11-12; newspaper"
+    },
+    {
+      "t": "IT, AI, emerging tech",
+      "idea": "UPSC tests what new technologies do in plain terms, and India's missions and digital public infrastructure built around them.",
+      "plain": [
+        "Artificial intelligence lets machines learn patterns from data. Generative AI and large language models produce text, images and code. Quantum computers use qubits, which can hold 0 and 1 at once, to solve certain problems much faster.",
+        "India's digital public infrastructure, such as Aadhaar, UPI, DigiLocker and ONDC, is open, low-cost and used at huge scale. Government missions back AI, quantum technology and chip-making."
+      ],
+      "eg": "A qubit is like a coin spinning in the air: until it lands, it is in a mix of heads and tails. A normal bit is a coin lying flat, either heads or tails.",
+      "facts": [
+        "IndiaAI Mission (2024) funds computing capacity, datasets and AI startups.",
+        "National Quantum Mission (2023) runs to 2030-31.",
+        "India Semiconductor Mission (2021) supports chip fabs and assembly units, including the Tata fab at Dholera, Gujarat.",
+        "5G services were launched in India in October 2022.",
+        "CERT-In, under the IT Ministry (MeitY), is the national agency for cyber security incidents. The Digital Personal Data Protection Act was passed in 2023.",
+        "UPI is run by the National Payments Corporation of India (NPCI), launched in 2016. Aadhaar is issued by UIDAI, a statutory body since 2016."
+      ],
+      "traps": [
+        "UPI is operated by NPCI, not directly by the RBI.",
+        "CERT-In comes under MeitY, not the Home Ministry.",
+        "A qubit is not simply a faster bit; superposition and entanglement are what matter."
+      ],
+      "hook": "JAM + UPI + DigiLocker = India Stack.",
+      "q": [
+        { "q": "UPI is operated by", "o": ["Reserve Bank of India", "NPCI", "SEBI", "MeitY"], "a": 1, "w": "National Payments Corporation of India." }
+      ],
+      "read": "Newspaper; PIB explainers"
+    },
+    {
+      "t": "Basic science in news",
+      "idea": "UPSC often wraps school-level physics, chemistry and biology in a news story; knowing the basics answers most of these questions.",
+      "plain": [
+        "Expect questions on the electromagnetic spectrum, nuclear and particle physics, materials like graphene, and human biology such as vitamins, blood groups and how vaccines and antibiotics work.",
+        "Read each science story in the news and ask: what basic idea from school is behind this? Then check that idea in an NCERT book."
+      ],
+      "eg": "The electromagnetic spectrum is like the keys on a piano: radio waves, light and X-rays are all the same kind of 'music', just at different pitches. Higher pitch means higher frequency and more energy.",
+      "facts": [
+        "Order by increasing frequency: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.",
+        "A light year is a distance (how far light travels in a year), not a time.",
+        "Blood groups: O negative is the universal donor; AB positive the universal recipient.",
+        "Vitamin deficiencies: A (night blindness), B1 (beriberi), C (scurvy), D (rickets), K (poor clotting).",
+        "Graphene is a single layer of carbon atoms; diamond, graphite and fullerenes are other forms of carbon.",
+        "LIGO-India, a gravitational wave observatory, is planned at Hingoli, Maharashtra."
+      ],
+      "traps": [
+        "A light year measures distance.",
+        "Ultraviolet has higher frequency than visible light; infrared has lower.",
+        "Antibiotics do not work against viruses."
+      ],
+      "hook": "Radio Men Invent Very Unusual X-ray Guns (radio, micro, infrared, visible, UV, X-ray, gamma).",
+      "q": [
+        { "q": "Which has the highest frequency?", "o": ["Infrared", "Visible light", "Ultraviolet", "Microwave"], "a": 2, "w": "Of these, ultraviolet has the highest frequency." }
+      ],
+      "read": "NCERT Science VIII-X; newspaper"
+    }
+  ]
+}

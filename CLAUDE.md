@@ -24,6 +24,8 @@ https://akhilpitchfact.github.io/upsc-study-game/ (GitHub Pages, repo akhilpitch
 | `js/questions.js` | Loads `data/questions.json`, normalises fields, picks rounds weighted by rating gap, today's subject, cluster frequency and the player's weak clusters |
 | `js/store.js` | `local`, `sheet`, `firebase` stores with one interface |
 | `styles.css` | Design tokens: 8 px grid (`--s1`…`--s12`), type scale major third (`--t-xs`…`--t-display`), glass layers, ambient light |
+| `data/lessons/*.json` | 93 plain-language lessons, one per plan topic (Prelims subjects + Sociology optional): idea, explanation, everyday example, facts, traps, hook, quick check. Keyed by the exact topic names in `js/plan.js` |
+| `data/syllabus.json` | Official UPSC syllabus lines: Prelims GS I, CSAT, Essay, Mains GS I-IV, Sociology and History optionals, with links to lesson subjects |
 | `data/questions.json` | 124-question bank; format in `analysis/SCHEMA.md` |
 | `data/analysis.json` | Built by `node build-analysis.mjs` from `analysis/*.csv`; feeds the Exam tab and quiz weighting |
 | `analysis/` | Prelims analysis and plan (Word + Markdown), 2023–26 topic map, cluster and subject counts |
@@ -45,4 +47,6 @@ https://akhilpitchfact.github.io/upsc-study-game/ (GitHub Pages, repo akhilpitch
 - Add the weekly current-affairs questions to `data/questions.json` (keep the schema), then `node build-analysis.mjs` if the CSVs changed.
 - PIB feed language not yet confirmed from Google's servers: pib.gov.in sometimes redirects the English feed to Hindi. `refreshPib` tries two English URLs and keeps whichever is mostly English.
 - Player data added Dec 2026: `syllabus` (`subjectKey|topic` → date), `days[d].duel` (`{c, a, n, t, ids}`), `days[d].mockKind` (`gs`/`csat`).
+- History optional lessons are not written yet (Abhini's optional); the Learn tab shows its syllabus only.
+- Learn tab replaced the Exam tab; `#exam` still opens the exam trends inside Learn. Official-syllabus ticks are stored in `player.syllabus` as `off:<paperId>:<lineIndex>`.
 - Ideas not built: weekly league table, offline answer queue, push reminders.

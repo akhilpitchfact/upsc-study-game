@@ -118,6 +118,7 @@ Then redeploy. Accepted shape per question (extra fields are ignored):
 - **PIB:** today's PIB headlines in the Revise tab, with a Card button that starts a CA card from the headline. The News block links there.
 - **Syllabus:** every Prelims topic in the plan, plus your optional, in Stats. Marking a study block Done ticks its topics; tap a subject to tick by hand. Shows both players' Prelims coverage.
 - **Mocks:** logged scores on a chart against the 2025 general cutoff (92.66 for GS Paper I) and the CSAT qualifying mark (66.67). Past cutoffs: 2020 92.51, 2021 87.54, 2022 88.22, 2023 75.41, 2024 87.98.
+- **Learn:** a lesson for every topic in the plan (Prelims subjects and Sociology), each with the idea in one line, a plain explanation, an everyday example, must-know facts, UPSC traps and a quick check. Today's study block has a Lesson button. Marking a lesson learned ticks the syllabus tracker. The Syllabus view lists UPSC's official syllabus lines for Prelims, Mains and your optional, each tickable. Exam trends (the past-paper analysis) moved here too.
 - **Quiz weighting:** questions near your rating, from today's subject, from clusters that appear most in 2023-2026 papers, and from clusters you get wrong.
 
 ## Files

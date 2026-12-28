@@ -1,0 +1,167 @@
+{
+  "subject": "ancient",
+  "lessons": [
+    {
+      "t": "Prehistory and Indus Valley",
+      "idea": "People in India moved from stone tools and hunting to farming, then built the planned cities of the Harappan civilisation around 2600-1900 BCE.",
+      "plain": [
+        "The Stone Age has three phases: Palaeolithic (hunting and gathering, large stone tools), Mesolithic (tiny stone tools called microliths, first animals tamed) and Neolithic (farming and settled villages). Mehrgarh in Baluchistan shows some of the earliest farming in the subcontinent.",
+        "The Harappan civilisation was found in 1921 at Harappa and in 1922 at Mohenjo-daro. Its cities had grid streets, covered drains, standard bricks and weights, and a script no one has deciphered yet."
+      ],
+      "eg": "A Harappan city was like a planned modern township: straight streets, underground drains, standard-size bricks everywhere, and no single palace towering over the rest.",
+      "facts": [
+        "Bhimbetka rock shelters (Madhya Pradesh) have prehistoric paintings and are a UNESCO site. Burzahom (Kashmir) had pit houses and dogs buried with their owners.",
+        "Chalcolithic (copper and stone) cultures: Ahar (Rajasthan), Malwa, Jorwe (Maharashtra).",
+        "Mohenjo-daro: Great Bath, the 'dancing girl' bronze (lost-wax casting), the 'Pashupati' seal.",
+        "Lothal (Gujarat): dockyard. Kalibangan (Rajasthan): ploughed field, fire altars. Dholavira (Gujarat): water reservoirs, city in three parts, UNESCO site in 2021. Rakhigarhi (Haryana): one of the largest sites.",
+        "Harappans were the first known people to grow cotton.",
+        "Decline: likely a mix of climate change, shifting rivers and floods; the old 'Aryan invasion' theory is rejected."
+      ],
+      "traps": [
+        "Harappans did not use iron.",
+        "The script is still undeciphered.",
+        "No clear temples or palaces have been found."
+      ],
+      "hook": "Lothal = dock (L for landing), Kalibangan = plough (K for kheti).",
+      "q": [
+        { "q": "A dockyard has been found at which Harappan site?", "o": ["Kalibangan", "Lothal", "Dholavira", "Harappa"], "a": 1, "w": "Lothal in Gujarat." }
+      ],
+      "read": "Old NCERT, R. S. Sharma ch. 6-9; NCERT XII Themes I ch. 1"
+    },
+    {
+      "t": "Vedic age, Buddhism, Jainism",
+      "idea": "Vedic society moved from pastoral tribes to farming kingdoms; in the 6th century BCE Buddhism and Jainism questioned ritual and caste.",
+      "plain": [
+        "The early Vedic (Rigvedic) people lived in Punjab, kept cattle as wealth and met in tribal assemblies such as the sabha and samiti. In the later Vedic period they moved into the Ganga plains, used iron, farmed more, and the varna system became rigid.",
+        "Mahavira and the Buddha both rejected costly rituals and the supremacy of priests. The Buddha taught the Middle Path, the Four Noble Truths and the Eightfold Path. Mahavira taught non-violence, the 'three jewels' and five vows."
+      ],
+      "eg": "The Buddha's Middle Path is like tuning a veena string: too tight and it snaps, too loose and there's no music. Neither luxury nor extreme fasting leads to peace.",
+      "facts": [
+        "Rigveda: 10 mandalas; Gayatri mantra is in the third; the Purusha Sukta (tenth) first mentions the four varnas.",
+        "Buddha's life: born at Lumbini, enlightened at Bodh Gaya, first sermon at Sarnath, died at Kushinagar.",
+        "Buddhist councils: Rajagriha (Ajatashatru), Vaishali (Kalashoka), Pataliputra (Ashoka), Kashmir (Kanishka; split into Hinayana and Mahayana).",
+        "Tripitaka in Pali: Vinaya, Sutta, Abhidhamma.",
+        "Mahavira was the 24th tirthankara; Rishabhadeva the first, Parshvanatha the 23rd. Mahavira added brahmacharya to the four earlier vows.",
+        "Jain schools: Shvetambara (white-clad) and Digambara (sky-clad). Jain ideas: anekantavada (many-sidedness), syadvada."
+      ],
+      "traps": [
+        "Iron came into wide use in the later Vedic period, not the Rigvedic.",
+        "The fourth Buddhist council was in Kashmir under Kanishka.",
+        "Mahavira was not the founder of Jainism; he was the last tirthankara."
+      ],
+      "hook": "Buddha's places: L-B-S-K: Lumbini, Bodh Gaya, Sarnath, Kushinagar (born, enlightened, spoke, passed).",
+      "q": [
+        { "q": "Where did the Buddha give his first sermon?", "o": ["Bodh Gaya", "Sarnath", "Kushinagar", "Rajagriha"], "a": 1, "w": "Sarnath, near Varanasi." }
+      ],
+      "read": "Old NCERT, R. S. Sharma ch. 10-13"
+    },
+    {
+      "t": "Mauryas and post-Mauryas",
+      "idea": "The Mauryas built India's first large empire; after them, Indo-Greeks, Shakas, Kushanas and Satavahanas ruled different regions.",
+      "plain": [
+        "Chandragupta Maurya founded the empire around 321 BCE with Kautilya's help. Ashoka, after the bloody Kalinga war, turned to dhamma, a moral code of tolerance and kindness, and spread it through edicts carved on rocks and pillars.",
+        "After the Mauryas, the north-west saw Indo-Greek, Shaka and Kushana rulers, who brought new coins, art and trade links. In the Deccan, the Satavahanas rose to power."
+      ],
+      "eg": "Ashoka's edicts were like government billboards along highways and in market towns, carrying the king's message to people in their own language.",
+      "facts": [
+        "Sources: Kautilya's Arthashastra (statecraft), Megasthenes' Indica (Greek envoy of Seleucus).",
+        "The Kalinga war is described in Ashoka's 13th Major Rock Edict.",
+        "Edicts mostly in Prakrit and Brahmi script; Kharosthi in the north-west; Greek and Aramaic in Afghanistan. James Prinsep deciphered Brahmi in 1837.",
+        "Ashoka's name appears in the Maski and Gujarra edicts; elsewhere he is called Devanampiya Piyadasi.",
+        "Rudradaman's Junagadh inscription is the first long Sanskrit inscription; it records repairs to the Sudarshana lake.",
+        "Kanishka (Kushana) started the Shaka era of 78 CE, used in India's national calendar. Gandhara and Mathura schools of art flourished under the Kushanas.",
+        "Menander (Indo-Greek) appears in the Buddhist text Milindapanho, in dialogue with Nagasena."
+      ],
+      "traps": [
+        "The Lion Capital, India's national emblem, comes from Sarnath, not Sanchi.",
+        "Rudradaman's inscription is in Sanskrit, not Prakrit.",
+        "The Shaka era (78 CE) was started by Kanishka, a Kushana."
+      ],
+      "hook": "Ashoka's billboard no. 13 = Kalinga.",
+      "q": [
+        { "q": "Which inscription is the first long inscription in Sanskrit?", "o": ["Ashoka's Girnar edict", "Rudradaman's Junagadh inscription", "Allahabad pillar inscription", "Aihole inscription"], "a": 1, "w": "Rudradaman I, 2nd century CE." }
+      ],
+      "read": "Old NCERT, R. S. Sharma ch. 16-20"
+    },
+    {
+      "t": "Guptas and South Indian kingdoms",
+      "idea": "The Gupta age saw great advances in science and literature; in the south, Pallavas, Chalukyas and Cholas built temples and strong states.",
+      "plain": [
+        "The Gupta dynasty began around 320 CE. Samudragupta's conquests are recorded on the Allahabad pillar. Under Chandragupta II, the Chinese pilgrim Fa-Hien visited, and Kalidasa wrote. Aryabhata wrote on astronomy and mathematics.",
+        "In the south, the Sangam age produced early Tamil literature. Later, the Pallavas of Kanchi, the Chalukyas of Badami and the Cholas of Thanjavur built great temples. The Cholas ran a strong navy and had elected village councils."
+      ],
+      "eg": "The Uttaramerur inscriptions of the Cholas read like a village election rulebook: who could stand, how lots were drawn, and who was disqualified. Local democracy, a thousand years ago.",
+      "facts": [
+        "Allahabad pillar inscription (prashasti) by Harisena praises Samudragupta; V. A. Smith called him the 'Napoleon of India'.",
+        "Nalanda university was founded under Kumaragupta.",
+        "Aryabhata: Aryabhatiya, place value, the earth's rotation. Mehrauli iron pillar shows rust-resistant metallurgy.",
+        "Harsha (606-647 CE) hosted Hiuen Tsang; Banabhatta wrote the Harshacharita. Pulakeshin II (Chalukya) defeated Harsha on the Narmada; the Aihole inscription by Ravikirti records it.",
+        "Pallavas: Mahabalipuram rathas and Shore Temple. Cholas: Rajaraja I built the Brihadeeswara temple; Rajendra I sent a naval expedition to Srivijaya.",
+        "Sangam texts: Tolkappiyam (grammar), Tirukkural, the twin epics Silappadikaram and Manimekalai."
+      ],
+      "traps": [
+        "Fa-Hien came in Chandragupta II's time; Hiuen Tsang in Harsha's.",
+        "Pulakeshin II defeated Harsha, not the other way round.",
+        "The Allahabad inscription was written by Harisena, not Kalidasa."
+      ],
+      "hook": "Fa-Hien first (Guptas), Hiuen Tsang later (Harsha): F before H.",
+      "q": [
+        { "q": "Which Chinese pilgrim visited during Harsha's reign?", "o": ["Fa-Hien", "Hiuen Tsang", "I-Tsing", "Sung Yun"], "a": 1, "w": "Hiuen Tsang (Xuanzang), 7th century." }
+      ],
+      "read": "Old NCERT, R. S. Sharma ch. 21-26"
+    },
+    {
+      "t": "Delhi Sultanate, Bhakti and Sufi",
+      "idea": "Five dynasties ruled from Delhi between 1206 and 1526, while Bhakti saints and Sufis preached personal devotion over ritual.",
+      "plain": [
+        "The Delhi Sultanate had five dynasties: the Mamluks (Slave dynasty), Khaljis, Tughlaqs, Sayyids and Lodis. Alauddin Khalji controlled market prices to pay a large army; Muhammad bin Tughlaq tried bold experiments like shifting the capital and token currency.",
+        "Bhakti saints taught that anyone could reach God through love and devotion, without priests or caste rules. Sufis did the same within Islam, with music and simple living in their khanqahs."
+      ],
+      "eg": "Bhakti was like going straight to the person you love instead of booking an appointment through a middleman. No rituals, no priest, no caste check at the door.",
+      "facts": [
+        "Iltutmish introduced the iqta system and the silver tanka and copper jital. Balban introduced sijda and paibos (court etiquette).",
+        "Alauddin Khalji: market control, branding of horses (dagh), descriptive rolls of soldiers (huliya).",
+        "Muhammad bin Tughlaq: capital moved to Daulatabad, token currency in copper or bronze. Firoz Tughlaq: canals, public works.",
+        "Qutub Minar was begun by Aibak and completed by Iltutmish. Alai Darwaza has the first true arch and dome in India.",
+        "Bhakti: Alvars (Vishnu) and Nayanars (Shiva) in Tamil Nadu; Basava (Lingayat, Karnataka); Kabir (nirguna); Tulsidas and Mirabai (saguna); Chaitanya (Bengal); Sankaradeva (Assam); Namdev and Tukaram (Maharashtra).",
+        "Sufi orders: Chishti (Moinuddin at Ajmer, Nizamuddin Auliya at Delhi; kept away from the court), Suhrawardi (accepted state patronage), Naqshbandi (orthodox). Amir Khusrau is called Tuti-i-Hind."
+      ],
+      "traps": [
+        "The Chishtis avoided state patronage; the Suhrawardis accepted it.",
+        "Basava's Lingayat movement was in Karnataka, not Tamil Nadu.",
+        "Alai Darwaza, not Qutub Minar, has the first true arch."
+      ],
+      "hook": "Dynasties in order: 'Mother Knows The Sultan Laughs' (Mamluk, Khalji, Tughlaq, Sayyid, Lodi).",
+      "q": [
+        { "q": "Which Sufi order kept its distance from the Sultan's court?", "o": ["Suhrawardi", "Chishti", "Naqshbandi", "Qadiri"], "a": 1, "w": "Chishti saints avoided state patronage." }
+      ],
+      "read": "Old NCERT, Satish Chandra ch. 6-9; NCERT XII Themes II ch. 6"
+    },
+    {
+      "t": "Mughals and Vijayanagara",
+      "idea": "Vijayanagara ruled the south from 1336 to its defeat at Talikota in 1565; the Mughals built an empire in the north from 1526.",
+      "plain": [
+        "Vijayanagara was founded by Harihara and Bukka in 1336. It peaked under Krishnadevaraya, a poet-king. In 1565 the Deccan sultanates defeated it at Talikota and sacked its capital, Hampi.",
+        "Babur founded Mughal rule after winning the first battle of Panipat in 1526. Akbar built the empire's system: the mansabdari ranks, a land revenue system and a policy of tolerance called sulh-i-kul. Aurangzeb expanded the empire furthest but left it strained."
+      ],
+      "eg": "Mansabdari was like military ranks with pay grades. A noble's 'zat' set his personal rank and salary; his 'sawar' set how many horsemen he had to maintain for the emperor.",
+      "facts": [
+        "Krishnadevaraya wrote Amuktamalyada in Telugu; his court had eight poets (ashtadiggajas). Foreign visitors to Vijayanagara: Nicolo de Conti, Abdur Razzaq, Domingo Paes, Nuniz.",
+        "Babur: Panipat (1526) against Ibrahim Lodi, Khanwa (1527) against Rana Sanga; memoir Tuzuk-i-Baburi in Turki.",
+        "Sher Shah defeated Humayun at Chausa (1539) and Kannauj (1540); issued the silver rupiya; improved the Grand Trunk Road.",
+        "Akbar: second battle of Panipat (1556); abolished jizya (1564); Ibadat Khana at Fatehpur Sikri; Din-i-Ilahi (1582); Todar Mal's revenue system. Abul Fazl wrote the Akbarnama and Ain-i-Akbari.",
+        "Jahangir: chain of justice, peak of Mughal painting. Shah Jahan: Taj Mahal, Red Fort. Aurangzeb reimposed jizya in 1679 and died in 1707."
+      ],
+      "traps": [
+        "Talikota (1565) was a defeat for Vijayanagara.",
+        "The silver rupiya was introduced by Sher Shah, not Akbar.",
+        "Babur fought Rana Sanga at Khanwa, not Panipat."
+      ],
+      "hook": "Panipat I (1526) Babur, II (1556) Akbar, III (1761) Marathas vs Abdali.",
+      "q": [
+        { "q": "Who issued the silver coin called the rupiya?", "o": ["Akbar", "Sher Shah", "Alauddin Khalji", "Babur"], "a": 1, "w": "Sher Shah Suri." }
+      ],
+      "read": "Old NCERT, Satish Chandra ch. 10-14"
+    }
+  ]
+}

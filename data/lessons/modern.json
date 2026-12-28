@@ -1,0 +1,144 @@
+{
+  "subject": "modern",
+  "lessons": [
+    {
+      "t": "Europeans arrive, British expansion, 1857",
+      "idea": "European traders came for spices; the British East India Company turned trade into rule, and the 1857 revolt ended Company rule.",
+      "plain": [
+        "The Portuguese came first (Vasco da Gama reached Calicut in 1498), then the Dutch, English, Danes and French. The English won the trade wars against the French in south India and then won Bengal through the battles of Plassey (1757) and Buxar (1764).",
+        "The British expanded through wars with Mysore, the Marathas and the Sikhs, and through policies like the Subsidiary Alliance and the Doctrine of Lapse. In 1857, soldiers and civilians rose in revolt. After it, the British Crown took over from the Company."
+      ],
+      "eg": "The Subsidiary Alliance worked like a security company that moves into your house to 'protect' you, sends you the bill, forbids you from talking to other guards, and slowly takes over the house when you can't pay.",
+      "facts": [
+        "Albuquerque captured Goa in 1510. The English East India Company got its charter in 1600; its first factories were at Masulipatnam (1611) and Surat (1613). The French company came in 1664 with Pondicherry as its base.",
+        "Battle of Wandiwash (1760) ended French hopes in India.",
+        "After Buxar, the Treaty of Allahabad (1765) gave the Company the diwani (revenue rights) of Bengal, Bihar and Orissa.",
+        "Subsidiary Alliance: Wellesley (1798); Hyderabad signed first. Doctrine of Lapse: Dalhousie; Satara (1848) first, then Jhansi and Nagpur. Awadh was annexed in 1856 for 'misgovernment'.",
+        "1857 began at Meerut on 10 May. Leaders: Bahadur Shah Zafar (Delhi), Nana Saheb and Tatya Tope (Kanpur), Rani Lakshmibai (Jhansi), Begum Hazrat Mahal (Lucknow), Kunwar Singh (Bihar).",
+        "Government of India Act 1858 moved power to the Crown, with a Secretary of State for India and a Viceroy."
+      ],
+      "traps": [
+        "Buxar, not Plassey, made the Company the real power in Bengal.",
+        "Awadh was not annexed under the Doctrine of Lapse.",
+        "Subsidiary Alliance was Wellesley's; Doctrine of Lapse was Dalhousie's."
+      ],
+      "hook": "W for Wellesley and 'ward' (subsidiary protection); D for Dalhousie and 'dead heir' (lapse).",
+      "q": [
+        { "q": "Which state was annexed for 'misgovernment' rather than under the Doctrine of Lapse?", "o": ["Satara", "Jhansi", "Nagpur", "Awadh"], "a": 3, "w": "Awadh, 1856." }
+      ],
+      "read": "Spectrum ch. 4-11"
+    },
+    {
+      "t": "Socio-religious reform movements",
+      "idea": "In the 19th century, Indian reformers used reason and old texts to attack sati, caste rigidity and child marriage, and to push education.",
+      "plain": [
+        "Raja Ram Mohan Roy founded the Brahmo Samaj and campaigned against sati, which was banned in 1829. Ishwar Chandra Vidyasagar fought for widow remarriage, made legal in 1856. Dayananda Saraswati founded the Arya Samaj in 1875 with the call 'Back to the Vedas'.",
+        "Reform also came from below and from other communities: Jyotiba Phule's Satyashodhak Samaj attacked caste, Sree Narayana Guru worked in Kerala, and Sir Syed Ahmad Khan's Aligarh movement pushed modern education among Muslims."
+      ],
+      "eg": "The reformers worked like careful editors of an old family book: they argued the original text never demanded sati or caste cruelty, and that these were later errors to be corrected.",
+      "facts": [
+        "Brahmo Samaj (1828), Ram Mohan Roy. Sati banned in 1829 by William Bentinck.",
+        "Widow Remarriage Act 1856, after Vidyasagar's campaign. Young Bengal movement: Henry Derozio.",
+        "Prarthana Samaj (1867, Bombay): Atmaram Pandurang, M. G. Ranade.",
+        "Arya Samaj (1875, Bombay): Dayananda Saraswati, Satyarth Prakash, shuddhi.",
+        "Ramakrishna Mission (1897): Swami Vivekananda, who spoke at Chicago in 1893.",
+        "Theosophical Society: founded in New York (1875), moved to Adyar, Madras (1882); Annie Besant later led it.",
+        "Satyashodhak Samaj (1873): Jyotiba Phule, author of Gulamgiri. SNDP Yogam (1903): Sree Narayana Guru. Aligarh: Sir Syed founded the MAO College in 1875."
+      ],
+      "traps": [
+        "The Arya Samaj was founded in Bombay, not Lahore (Lahore became its stronghold).",
+        "Sati was abolished in 1829; widow remarriage legalised in 1856.",
+        "The Theosophical Society was founded abroad and later based at Adyar."
+      ],
+      "hook": "1828 Brahmo, 1829 sati gone, 1856 widows remarry, 1875 Arya.",
+      "q": [
+        { "q": "Who wrote Gulamgiri?", "o": ["B. R. Ambedkar", "Jyotiba Phule", "Periyar", "Sree Narayana Guru"], "a": 1, "w": "Jyotiba Phule, 1873." }
+      ],
+      "read": "Spectrum ch. 13"
+    },
+    {
+      "t": "Early nationalism, Moderates, Extremists, Swadeshi",
+      "idea": "The Congress began in 1885 with polite petitions; the 1905 partition of Bengal triggered mass boycott and a more assertive nationalism.",
+      "plain": [
+        "The Indian National Congress first met in Bombay in 1885. The early leaders, the Moderates, believed in British fair play and used petitions and speeches. Dadabhai Naoroji explained how wealth was being 'drained' from India to Britain.",
+        "When Curzon partitioned Bengal in 1905, people answered with the Swadeshi movement: boycotting British goods and promoting Indian ones. The Extremists, led by Lal-Bal-Pal, demanded swaraj and mass action. The Congress split at Surat in 1907."
+      ],
+      "eg": "The Moderates were like employees writing polite emails to management. The Extremists were like the staff who decided to boycott the company canteen until management listened.",
+      "facts": [
+        "First Congress session: Bombay, 1885, president W. C. Bonnerjee, organised with A. O. Hume.",
+        "Dadabhai Naoroji: drain theory, 'Poverty and Un-British Rule in India'.",
+        "Partition of Bengal took effect on 16 October 1905; it was annulled in 1911, when the capital move to Delhi was announced.",
+        "Muslim League founded at Dacca, 1906. Morley-Minto reforms (1909) brought separate electorates for Muslims.",
+        "Lucknow Pact (1916): Congress-League understanding; the Extremists rejoined the Congress.",
+        "Home Rule Leagues (1916): Tilak and Annie Besant.",
+        "Ghadar Party (1913, San Francisco): Lala Har Dayal."
+      ],
+      "traps": [
+        "The first Congress session was in Bombay, not Pune (moved due to cholera in Pune).",
+        "Partition was annulled in 1911, not 1905.",
+        "Separate electorates came in 1909, not 1919."
+      ],
+      "hook": "Lal-Bal-Pal: Lajpat Rai (Punjab), Bal Gangadhar Tilak (Maharashtra), Bipin Chandra Pal (Bengal).",
+      "q": [
+        { "q": "The Congress split into Moderates and Extremists at", "o": ["Lucknow, 1916", "Surat, 1907", "Calcutta, 1906", "Lahore, 1929"], "a": 1, "w": "Surat session, 1907." }
+      ],
+      "read": "Spectrum ch. 15-19"
+    },
+    {
+      "t": "Gandhian phase: NCM, CDM, QIM",
+      "idea": "Gandhi turned the freedom struggle into a mass movement through three big waves: Non-Cooperation (1920), Civil Disobedience (1930) and Quit India (1942).",
+      "plain": [
+        "Gandhi returned from South Africa in 1915 and won local campaigns at Champaran, Ahmedabad and Kheda. After the Rowlatt Act and the Jallianwala Bagh massacre (1919), he launched the Non-Cooperation Movement with the Khilafat movement, but called it off after violence at Chauri Chaura in 1922.",
+        "In 1930 the Dandi March began the Civil Disobedience Movement against the salt law. In 1942, after the Cripps Mission failed, Gandhi gave the call 'Do or Die' and the Quit India Movement began."
+      ],
+      "eg": "Satyagraha is like refusing to follow an unfair house rule in front of everyone, and calmly accepting the punishment. The point is to make the unfairness impossible to ignore.",
+      "facts": [
+        "Champaran (1917, indigo farmers), Ahmedabad mill strike (1918, Gandhi's first hunger strike), Kheda (1918, with Sardar Patel).",
+        "Jallianwala Bagh: 13 April 1919, General Dyer; Tagore returned his knighthood.",
+        "Simon Commission (1927) had no Indian member. The Lahore session (December 1929, Nehru presiding) adopted Purna Swaraj; 26 January 1930 was celebrated as Independence Day.",
+        "Dandi March: 12 March to 6 April 1930. Gandhi-Irwin Pact (1931); Gandhi attended only the Second Round Table Conference.",
+        "Communal Award (1932) was answered by the Poona Pact between Gandhi and Ambedkar: reserved seats for depressed classes within joint electorates.",
+        "Quit India resolution: 8 August 1942, Bombay. Parallel governments at Ballia, Tamluk and Satara.",
+        "Later steps: Cabinet Mission (1946), Mountbatten Plan (3 June 1947), Indian Independence Act (July 1947)."
+      ],
+      "traps": [
+        "Non-Cooperation was called off after Chauri Chaura (1922).",
+        "Gandhi attended only the second of the three Round Table Conferences.",
+        "Purna Swaraj was adopted at Lahore (1929), not Karachi."
+      ],
+      "hook": "20-30-42: Non-Cooperation, Salt, Quit India.",
+      "q": [
+        { "q": "Which event made Gandhi call off the Non-Cooperation Movement?", "o": ["Jallianwala Bagh", "Chauri Chaura", "Simon Commission", "Moplah rebellion"], "a": 1, "w": "Violence at Chauri Chaura, February 1922." }
+      ],
+      "read": "Spectrum ch. 20-28"
+    },
+    {
+      "t": "Constitutional developments 1909-1947",
+      "idea": "Each British Act gave Indians a little more say; the Government of India Act, 1935 became the biggest source for India's Constitution.",
+      "plain": [
+        "Company-era Acts (1773, 1784, 1813, 1833, 1853) slowly brought the Company under Parliament's control. After 1858, the Crown ruled directly, and Acts of 1861 and 1892 added Indians to legislative councils.",
+        "The Morley-Minto reforms (1909) brought separate electorates. The Montagu-Chelmsford reforms (1919) brought dyarchy in the provinces. The 1935 Act gave provinces autonomy and proposed a federation that never came into being."
+      ],
+      "eg": "Think of these Acts as software updates. Each version added a feature: Indian members, then elections, then provincial self-rule. Version 1935 was the big release the Constitution borrowed most from.",
+      "facts": [
+        "Regulating Act 1773: Governor-General of Bengal (Warren Hastings); Supreme Court at Calcutta (1774). Pitt's India Act 1784: Board of Control.",
+        "Charter Act 1813: ended the Company's trade monopoly except tea and trade with China; ₹1 lakh for education. 1833: Governor-General of India (Bentinck). 1853: open competition for civil services.",
+        "Indian Councils Act 1861: portfolio system. 1892: indirect elections in a limited way.",
+        "1909: separate electorates for Muslims; Satyendra Prasanna Sinha became the first Indian on the Viceroy's Executive Council.",
+        "1919: dyarchy in provinces (reserved and transferred subjects), a bicameral central legislature; a Public Service Commission came in 1926.",
+        "1935: provincial autonomy, dyarchy proposed at the Centre, Federal Court (1937), three lists of subjects. The federation never formed.",
+        "Indian Independence Act 1947: two dominions, end of British paramountcy over princely states."
+      ],
+      "traps": [
+        "Dyarchy was in provinces in 1919, and proposed at the Centre in 1935.",
+        "The All-India Federation of 1935 never came into existence.",
+        "Separate electorates began in 1909."
+      ],
+      "hook": "09 separate, 19 dyarchy in provinces, 35 provincial autonomy.",
+      "q": [
+        { "q": "Dyarchy in the provinces was introduced by", "o": ["Indian Councils Act, 1909", "Government of India Act, 1919", "Government of India Act, 1935", "Indian Independence Act, 1947"], "a": 1, "w": "Montagu-Chelmsford reforms, 1919." }
+      ],
+      "read": "Spectrum ch. 30; Laxmikanth ch. 1"
+    }
+  ]
+}

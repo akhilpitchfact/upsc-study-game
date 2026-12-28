@@ -20,6 +20,7 @@ const S = {
   view: 'today', me: null, players: {}, todos: [], cards: [],
   analysis: null, qs: [], qsrc: '', round: null, review: null, timer: null, showDone: false, armed: null,
   pib: null, pibState: 'idle', sylOpen: null,
+  learn: { tab: 'lessons', subj: null, i: null, paper: 'pre1', ans: {} }, lessons: {}, syl: null,
 };
 
 const $ = sel => document.querySelector(sel);
@@ -158,8 +159,9 @@ function render() {
 
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + S.view));
   $('#nav').hidden = false;
-  const views = { play: viewPlay, revise: viewRevise, board: viewBoard, stats: viewStats, exam: viewExam };
-  const TITLES = { play: 'Play', revise: 'Revise', board: 'Board', stats: 'Stats', exam: 'Exam' };
+  if (S.view === 'exam') { S.view = 'learn'; S.learn.tab = 'exam'; }
+  const views = { play: viewPlay, learn: viewLearn, revise: viewRevise, board: viewBoard, stats: viewStats };
+  const TITLES = { play: 'Play', learn: 'Learn', revise: 'Revise', board: 'Board', stats: 'Stats' };
   const v = views[S.view] ? S.view : 'today';
   $('#main').innerHTML = v === 'today' ? viewToday()
     : `<div class="wrap page"><h1 class="page-title">${TITLES[v]}</h1>${views[v]()}${(v === 'play' && S.round) || (v === 'revise' && S.review) ? '' : footer()}</div>`;
@@ -267,6 +269,7 @@ function blockAction(b, rec, hero = false) {
     ${t ? `<span class="stat glass"><b data-timer>--:--</b></span>` : ''}
     ${b.kind === 'review' ? `<a class="btn" href="#revise">Open cards</a>` : ''}
     ${b.kind === 'ca' ? `<a class="btn" href="#revise">PIB</a>` : ''}
+    ${b.key && b.topics?.length && lessonFile(b.key) ? `<button class="btn" data-act="lessonfor" data-id="${b.key}" data-t="${esc(b.topics[0])}">Lesson</button>` : ''}
     <button class="btn" data-act="done" data-id="${b.id}">Done</button>`;
 }
 
@@ -649,6 +652,124 @@ function mockChart(rows, line, lineLabel, name) {
     </svg>`;
 }
 
+
+// ---------- learn: lessons, official syllabus, exam trends ----------
+const LESSON_FILES = ['polity', 'economy', 'geography', 'environment', 'ancient', 'modern', 'culture', 'scitech', 'ir', 'sociology'];
+// The tracker files the optional under 'optional'; its lessons live in the optional's own file.
+const lessonFile = key => { const f = key === 'optional' ? optionalOf(S.me) : key; return LESSON_FILES.includes(f) ? f : null; };
+const subjName = key => key === 'optional' ? (OPTIONALS[optionalOf(S.me)] || OPTIONALS.sociology).name + ' (optional)' : SUBJECTS[key]?.name || key;
+function loadLessons(key) {
+  const f = lessonFile(key);
+  if (!f || S.lessons[f]) return S.lessons[f] || null;
+  S.lessons[f] = 'loading';
+  fetch(`data/lessons/${f}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))
+    .then(d => {
+      S.lessons[f] = d.lessons;
+      const L = S.learn;
+      if (L.want && L.subj && lessonFile(L.subj) === f) { const i = d.lessons.findIndex(l => l.t === L.want); if (i >= 0) L.i = i; L.want = null; }
+    }).catch(() => { S.lessons[f] = 'error'; }).finally(render);
+  return 'loading';
+}
+function loadSyllabus() {
+  if (S.syl) return S.syl;
+  S.syl = 'loading';
+  fetch('data/syllabus.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))
+    .then(d => { S.syl = d; }).catch(() => { S.syl = 'error'; }).finally(render);
+  return 'loading';
+}
+const learnKeys = () => [...Object.keys(SUBJECTS).filter(k => k !== 'ca'), 'optional'];
+const topicsOf = key => key === 'optional' ? (OPTIONALS[optionalOf(S.me)] || OPTIONALS.sociology).topics : SUBJECTS[key].topics.filter(t => !t.startsWith('Revision'));
+
+function viewLearn() {
+  const L = S.learn;
+  const tabs = [['lessons', 'Lessons'], ['syllabus', 'Syllabus'], ['exam', 'Exam trends']];
+  const seg = `<div class="row seg">${tabs.map(([k, n]) => `<button class="chip ${L.tab === k ? 'on' : ''}" data-act="ltab" data-id="${k}">${n}</button>`).join('')}</div>`;
+  if (L.tab === 'exam') return seg + viewExam();
+  if (L.tab === 'syllabus') return seg + viewOfficial();
+  if (L.subj && L.i != null) return viewLesson();
+  if (L.subj) return seg + viewSubject();
+  return seg + viewLessonHome();
+}
+
+function todaysLesson() {
+  const b = getDayPlan(today()).blocks.find(x => x.key && x.topics?.length && lessonFile(x.key));
+  return b ? { key: b.key, t: b.topics[0] } : null;
+}
+function viewLessonHome() {
+  const p = me(), tl = todaysLesson();
+  const rows = learnKeys().map(k => {
+    const ts = topicsOf(k), done = ts.filter(t => p.syllabus[topicKey(k, t)]).length, has = !!lessonFile(k);
+    return `<button class="sylrow" data-act="lsubj" data-id="${k}"><span>${esc(subjName(k))}${has ? '' : ' <small class="muted">syllabus only</small>'}</span><span class="muted">${done}/${ts.length}</span>
+      <span class="bar"><i style="width:${Math.round(100 * done / ts.length)}%"></i></span></button>`;
+  }).join('');
+  return `${tl ? `<section class="glass card next"><div><div class="label">Today's lesson</div><h2>${esc(tl.t)}</h2>
+      <p class="muted">${esc(subjName(tl.key))}. Ten minutes before the books: the idea, an everyday example, the traps.</p>
+      <div class="bact"><button class="btn primary" data-act="lessonfor" data-id="${tl.key}" data-t="${esc(tl.t)}">Open lesson</button></div></div></section>` : ''}
+    <section class="card"><h2>Subjects</h2><p class="muted">Each lesson: the idea in one line, plain explanation, an everyday example, must-know facts, UPSC traps and a quick check. Counts show topics you've marked learned.</p>${rows}</section>`;
+}
+function viewSubject() {
+  const key = S.learn.subj, p = me(), ls = loadLessons(key), ts = topicsOf(key);
+  const back = `<button class="link" data-act="lhome">← All subjects</button>`;
+  if (!lessonFile(key)) return `<section class="card">${back}<h2>${esc(subjName(key))}</h2><p class="muted">Lessons for this subject aren't written yet. The official syllabus is under Syllabus.</p>
+    ${ts.map(t => `<div class="item"><span>${esc(t)}</span></div>`).join('')}</section>`;
+  if (ls === 'loading') return `<section class="card">${back}<p class="muted">Loading lessons…</p></section>`;
+  if (ls === 'error') return `<section class="card">${back}<p class="muted">Couldn't load the lessons. Check your connection.</p></section>`;
+  return `<section class="card">${back}<h2>${esc(subjName(key))}</h2>
+    ${ls.map((l, i) => { const d = p.syllabus[topicKey(key, l.t)]; return `<button class="sylrow lrow" data-act="lopen" data-id="${i}"><span>${esc(l.t)}</span><span class="${d ? 'ok' : 'muted'}">${d ? 'Learned' : 'Open'}</span></button>`; }).join('')}
+    ${ts.filter(t => !ls.some(l => l.t === t)).map(t => `<div class="item"><span class="muted">${esc(t)}: practice day, no lesson</span></div>`).join('')}</section>`;
+}
+function viewLesson() {
+  const L = S.learn, key = L.subj, p = me(), ls = loadLessons(key);
+  if (!Array.isArray(ls)) return `<section class="card"><p class="muted">${ls === 'error' ? "Couldn't load the lesson." : 'Loading lesson…'}</p></section>`;
+  const l = ls[L.i]; if (!l) { L.i = null; return viewSubject(); }
+  const k = topicKey(key, l.t), d = p.syllabus[k];
+  const checks = (l.q || []).map((q, qi) => {
+    const a = L.ans[qi];
+    return `<div class="lcheck"><p><b>${esc(q.q)}</b></p><div class="opts">${q.o.map((o, i) => {
+      const cls = a == null ? '' : i === q.a ? 'right' : i === a ? 'wrong' : 'dim';
+      return `<button class="opt ${cls}" data-act="lcheck" data-id="${qi}" data-i="${i}" ${a != null ? 'disabled' : ''}><span>${String.fromCharCode(65 + i)}</span>${esc(o)}</button>`; }).join('')}</div>
+      ${a != null ? `<p class="muted">${a === q.a ? 'Right. ' : 'Not quite. '}${esc(q.w)}</p>` : ''}</div>`;
+  }).join('');
+  const canPractise = SUBJECTS[key] && key !== 'optional';
+  return `<article class="card lesson">
+    <button class="link" data-act="lback">← ${esc(subjName(key))}</button>
+    <div class="eyebrow">${esc(subjName(key))} · ${L.i + 1} of ${ls.length}</div>
+    <h2>${esc(l.t)}</h2>
+    <p class="idea">${esc(l.idea)}</p>
+    ${(l.plain || []).map(x => `<p>${esc(x)}</p>`).join('')}
+    <div class="glass eg"><div class="label">Think of it like this</div><p>${esc(l.eg)}</p></div>
+    <h3>Must know</h3><ul class="facts">${(l.facts || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    ${l.traps?.length ? `<h3>${key === 'optional' ? 'Watch out in answers' : 'UPSC traps'}</h3><ul class="traps">${l.traps.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${l.hook ? `<p class="hook"><span class="label">Memory hook</span> ${esc(l.hook)}</p>` : ''}
+    ${l.ask ? `<p class="ask">${esc(l.ask)}</p>` : ''}
+    ${checks ? `<h3>Quick check</h3>${checks}` : ''}
+    ${l.read ? `<p class="muted">Read next: ${esc(l.read)}</p>` : ''}
+    <div class="stack">
+      <button class="btn ${d ? '' : 'primary'}" data-act="llearn" data-id="${esc(k)}">${d ? `Learned on ${fmtDate(d)} · undo` : 'Mark as learned'}</button>
+      ${canPractise ? `<button class="btn" data-act="practice" data-focus="${key}">Practise ${esc(subjName(key))} questions (10)</button>` : ''}
+    </div>
+    <div class="row between lnav">
+      ${L.i > 0 ? `<button class="link" data-act="lopen" data-id="${L.i - 1}">← Previous</button>` : '<span></span>'}
+      ${L.i + 1 < ls.length ? `<button class="link" data-act="lopen" data-id="${L.i + 1}">Next →</button>` : '<span></span>'}
+    </div>
+  </article>`;
+}
+function viewOfficial() {
+  const syl = loadSyllabus(), p = me();
+  if (syl === 'loading') return `<section class="card"><p class="muted">Loading the syllabus…</p></section>`;
+  if (syl === 'error') return `<section class="card"><p class="muted">Couldn't load the syllabus. Check your connection.</p></section>`;
+  const papers = [...syl.papers, ...(syl.optional[optionalOf(S.me)] || [])];
+  const cur = papers.find(x => x.id === S.learn.paper) || papers[0];
+  const doneOf = pp => pp.items.filter((_, i) => p.syllabus[`off:${pp.id}:${i}`]).length;
+  const chips = papers.map(pp => `<button class="chip ${pp.id === cur.id ? 'on' : ''}" data-act="lpaper" data-id="${pp.id}">${esc(pp.stage === 'Optional' ? pp.name.split(':')[0] : pp.stage === 'Prelims' ? pp.name.replace('GS Paper ', 'Prelims ') : pp.name.split(':')[0])} <small>${doneOf(pp)}/${pp.items.length}</small></button>`).join('');
+  return `<section class="card"><h2>Official syllabus</h2><p class="muted">The exact syllabus lines from UPSC's notice. Tick a line once you've covered it; each of you has your own ticks.</p>
+    <div class="row wrapchips">${chips}</div></section>
+  <section class="card"><div class="eyebrow">${esc(cur.stage)}</div><h2>${esc(cur.name)}</h2><p class="muted">${esc(cur.about)} ${doneOf(cur)} of ${cur.items.length} lines covered.</p>
+    ${cur.items.map((it, i) => { const k = `off:${cur.id}:${i}`; return `<div class="sylline"><label class="check"><input type="checkbox" data-act="otick" data-id="${k}" ${p.syllabus[k] ? 'checked' : ''}><span>${esc(it.t)}</span></label>
+      ${it.links?.length ? `<div class="row">${it.links.filter(x => x === 'sociology' ? optionalOf(S.me) === 'sociology' : SUBJECTS[x] && x !== 'ca').map(x => `<button class="chip" data-act="lsubj" data-id="${x === 'sociology' ? 'optional' : x}">${esc(x === 'sociology' ? 'Sociology lessons' : SUBJECTS[x].name + ' lessons')}</button>`).join('')}</div>` : ''}</div>`; }).join('')}
+    <p class="muted">${esc(syl.source)}</p></section>`;
+}
+
 // ---------- exam: past-paper analysis ----------
 function viewExam() {
   const a = S.analysis;
@@ -734,6 +855,22 @@ async function onClick(e) {
       return;
     }
     case 'syl': S.sylOpen = S.sylOpen === id ? null : id; return render();
+    case 'ltab': S.learn.tab = id; S.learn.subj = null; S.learn.i = null; return render();
+    case 'lhome': S.learn.subj = null; S.learn.i = null; return render();
+    case 'lsubj': S.learn = { ...S.learn, tab: 'lessons', subj: id, i: null }; S.view = 'learn'; location.hash = 'learn'; globalThis.scrollTo?.(0, 0); return render();
+    case 'lback': S.learn.i = null; return render();
+    case 'lopen': S.learn.i = Number(id); S.learn.ans = {}; globalThis.scrollTo?.(0, 0); return render();
+    case 'lessonfor': {
+      S.learn = { ...S.learn, tab: 'lessons', subj: id, i: null, ans: {}, want: el.dataset.t };
+      S.view = 'learn'; location.hash = 'learn'; globalThis.scrollTo?.(0, 0);
+      const ls = loadLessons(id);
+      if (Array.isArray(ls)) { const i = ls.findIndex(l => l.t === el.dataset.t); S.learn.i = i >= 0 ? i : null; }
+      return render();
+    }
+    case 'lcheck': S.learn.ans[id] = Number(el.dataset.i); return render();
+    case 'llearn': if (p.syllabus[id]) delete p.syllabus[id]; else p.syllabus[id] = d; save(); return render();
+    case 'lpaper': S.learn.paper = id; return render();
+    case 'otick': if (p.syllabus[id]) delete p.syllabus[id]; else p.syllabus[id] = d; save(); return render();
     case 'topic': {
       if (p.syllabus[id]) delete p.syllabus[id]; else p.syllabus[id] = d;
       save(); return render();

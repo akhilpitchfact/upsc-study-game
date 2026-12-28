@@ -1,0 +1,308 @@
+{
+  "subject": "polity",
+  "lessons": [
+    {
+      "t": "Making of the Constitution, Preamble",
+      "idea": "An elected assembly wrote the Constitution in under three years; the Preamble is its mission statement.",
+      "plain": [
+        "The Constituent Assembly was set up under the Cabinet Mission Plan of 1946. Its members were elected indirectly by the provincial assemblies, not by the public. It first met on 9 December 1946, adopted the Constitution on 26 November 1949, and the Constitution came into force on 26 January 1950.",
+        "The Preamble says who the Constitution comes from (We, the people of India), what kind of state India is (sovereign, socialist, secular, democratic republic) and what it promises (justice, liberty, equality, fraternity). Courts use it to read unclear provisions, but you cannot go to court to enforce it on its own."
+      ],
+      "eg": "Think of the Preamble as the 'About us' page of a company: it says who owns the company, what it stands for and what it promises customers. It guides every decision, but a customer cannot sue the company just because the About page sounds nicer than the service.",
+      "facts": [
+        "Temporary president: Sachchidananda Sinha. Permanent president: Rajendra Prasad (from 11 Dec 1946).",
+        "Objectives Resolution: moved by Nehru on 13 Dec 1946, adopted 22 Jan 1947. It became the Preamble.",
+        "Drafting Committee chair: B. R. Ambedkar (set up 29 Aug 1947).",
+        "Time taken: about 2 years, 11 months, 18 days. Citizenship, elections and provisional Parliament provisions applied from 26 Nov 1949.",
+        "42nd Amendment (1976) added 'socialist', 'secular' and 'integrity' to the Preamble.",
+        "Justice (social, economic, political) is inspired by the Russian Revolution; liberty, equality, fraternity by the French Revolution.",
+        "Berubari (1960): Preamble not part of the Constitution. Kesavananda Bharati (1973): it is part, and can be amended, but not its basic structure."
+      ],
+      "traps": [
+        "The Preamble is not enforceable in court (non-justiciable).",
+        "42nd Amendment added 'integrity', not 'unity'. 'Unity of the Nation' was already there.",
+        "The Assembly was not directly elected by the people."
+      ],
+      "hook": "SSSDR: Sovereign, Socialist, Secular, Democratic, Republic. JLEF: Justice, Liberty, Equality, Fraternity.",
+      "q": [
+        { "q": "Which words were added to the Preamble by the 42nd Amendment?", "o": ["Socialist, secular, integrity", "Sovereign, socialist, unity", "Secular, democratic, fraternity", "Socialist, republic, integrity"], "a": 0, "w": "1976 added socialist, secular and integrity. Unity was already there." }
+      ],
+      "read": "Laxmikanth ch. 1-4"
+    },
+    {
+      "t": "Fundamental Rights",
+      "idea": "Part III (Articles 12-35) lists rights the State cannot take away, and Article 32 lets you go straight to the Supreme Court to protect them.",
+      "plain": [
+        "There are six groups of Fundamental Rights: equality (14-18), freedom (19-22), against exploitation (23-24), freedom of religion (25-28), cultural and educational rights (29-30) and constitutional remedies (32). The right to property was removed from this list by the 44th Amendment in 1978. It is now only a legal right under Article 300A.",
+        "These rights are mostly against the State, which Article 12 defines widely. Some rights belong only to citizens; others belong to every person in India, including foreigners. Courts have read a lot into Article 21 (life and personal liberty), such as privacy, a clean environment and speedy trial."
+      ],
+      "eg": "Fundamental Rights work like a referee's rulebook that binds the government. If the State fouls you, you don't have to go through every lower official. Article 32 lets you walk straight to the head referee, the Supreme Court.",
+      "facts": [
+        "Citizens only: Articles 15, 16, 19, 29 and 30. Every person: 14, 20, 21, 22, 25 and others.",
+        "Article 19 now has six freedoms; the seventh (property) went in 1978.",
+        "Articles 20 and 21 cannot be suspended even in a national emergency (44th Amendment).",
+        "Five writs: habeas corpus, mandamus, prohibition, certiorari, quo warranto. Supreme Court under Art 32, High Courts under Art 226 (wider: also legal rights).",
+        "Article 21A (education for ages 6-14) came with the 86th Amendment, 2002.",
+        "Maneka Gandhi (1978): any law restricting liberty must be fair, just and reasonable. Puttaswamy (2017): privacy is a Fundamental Right.",
+        "Ambedkar called Article 32 the 'heart and soul' of the Constitution."
+      ],
+      "traps": [
+        "Article 19 freedoms do not apply to foreigners or companies.",
+        "Mandamus cannot be issued against the President, a Governor or a private person.",
+        "Article 17 abolishes untouchability; Article 18 abolishes titles (but not military or academic distinctions)."
+      ],
+      "hook": "E-F-E-R-C-C: Equality, Freedom, Exploitation, Religion, Cultural, Constitutional remedies.",
+      "q": [
+        { "q": "A foreign tourist in India can claim which of these?", "o": ["Freedom of speech under Article 19", "Protection of life and liberty under Article 21", "Equality of opportunity in public jobs under Article 16", "Right of minorities to run schools under Article 30"], "a": 1, "w": "Article 21 covers every person. Articles 16, 19 and 30 cover citizens only." }
+      ],
+      "read": "Laxmikanth ch. 7"
+    },
+    {
+      "t": "DPSP and Fundamental Duties",
+      "idea": "Directive Principles tell the State what to aim for; Fundamental Duties tell citizens what is expected of them. Courts enforce neither.",
+      "plain": [
+        "The Directive Principles of State Policy are in Part IV (Articles 36-51) and come from the Irish Constitution. Article 37 says courts cannot enforce them, but they are 'fundamental in the governance of the country'. Many laws, such as minimum wages, free legal aid and the Right to Education, grew out of them.",
+        "Fundamental Duties (Article 51A, Part IVA) were added in 1976 by the 42nd Amendment, on the Swaran Singh Committee's advice, and were modelled on the old USSR constitution. There were 10; the 86th Amendment (2002) added the 11th, asking parents to send children aged 6-14 to school."
+      ],
+      "eg": "Directive Principles are like a household's written goals: save for the children's education, keep the house clean, help the neighbours. Nobody can sue you for missing them, but every month's budget is planned around them.",
+      "facts": [
+        "Socialist principles: Articles 38, 39, 41, 42, 43, 47. Gandhian: 40 (panchayats), 43 (cottage industries), 46 (weaker sections), 47 (prohibition), 48 (cow protection).",
+        "Liberal-intellectual: 44 (Uniform Civil Code), 45 (early childhood care), 48A (environment), 49 (monuments), 50 (separate judiciary from executive), 51 (international peace).",
+        "42nd Amendment added 39A (free legal aid), 43A (workers in management), 48A (environment, forests, wildlife).",
+        "44th Amendment added 38(2): reduce inequality of income. 97th Amendment added 43B: co-operative societies.",
+        "Minerva Mills (1980): balance between Fundamental Rights and Directive Principles is part of the basic structure.",
+        "Fundamental Duties apply to citizens only and are not enforceable by courts directly."
+      ],
+      "traps": [
+        "The Uniform Civil Code is a Directive Principle (Art 44), not a Fundamental Right.",
+        "Directive Principles come from Ireland; Fundamental Duties from the USSR.",
+        "Article 45 was changed by the 86th Amendment to early childhood care for children below six."
+      ],
+      "hook": "Duty no. 11 came with Right no. 21A: both from the 86th Amendment.",
+      "q": [
+        { "q": "Which Article asks the State to separate the judiciary from the executive?", "o": ["Article 44", "Article 48A", "Article 50", "Article 51"], "a": 2, "w": "Article 50. Article 44 is the Uniform Civil Code; 48A is environment; 51 is international peace." }
+      ],
+      "read": "Laxmikanth ch. 8-9"
+    },
+    {
+      "t": "Parliament: structure and procedure",
+      "idea": "Parliament is the President plus two Houses; the Lok Sabha controls money and the government, the Rajya Sabha reviews and represents states.",
+      "plain": [
+        "Under Article 79, Parliament means the President, the Rajya Sabha (Council of States) and the Lok Sabha (House of the People). The Lok Sabha is directly elected and can be dissolved. The Rajya Sabha is a permanent House: one third of its members retire every two years and each serves six years.",
+        "A Money Bill can only start in the Lok Sabha. The Speaker decides whether a bill is a Money Bill, and the Rajya Sabha can only suggest changes within 14 days. If the two Houses deadlock on an ordinary bill, the President can call a joint sitting, which the Speaker chairs."
+      ],
+      "eg": "The Lok Sabha is like the shareholders' meeting that holds the purse and can fire the management. The Rajya Sabha is the experienced advisory board: it reviews, delays and improves, but it cannot block the company's budget.",
+      "facts": [
+        "Lok Sabha maximum: 550 elected (530 from states, 20 from UTs). Current strength 543. The two nominated Anglo-Indian seats ended with the 104th Amendment (2019).",
+        "Rajya Sabha maximum: 250 (238 elected, 12 nominated by the President). Current strength 245.",
+        "The gap between two sessions cannot exceed six months (Art 85). Quorum is one tenth of the House.",
+        "Joint sitting (Art 108): only for ordinary bills. Not for Money Bills or constitutional amendments.",
+        "No-confidence motion: Lok Sabha only, needs support of 50 members.",
+        "The Vice-President is the ex-officio Chairman of the Rajya Sabha.",
+        "Zero Hour is an Indian practice; it is not mentioned in the rules of procedure."
+      ],
+      "traps": [
+        "There is no joint sitting for a constitutional amendment bill.",
+        "Prorogation is done by the President; adjournment by the presiding officer; only the Lok Sabha can be dissolved.",
+        "The Speaker's certificate that a bill is a Money Bill is final for the purposes of Parliament."
+      ],
+      "hook": "Money flows through the Lok Sabha: Article 110 starts there, Article 112 (Budget) is laid there first.",
+      "q": [
+        { "q": "A joint sitting of both Houses can be called for which bill?", "o": ["Money Bill", "Constitution Amendment Bill", "Ordinary bill rejected by the other House", "Bill to remove a judge"], "a": 2, "w": "Article 108 joint sittings apply only to ordinary bills." }
+      ],
+      "read": "Laxmikanth ch. 22"
+    },
+    {
+      "t": "President, VP, PM, Council of Ministers",
+      "idea": "The President is the formal head who acts on the advice of the Council of Ministers led by the Prime Minister.",
+      "plain": [
+        "The President is elected indirectly by the elected members of both Houses of Parliament and the elected members of state assemblies (including Delhi and Puducherry). The vote uses proportional representation by single transferable vote, in secret. The President can be removed by impeachment for 'violation of the Constitution'.",
+        "Real executive power lies with the Council of Ministers headed by the Prime Minister, which is collectively responsible to the Lok Sabha. The President must act on their advice, but can send advice back once for reconsideration."
+      ],
+      "eg": "The President is like the chairman of a family business who signs every important paper but acts on the managing director's advice. He can ask once, 'Are you sure?', and then he signs.",
+      "facts": [
+        "Nominated MPs and MLAs do not vote in the President's election. They do vote in the Vice-President's election, which is by MPs of both Houses only.",
+        "Impeachment (Art 61): either House can start; needs two thirds of the total membership of each House.",
+        "Pardoning power: President under Art 72 (including death sentences and court-martial); Governor under Art 161 (cannot pardon a death sentence).",
+        "Ordinances (Art 123): only when a House is not in session; must be approved within six weeks of Parliament reassembling.",
+        "Council of Ministers capped at 15 per cent of the Lok Sabha (91st Amendment, 2003).",
+        "42nd Amendment made ministerial advice binding; 44th let the President return it once.",
+        "Pocket veto: no time limit for assent to ordinary bills. Used by President Zail Singh in 1986 (Indian Post Office Bill)."
+      ],
+      "traps": [
+        "The Vice-President is removed by a Rajya Sabha resolution agreed to by the Lok Sabha, not by impeachment.",
+        "The President cannot use a pocket veto on a constitutional amendment bill; assent is compulsory (24th Amendment).",
+        "Collective responsibility is to the Lok Sabha only."
+      ],
+      "hook": "President: MPs + MLAs (elected only). Vice-President: MPs only (elected + nominated).",
+      "q": [
+        { "q": "Who votes in the Vice-President's election?", "o": ["Elected MPs and MLAs", "All MPs of both Houses", "Elected MPs only", "Lok Sabha members only"], "a": 1, "w": "All members of both Houses, including nominated ones. State MLAs do not vote." }
+      ],
+      "read": "Laxmikanth ch. 17-21"
+    },
+    {
+      "t": "Judiciary: SC, HCs, judicial review",
+      "idea": "One integrated court system, with the Supreme Court able to strike down any law that breaks the Constitution.",
+      "plain": [
+        "The Supreme Court has the Chief Justice and up to 33 other judges. Judges are appointed by the President, but in practice on the advice of the collegium of senior judges (Second Judges case, 1993; Third Judges case, 1998). A law creating the National Judicial Appointments Commission was struck down in 2015.",
+        "Judicial review means courts can declare a law or action void if it violates the Constitution. Since Kesavananda Bharati (1973), even constitutional amendments cannot destroy the 'basic structure'."
+      ],
+      "eg": "Judicial review is like a referee checking whether a new rule made by the league breaks the league's founding charter. If it does, the new rule doesn't count, however many votes it got.",
+      "facts": [
+        "Retirement age: Supreme Court 65, High Courts 62.",
+        "Removal: proved misbehaviour or incapacity, special majority in each House (Judges Inquiry Act, 1968). No Supreme Court judge has been removed so far.",
+        "Original jurisdiction (Art 131): disputes between the Centre and states, or between states.",
+        "Advisory jurisdiction (Art 143): the President can ask for the court's opinion; it is not binding.",
+        "Court of record (Art 129) and power to punish for contempt. Review of its own judgments (Art 137).",
+        "Two or more states can share one High Court (Art 231). Gauhati High Court covers Assam, Nagaland, Mizoram and Arunachal Pradesh.",
+        "Public interest litigation grew after S. P. Gupta (1981) relaxed who may file a case."
+      ],
+      "traps": [
+        "Advisory opinions under Article 143 do not bind the President.",
+        "District judges are appointed by the Governor in consultation with the High Court.",
+        "The basic structure doctrine is court-made; the phrase is not in the Constitution."
+      ],
+      "hook": "131 Centre-state fights, 143 advice, 32 rights, 136 special leave.",
+      "q": [
+        { "q": "Which case laid down the basic structure doctrine?", "o": ["Golaknath (1967)", "Kesavananda Bharati (1973)", "Minerva Mills (1980)", "S. R. Bommai (1994)"], "a": 1, "w": "Kesavananda Bharati, 1973. Minerva Mills later applied it." }
+      ],
+      "read": "Laxmikanth ch. 26-27"
+    },
+    {
+      "t": "Federalism, Centre-State relations",
+      "idea": "Power is split between the Union and states by three lists, with a tilt towards the Centre.",
+      "plain": [
+        "The Seventh Schedule has three lists: the Union List (defence, foreign affairs, currency), the State List (police, public health, agriculture) and the Concurrent List (education, forests, criminal law). If a Union and a state law clash on a concurrent subject, the Union law usually wins (Art 254). Leftover or 'residuary' subjects belong to the Union (Art 248), an idea taken from Canada.",
+        "Article 1 calls India a 'Union of States'. It can redraw state boundaries by a simple law, and it has strong emergency powers, so scholars call it quasi-federal. Money is shared through the Finance Commission (Art 280) and, since 2016, the GST Council (Art 279A)."
+      ],
+      "eg": "It works like a franchise. Head office writes the core rulebook and keeps any power it didn't hand out. Each franchise runs its own area day to day. Some things both can decide, but if they clash, head office's rule wins.",
+      "facts": [
+        "42nd Amendment moved five subjects from the State to the Concurrent List: education, forests, weights and measures, protection of wild animals and birds, administration of justice.",
+        "Article 249: if the Rajya Sabha passes a resolution by two thirds of members present and voting, Parliament can legislate on a state subject in the national interest for one year.",
+        "Article 356 (President's Rule): S. R. Bommai (1994) said majority must be tested on the floor of the House, and the order can be reviewed by courts.",
+        "Inter-State Council: Article 263, set up in 1990 on the Sarkaria Commission's advice.",
+        "Zonal Councils: five, created by the States Reorganisation Act, 1956 (statutory, not constitutional).",
+        "Commissions on Centre-state relations: Sarkaria (1983), Punchhi (2007)."
+      ],
+      "traps": [
+        "Residuary powers lie with the Union (as in Canada), not with states (as in the USA).",
+        "Zonal Councils are statutory; the Inter-State Council is constitutional (Art 263).",
+        "GST Council is chaired by the Union Finance Minister."
+      ],
+      "hook": "India: an indestructible union of destructible states.",
+      "q": [
+        { "q": "Residuary powers of legislation in India lie with", "o": ["States", "Parliament", "Both, concurrently", "The President"], "a": 1, "w": "Article 248 gives residuary powers to Parliament." }
+      ],
+      "read": "Laxmikanth ch. 14-15"
+    },
+    {
+      "t": "Emergency provisions, amendment procedure",
+      "idea": "Three kinds of emergency let the Centre take over; Article 368 sets how the Constitution itself is changed.",
+      "plain": [
+        "A national emergency (Art 352) can be declared for war, external aggression or armed rebellion. President's Rule (Art 356) applies when a state government cannot run as per the Constitution. A financial emergency (Art 360) is for threats to India's financial stability and has never been used.",
+        "Most amendments need a special majority in each House: a majority of total membership and two thirds of members present and voting. Amendments touching federal features, such as the President's election or the Seventh Schedule, also need ratification by half of the state legislatures."
+      ],
+      "eg": "An emergency is like a building switching to fire mode: one control room takes charge and some everyday freedoms pause. The alarm must be confirmed quickly by Parliament and checked again at fixed intervals, or it switches off.",
+      "facts": [
+        "National emergency: approval by both Houses within one month by special majority; lasts six months at a time.",
+        "Declared three times: 1962 (China), 1971 (Pakistan), 1975 (internal disturbance).",
+        "44th Amendment replaced 'internal disturbance' with 'armed rebellion' and required the Cabinet's written advice.",
+        "Article 358 suspends Article 19 automatically only in an emergency due to war or external aggression. Article 359 lets the President suspend other rights, except Articles 20 and 21.",
+        "President's Rule: approval within two months by simple majority; maximum three years.",
+        "Amendment bills: no joint sitting; the President must give assent (24th Amendment). Procedure borrowed from South Africa."
+      ],
+      "traps": [
+        "Financial emergency has never been declared.",
+        "Creating a new state (Art 2, 3) needs only a simple majority, so it is not an amendment under Article 368.",
+        "During an emergency on grounds of armed rebellion, Article 19 is not suspended automatically."
+      ],
+      "hook": "352 nation, 356 state, 360 money.",
+      "q": [
+        { "q": "Which rights cannot be suspended during a national emergency?", "o": ["Articles 14 and 19", "Articles 19 and 21", "Articles 20 and 21", "Articles 21 and 32"], "a": 2, "w": "Articles 20 and 21 stay in force (44th Amendment)." }
+      ],
+      "read": "Laxmikanth ch. 10, 16"
+    },
+    {
+      "t": "Panchayats and municipalities (73rd/74th)",
+      "idea": "The 73rd and 74th Amendments (1992) made village and town governments a constitutional third tier.",
+      "plain": [
+        "The 73rd Amendment added Part IX (Articles 243 to 243O) and the Eleventh Schedule with 29 subjects for panchayats. It came into force on 24 April 1993, now marked as National Panchayati Raj Day. It set up a three-tier system: village, intermediate (block) and district.",
+        "The 74th Amendment did the same for towns and cities: Part IXA (Articles 243P to 243ZG) and the Twelfth Schedule with 18 subjects. Both require elections every five years, reserved seats and a State Election Commission and State Finance Commission."
+      ],
+      "eg": "It is like a housing society's general body (the Gram Sabha) electing a managing committee (the panchayat) to fix the water tank and street lights, instead of waiting for the city council to notice.",
+      "facts": [
+        "States with population under 20 lakh may skip the intermediate tier.",
+        "Seats reserved for SCs and STs in proportion to population; at least one third for women (many states give 50 per cent). OBC reservation is left to the states.",
+        "Fresh elections within six months if a panchayat is dissolved early.",
+        "State Election Commission (243K) and State Finance Commission every five years (243I).",
+        "Balwant Rai Mehta Committee (1957) proposed three tiers; Rajasthan's Nagaur district started first, on 2 Oct 1959. Ashok Mehta Committee (1977) proposed two tiers.",
+        "PESA Act, 1996 extends panchayats to Fifth Schedule (tribal) areas, with strong Gram Sabha powers.",
+        "District Planning Committee (243ZD) and Metropolitan Planning Committee (243ZE)."
+      ],
+      "traps": [
+        "Eleventh Schedule has 29 subjects; Twelfth has 18.",
+        "PESA is an ordinary Act of Parliament, not a constitutional amendment.",
+        "Part IX does not apply to Nagaland, Meghalaya, Mizoram and certain hill areas."
+      ],
+      "hook": "73 = village (rural, 29), 74 = town (urban, 18).",
+      "q": [
+        { "q": "How many subjects are in the Eleventh Schedule?", "o": ["18", "22", "29", "47"], "a": 2, "w": "29 for panchayats; 18 in the Twelfth Schedule for municipalities." }
+      ],
+      "read": "Laxmikanth ch. 38-39"
+    },
+    {
+      "t": "Constitutional bodies: EC, CAG, UPSC, Finance Commission",
+      "idea": "Bodies written into the Constitution, with protected tenure so they can check the government.",
+      "plain": [
+        "The Election Commission (Art 324) runs elections to Parliament, state assemblies and the offices of President and Vice-President. It has been a three-member body since 1993. The Chief Election Commissioner can be removed only like a Supreme Court judge.",
+        "The Comptroller and Auditor General (Art 148) audits the accounts of the Union and states and reports to the President or Governor, who lays the report before the legislature. The Finance Commission (Art 280) recommends how tax money is shared between the Centre and states, every five years. The UPSC (Art 315) recruits for central services."
+      ],
+      "eg": "The CAG is like the external auditor of a company: it checks how management spent the shareholders' money and reports to the board, which is Parliament.",
+      "facts": [
+        "Election Commissioners other than the CEC can be removed only on the CEC's recommendation.",
+        "A 2023 law set the selection panel for election commissioners: Prime Minister, Leader of Opposition and a Union Cabinet minister.",
+        "CAG: term of six years or until age 65; the Public Accounts Committee examines CAG reports.",
+        "Finance Commission: chairman plus four members; its advice is not binding. The 16th Finance Commission covers 2026-31.",
+        "UPSC members: six years or age 65; removed by the President after a Supreme Court inquiry for misbehaviour.",
+        "Other constitutional bodies: National Commission for SCs (338), for STs (338A), for Backward Classes (338B, since 2018), GST Council (279A), Attorney General (76)."
+      ],
+      "traps": [
+        "NITI Aayog is not a constitutional body.",
+        "The National Commission for Backward Classes became constitutional only in 2018 (102nd Amendment).",
+        "Finance Commission recommendations are advisory."
+      ],
+      "hook": "324 votes, 148 audits, 280 shares, 315 hires.",
+      "q": [
+        { "q": "Which of these is a constitutional body?", "o": ["NITI Aayog", "National Human Rights Commission", "Finance Commission", "Central Vigilance Commission"], "a": 2, "w": "Finance Commission is under Article 280. The others are created by an Act or an executive order." }
+      ],
+      "read": "Laxmikanth ch. 42-47"
+    },
+    {
+      "t": "Statutory and non-constitutional bodies",
+      "idea": "Statutory bodies come from an Act of Parliament; executive bodies come from a government order.",
+      "plain": [
+        "A statutory body is created by a law passed by Parliament, so its powers come from that law. Examples are the National Human Rights Commission, the Lokpal and the National Green Tribunal. An executive (non-statutory) body is set up by a cabinet resolution and can be changed by another resolution. NITI Aayog is an example.",
+        "UPSC questions often test this classification, plus who chairs the body and whether its advice is binding."
+      ],
+      "eg": "Constitutional bodies are built into the foundation of the house. Statutory bodies are rooms Parliament added later by law. Executive bodies are furniture the government can move with an order.",
+      "facts": [
+        "NITI Aayog: executive resolution, 1 January 2015; replaced the Planning Commission (also executive, 1950). Prime Minister chairs it.",
+        "NHRC: Protection of Human Rights Act, 1993; chaired by a former Chief Justice of India or Supreme Court judge; its advice is not binding.",
+        "Central Vigilance Commission: statutory since 2003; first set up in 1964 on the Santhanam Committee's advice.",
+        "CBI: set up by a 1963 resolution; draws powers from the Delhi Special Police Establishment Act, 1946. It is not a statutory body.",
+        "Lokpal: Lokpal and Lokayuktas Act, 2013; chairperson plus up to eight members, half of them judicial.",
+        "National Green Tribunal: 2010 Act. Central Information Commission: RTI Act, 2005. NDMA: Disaster Management Act, 2005, chaired by the Prime Minister."
+      ],
+      "traps": [
+        "Neither NITI Aayog nor the CBI is statutory.",
+        "NHRC recommendations are advisory, not binding.",
+        "Lokpal selection panel: Prime Minister, Lok Sabha Speaker, Leader of Opposition, Chief Justice or a nominated judge, and an eminent jurist."
+      ],
+      "hook": "Act = statutory, resolution = executive, Article = constitutional.",
+      "q": [
+        { "q": "Which body is created by an executive resolution, not by an Act?", "o": ["National Green Tribunal", "Lokpal", "NITI Aayog", "Central Information Commission"], "a": 2, "w": "NITI Aayog came from a cabinet resolution in 2015." }
+      ],
+      "read": "Laxmikanth ch. 48-55"
+    }
+  ]
+}

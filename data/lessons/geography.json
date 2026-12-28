@@ -1,0 +1,303 @@
+{
+  "subject": "geography",
+  "lessons": [
+    {
+      "t": "Earth interior, rocks",
+      "idea": "Earth has three layers, crust, mantle and core, and we know them mainly from how earthquake waves travel.",
+      "plain": [
+        "The crust is the thin outer skin: thin under oceans (about 5 km) and thicker under continents (about 30-35 km on average). Below it is the mantle, down to about 2,900 km. Its upper weak layer, the asthenosphere, is where magma comes from. The core is mostly iron and nickel: the outer core is liquid, the inner core solid.",
+        "Rocks come in three families. Igneous rocks form from cooled magma, sedimentary rocks from layers of deposited material, and metamorphic rocks from heat and pressure changing older rocks. Over time one becomes another in the rock cycle."
+      ],
+      "eg": "Earth is like a boiled egg: the shell is the crust, the white the mantle, the yolk the core. Earthquake waves act like a doctor's ultrasound, revealing what's inside without cutting it open.",
+      "facts": [
+        "P waves pass through solids and liquids; S waves pass only through solids. S waves don't cross the outer core, which shows it is liquid.",
+        "Boundaries: Mohorovicic (crust-mantle), Gutenberg (mantle-core), Lehmann (outer-inner core).",
+        "Igneous: granite (cooled slowly underground), basalt (cooled fast at the surface). The Deccan Traps are basalt.",
+        "Sedimentary rocks such as sandstone, shale and limestone hold fossils; coal is sedimentary.",
+        "Metamorphic pairs: limestone to marble, shale to slate, sandstone to quartzite, granite to gneiss."
+      ],
+      "traps": [
+        "S waves cannot travel through liquid.",
+        "Marble comes from limestone, not granite.",
+        "Fossils are found in sedimentary rocks, not igneous ones."
+      ],
+      "hook": "P = primary and pushy (goes through anything). S = secondary and solid-only.",
+      "q": [
+        { "q": "Marble is formed by metamorphism of", "o": ["Granite", "Sandstone", "Limestone", "Shale"], "a": 2, "w": "Limestone becomes marble; shale becomes slate." }
+      ],
+      "read": "NCERT XI Fundamentals of Physical Geography ch. 3, 5"
+    },
+    {
+      "t": "Geomorphology: landforms",
+      "idea": "Forces inside the Earth build landforms up; wind, water and ice wear them down.",
+      "plain": [
+        "Endogenic forces come from inside: moving plates, folding, faulting, volcanoes and earthquakes. Exogenic forces work on the surface: weathering and erosion by rivers, glaciers, wind and waves.",
+        "Plates meet in three ways. At divergent boundaries they move apart (mid-ocean ridges, the East African Rift). At convergent boundaries they collide, making fold mountains or ocean trenches. At transform boundaries they slide past each other (San Andreas Fault)."
+      ],
+      "eg": "Think of a sandcastle on a beach: your hands push it up (forces from inside), while wind and waves slowly shape and flatten it (forces on the surface). Every landform is the result of that tug of war.",
+      "facts": [
+        "The Himalayas formed when the Indian plate hit the Eurasian plate: a continent-continent collision, so no volcanoes.",
+        "Ocean-continent collision gives volcanic mountains like the Andes; ocean-ocean gives island arcs and deep trenches like the Mariana Trench.",
+        "Rivers make V-shaped valleys, gorges, waterfalls, meanders, oxbow lakes, floodplains and deltas.",
+        "Glaciers make U-shaped valleys, cirques and moraines. Wind makes mushroom rocks, barchan dunes and loess.",
+        "Limestone (karst) areas have sinkholes and caves. Stalactites hang from the ceiling; stalagmites rise from the ground.",
+        "Mountain types: fold (Himalayas, Alps), block (Black Forest, Vosges), residual (Aravallis), volcanic (Mount Fuji)."
+      ],
+      "traps": [
+        "No active volcanoes in the Himalayas.",
+        "Stalactite = ceiling (c), stalagmite = ground (g).",
+        "The Aravallis are residual mountains, among the oldest in the world."
+      ],
+      "hook": "Tites hold tight to the ceiling; mites might grow up.",
+      "q": [
+        { "q": "The Andes are an example of mountains formed by", "o": ["Continent-continent collision", "Ocean-continent collision", "Plates moving apart", "Transform faulting"], "a": 1, "w": "The Nazca oceanic plate dives under South America." }
+      ],
+      "read": "NCERT XI Fundamentals of Physical Geography ch. 4, 6, 7"
+    },
+    {
+      "t": "Climatology: atmosphere, winds",
+      "idea": "Uneven heating creates pressure belts; air moves from high to low pressure, bent by the Earth's spin.",
+      "plain": [
+        "The atmosphere has layers. Almost all weather happens in the lowest one, the troposphere, where temperature falls with height. Above it, the stratosphere holds the ozone layer and gets warmer with height. Then come the mesosphere (coldest, where meteors burn), the thermosphere (radio waves bounce off its ionosphere) and the exosphere.",
+        "The Earth has belts of low and high pressure. Winds blow from high to low pressure, but the Coriolis effect bends them to the right in the northern hemisphere and to the left in the southern. That gives the trade winds, the westerlies and the polar easterlies."
+      ],
+      "eg": "Picture the atmosphere as a building where all the weather happens on the ground floor (troposphere). The first floor (stratosphere) has a sunscreen (ozone) and gets warmer the higher you go.",
+      "facts": [
+        "Air: nitrogen about 78%, oxygen about 21%, argon 0.93%, carbon dioxide about 0.04%.",
+        "Troposphere height: about 8 km at the poles and 18 km at the equator.",
+        "Pressure belts: equatorial low (doldrums), subtropical highs near 30° (horse latitudes, most hot deserts), subpolar lows near 60°, polar highs.",
+        "The Coriolis effect is zero at the equator, so tropical cyclones don't form within about 5° of it.",
+        "Tropical cyclones need warm sea water of about 27°C. They are hurricanes in the Atlantic, typhoons in the western Pacific.",
+        "Local winds: Loo (hot, north India), Chinook (Rockies, 'snow eater'), Foehn (Alps), Sirocco (Sahara to Italy), Harmattan (West Africa, the 'doctor'), Mistral (cold, France)."
+      ],
+      "traps": [
+        "Temperature rises with height in the stratosphere.",
+        "Ozone is mostly in the stratosphere, not the troposphere.",
+        "Harmattan is dry and dusty, yet called the 'doctor' because it brings relief from humid heat."
+      ],
+      "hook": "Layers up: T-S-M-T-E, 'The Sky Makes Thunder Easily'.",
+      "q": [
+        { "q": "Why do cyclones rarely form near the equator?", "o": ["Sea is too cold", "Coriolis force is almost zero", "Too much rain", "No trade winds"], "a": 1, "w": "Without the Coriolis force, air doesn't spin into a cyclone." }
+      ],
+      "read": "NCERT XI Fundamentals of Physical Geography ch. 8-10"
+    },
+    {
+      "t": "Oceanography",
+      "idea": "Ocean currents move heat around the planet and shape climate, fishing and deserts.",
+      "plain": [
+        "Warm currents flow from the equator towards the poles; cold currents flow back towards the equator. Cold currents along the west coasts of continents in the tropics help create deserts such as the Atacama and the Namib, because cold sea air holds little moisture.",
+        "Where warm and cold currents meet, plankton thrive and so do fish. Tides come mainly from the Moon's pull: high spring tides at new and full moon, weaker neap tides at the quarter moons."
+      ],
+      "eg": "Ocean currents are like a central heating system: warm water pipes carry heat from the equator to cold places like western Europe, and cold return pipes bring water back.",
+      "facts": [
+        "Warm: Gulf Stream, North Atlantic Drift (keeps Norway's ports ice-free), Kuroshio, Brazil. Cold: Labrador, Canary, Humboldt (Peru), Benguela, California, Oyashio.",
+        "Fishing grounds: Grand Banks (Gulf Stream meets Labrador), off Japan (Kuroshio meets Oyashio).",
+        "Average salinity is about 35 parts per thousand. Red Sea is among the saltiest seas; the Baltic is among the least salty.",
+        "Deepest point: Challenger Deep in the Mariana Trench, about 11 km.",
+        "El Niño (warm eastern Pacific) often weakens India's monsoon; La Niña is the opposite.",
+        "A positive Indian Ocean Dipole (warmer western Indian Ocean) tends to help India's monsoon.",
+        "Corals need warm, clear, shallow, salty water; stress makes them bleach."
+      ],
+      "traps": [
+        "Spring tides have nothing to do with the spring season.",
+        "The Humboldt current is cold.",
+        "A positive IOD is good for the Indian monsoon, the opposite of El Niño."
+      ],
+      "hook": "West coast + tropics + cold current = desert (Atacama, Namib, Sahara's Canary coast).",
+      "q": [
+        { "q": "The Atacama desert lies next to which cold current?", "o": ["Benguela", "Humboldt", "Canary", "California"], "a": 1, "w": "Humboldt (Peru) current off Chile." }
+      ],
+      "read": "NCERT XI Fundamentals of Physical Geography ch. 13-14"
+    },
+    {
+      "t": "World physical and resource geography",
+      "idea": "Know the world's chokepoints, grasslands and where key resources lie; UPSC loves locations.",
+      "plain": [
+        "Many questions ask which water body links two seas or which countries border a strait. Learn chokepoints together with the countries on each side.",
+        "Resource questions ask where things are found and why: oil in sedimentary basins, minerals in old rocks, and grasslands in the interior of continents."
+      ],
+      "eg": "Chokepoints are like the narrow doorways of a crowded house: if one is blocked, everyone in the house is stuck. That's why a crisis at the Strait of Hormuz raises petrol prices in India.",
+      "facts": [
+        "Malacca Strait: Indian Ocean to the Pacific, between Malaysia and Indonesia (Sumatra).",
+        "Strait of Hormuz: Persian Gulf to the Gulf of Oman, between Iran and Oman.",
+        "Bab-el-Mandeb: Red Sea to the Gulf of Aden, between Yemen and Djibouti/Eritrea.",
+        "Suez Canal links the Mediterranean and the Red Sea; Panama Canal links the Atlantic and the Pacific.",
+        "Temperate grasslands: Prairies (North America), Pampas (Argentina), Steppes (Eurasia), Veld (South Africa), Downs (Australia). Tropical: Savanna.",
+        "Largest proven oil reserves: Venezuela. Lithium triangle: Chile, Argentina, Bolivia. Cobalt: DR Congo. Rare earths: China dominates."
+      ],
+      "traps": [
+        "Hormuz links the Persian Gulf to the Gulf of Oman, not to the Red Sea.",
+        "Antarctica is the largest desert overall; the Sahara is the largest hot desert.",
+        "The Veld is in South Africa; the Downs are in Australia."
+      ],
+      "hook": "Grasslands, west to east: Prairies, Pampas, Veld, Steppes, Downs.",
+      "q": [
+        { "q": "Bab-el-Mandeb connects", "o": ["Persian Gulf and Gulf of Oman", "Red Sea and Gulf of Aden", "Black Sea and Mediterranean", "Mediterranean and Atlantic"], "a": 1, "w": "Between Yemen and Djibouti." }
+      ],
+      "read": "Atlas (Oxford/Orient BlackSwan); GC Leong selective"
+    },
+    {
+      "t": "Indian physiography",
+      "idea": "India has six physical divisions: Himalayas, northern plains, peninsular plateau, desert, coastal plains and islands.",
+      "plain": [
+        "The Himalayas run in three parallel ranges: the Greater Himalaya (Himadri), the Lesser Himalaya (Himachal) and the Shiwaliks. The northern plains were built by silt from the Indus, Ganga and Brahmaputra. The peninsular plateau is the oldest part of India, a piece of the ancient Gondwana land.",
+        "The western coastal plain is narrow; the eastern one is wide, with big deltas. The Andaman and Nicobar Islands are the tops of underwater mountains; Lakshadweep is made of coral."
+      ],
+      "eg": "Picture India as a house: the Himalayas are the high northern wall, the plains are a ground floor filled with river silt, and the peninsula is the very old stone plinth the house stands on.",
+      "facts": [
+        "Tropic of Cancer passes through 8 states: Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura, Mizoram.",
+        "Indian Standard Time meridian: 82°30' E.",
+        "Plains: bhabar (pebbles at the foothills), terai (marshy), bhangar (older alluvium), khadar (new alluvium).",
+        "Duns are valleys between the Lesser Himalaya and the Shiwaliks, such as Dehradun.",
+        "Highest peak in India: Kangchenjunga. Highest in the peninsula: Anamudi (Kerala).",
+        "Barren Island (Andaman) is India's only active volcano.",
+        "Western Ghats are continuous and higher; Eastern Ghats are broken by rivers."
+      ],
+      "traps": [
+        "The Tropic of Cancer does not pass through Odisha or Bihar.",
+        "Anamudi, not Doddabetta, is the highest peak of south India.",
+        "Lakshadweep islands are coral, not volcanic."
+      ],
+      "hook": "Tropic of Cancer states, west to east: 'Good Rice Makes Children Jump With Tasty Mangoes'.",
+      "q": [
+        { "q": "The highest peak in peninsular India is", "o": ["Doddabetta", "Anamudi", "Mahendragiri", "Guru Shikhar"], "a": 1, "w": "Anamudi in the Anaimalai hills, Kerala." }
+      ],
+      "read": "NCERT XI India: Physical Environment ch. 2"
+    },
+    {
+      "t": "Indian drainage",
+      "idea": "Himalayan rivers are perennial and young; peninsular rivers are rain-fed, older and mostly seasonal.",
+      "plain": [
+        "Himalayan rivers get water from both melting snow and rain, so they flow all year. Some, like the Indus, Sutlej and Brahmaputra, are older than the mountains and cut deep gorges through them as the land rose.",
+        "Most peninsular rivers flow east into the Bay of Bengal and form deltas: the Mahanadi, Godavari, Krishna and Kaveri. The Narmada and Tapi flow west through rift valleys into the Arabian Sea and form estuaries, not deltas."
+      ],
+      "eg": "Himalayan rivers are like taps connected to both a water tank (glaciers) and the rain. Peninsular rivers are like rain barrels: full in the monsoon, low in summer.",
+      "facts": [
+        "Ganga begins as the Bhagirathi (Gaumukh) and the Alaknanda; they meet at Devprayag. The Yamuna joins at Prayagraj.",
+        "Kosi is called the 'sorrow of Bihar' for its floods and changing course.",
+        "Brahmaputra: Tsangpo in Tibet, Dihang in Arunachal. Majuli is a large river island in it.",
+        "Godavari is the largest peninsular river ('Dakshin Ganga').",
+        "Indus Waters Treaty (1960): eastern rivers (Ravi, Beas, Sutlej) to India, western rivers (Indus, Jhelum, Chenab) mainly to Pakistan. India put the treaty in abeyance in April 2025.",
+        "Lakes: Wular (largest freshwater), Chilika (largest brackish lagoon, Odisha), Loktak (floating phumdis, Keibul Lamjao National Park)."
+      ],
+      "traps": [
+        "Narmada and Tapi make estuaries, not deltas.",
+        "The Kaveri gets rain from both the southwest and the northeast monsoon.",
+        "The Son is a right-bank tributary of the Ganga; the Kosi, Gandak and Ghaghara are left-bank."
+      ],
+      "hook": "West-flowing twins: Narmada and Tapi, both in rift valleys.",
+      "q": [
+        { "q": "Which river forms an estuary instead of a delta?", "o": ["Godavari", "Krishna", "Narmada", "Mahanadi"], "a": 2, "w": "Narmada flows through a rift valley into the Arabian Sea." }
+      ],
+      "read": "NCERT XI India: Physical Environment ch. 3"
+    },
+    {
+      "t": "Indian climate and monsoon",
+      "idea": "In summer the land heats faster than the sea, pulling in moist ocean winds: that is the monsoon.",
+      "plain": [
+        "India has four seasons: cold (December-February), hot (March-May), southwest monsoon (June-September) and retreating monsoon (October-November). The southwest monsoon reaches Kerala around 1 June and splits into an Arabian Sea branch and a Bay of Bengal branch.",
+        "Behind it are the land heating up, the low-pressure belt (ITCZ) moving north over the Ganga plains, the heating of the Tibetan plateau and shifts in the jet streams. El Niño and the Indian Ocean Dipole make some years wetter or drier."
+      ],
+      "eg": "The monsoon is like a giant sea breeze. On a hot beach day, the sand heats fast and cool air blows in from the sea. In summer, the whole subcontinent does this on a huge scale for months.",
+      "facts": [
+        "Western disturbances from the Mediterranean bring winter rain to northwest India, good for wheat.",
+        "Pre-monsoon storms: mango showers (Kerala, Karnataka), Kalbaisakhi or Nor'westers (Bengal, Assam). Loo: hot dry wind in the north.",
+        "Tamil Nadu coast gets most of its rain in October-December from the northeast monsoon.",
+        "Mawsynram and Cherrapunji (Meghalaya) get the most rain.",
+        "Western Ghats get heavy rain on the windward side; the interior Deccan is in their rain shadow.",
+        "A 'break' in the monsoon is a dry spell of a week or more in the middle of the season."
+      ],
+      "traps": [
+        "Tamil Nadu is dry during most of the southwest monsoon.",
+        "Western disturbances come from the west (Mediterranean), not from the Bay of Bengal.",
+        "Kalbaisakhi happens in Bengal and Assam, before the monsoon."
+      ],
+      "hook": "June to Kerala, October to Tamil Nadu.",
+      "q": [
+        { "q": "Which region gets most of its annual rain in October-December?", "o": ["Konkan coast", "Tamil Nadu coast", "Punjab", "Assam"], "a": 1, "w": "The northeast (retreating) monsoon rains on Tamil Nadu." }
+      ],
+      "read": "NCERT XI India: Physical Environment ch. 4"
+    },
+    {
+      "t": "Soils and natural vegetation",
+      "idea": "Soil depends on the parent rock and climate; vegetation depends mostly on rainfall.",
+      "plain": [
+        "Alluvial soil covers the largest area, mainly the northern plains, and is fertile. Black soil (regur) formed from Deccan lava holds moisture well and suits cotton. Red soil gets its colour from iron. Laterite soil forms where heavy rain washes away nutrients, leaving iron and aluminium.",
+        "Forests follow rainfall: tropical evergreen forests where rain is over 200 cm, deciduous (monsoon) forests where it is moderate, and thorn forests in dry areas. Mangroves grow in salty tidal water."
+      ],
+      "eg": "Soil is like a cake: the parent rock is the flour, and the climate is the oven. Same flour, different oven, different cake. Lava rock baked in the Deccan's climate gives black soil.",
+      "facts": [
+        "Alluvial soil is rich in potash but poor in nitrogen and phosphorus. Khadar is new alluvium, bhangar old.",
+        "Black soil: rich in lime, iron, magnesium; poor in nitrogen and phosphorus; cracks when dry ('self-ploughing').",
+        "Laterite soil suits cashew, tea and coffee; found in Kerala, Karnataka hills and the Northeast.",
+        "Tropical deciduous forests are the most widespread in India (teak, sal).",
+        "Tropical evergreen: Western Ghats, Northeast, Andaman (ebony, mahogany, rosewood). Thorn forests: under 70 cm rain (acacia, babul).",
+        "Sundarbans is the largest mangrove forest; named after the sundari tree."
+      ],
+      "traps": [
+        "Black soil is poor in nitrogen and phosphorus despite being fertile for cotton.",
+        "Laterite comes from leaching in heavy rain and heat.",
+        "Deciduous, not evergreen, is the most widespread forest type in India."
+      ],
+      "hook": "Black for cotton, laterite for cashew, alluvial for wheat and rice.",
+      "q": [
+        { "q": "Laterite soils form mainly through", "o": ["Volcanic activity", "Leaching under heavy rain and heat", "Deposits of rivers", "Wind-blown sand"], "a": 1, "w": "Rain washes away silica and nutrients, leaving iron and aluminium." }
+      ],
+      "read": "NCERT XI India: Physical Environment ch. 5-6"
+    },
+    {
+      "t": "Agriculture and minerals of India",
+      "idea": "Crops follow soil and rain; minerals cluster in the old rocks of the peninsula, especially the Chota Nagpur plateau.",
+      "plain": [
+        "Rice needs heat and heavy rain; wheat grows in the cool winter of the north. Cotton likes black soil, jute the wet delta of Bengal, tea the hill slopes of Assam and coffee the hills of Karnataka.",
+        "Most of India's coal is Gondwana coal from the Damodar valley and nearby. Iron ore, bauxite and manganese are mined mostly in Odisha, Jharkhand, Chhattisgarh and Karnataka."
+      ],
+      "eg": "The Chota Nagpur plateau is India's mineral cupboard: coal, iron ore, mica and bauxite sit close together, which is why steel plants such as Jamshedpur and Bokaro grew there.",
+      "facts": [
+        "Leading states: wheat (Uttar Pradesh; Punjab has the highest yield), sugarcane (UP), cotton (Gujarat, Maharashtra), jute (West Bengal), tea (Assam), coffee (Karnataka), rubber (Kerala).",
+        "India is the largest producer and consumer of pulses. The UN marked 2023 as the International Year of Millets on India's proposal.",
+        "Gondwana coal fields: Jharia, Raniganj, Bokaro. Lignite: Neyveli (Tamil Nadu).",
+        "Iron ore: Odisha, Chhattisgarh (Bailadila), Jharkhand, Karnataka. Bauxite: Odisha (Panchpatmali).",
+        "Copper: Khetri (Rajasthan), Malanjkhand (MP). Gold: Hutti (Karnataka); Kolar mines closed in 2001.",
+        "Oil: Mumbai High (offshore), Digboi (Assam, oldest refinery, 1901), Ankleshwar (Gujarat), Barmer (Rajasthan)."
+      ],
+      "traps": [
+        "Neyveli has lignite, not high-grade coal.",
+        "Digboi, not Mumbai, has India's oldest refinery.",
+        "Punjab has the highest wheat yield, but UP produces the most wheat."
+      ],
+      "hook": "Coal + iron + river = steel city (Jamshedpur on the Subarnarekha).",
+      "q": [
+        { "q": "India's oldest working oil refinery is at", "o": ["Mumbai", "Digboi", "Koyali", "Barauni"], "a": 1, "w": "Digboi, Assam, 1901." }
+      ],
+      "read": "NCERT XII India: People and Economy ch. 5, 7"
+    },
+    {
+      "t": "Map work: places in news",
+      "idea": "Learn each place in the news with its neighbours, so you can answer 'which of these borders X' questions.",
+      "plain": [
+        "UPSC often asks which countries border a sea or country in the news, which rivers pass through a state, or which national park is in which state. Rote lists fade; a mental map with neighbours lasts.",
+        "Each week, take the places in the news, find them on an atlas and note two or three neighbours for each. Revise by drawing a rough sketch from memory."
+      ],
+      "eg": "Save places the way you save contacts on your phone: with a note of who they're connected to. 'Mizoram: next to both Myanmar and Bangladesh' is easier to recall than a bare name.",
+      "facts": [
+        "India's longest land border is with Bangladesh (about 4,096 km), then China, then Pakistan.",
+        "States bordering Nepal: Uttarakhand, Uttar Pradesh, Bihar, West Bengal, Sikkim.",
+        "States bordering Bangladesh: West Bengal, Assam, Meghalaya, Tripura, Mizoram.",
+        "States bordering Myanmar: Arunachal Pradesh, Nagaland, Manipur, Mizoram.",
+        "Bordering China: Ladakh, Himachal Pradesh, Uttarakhand, Sikkim, Arunachal Pradesh.",
+        "Bhutan borders Sikkim, West Bengal, Assam and Arunachal Pradesh."
+      ],
+      "traps": [
+        "Mizoram borders both Myanmar and Bangladesh; Tripura borders only Bangladesh.",
+        "Sikkim borders Nepal, China (Tibet) and Bhutan.",
+        "Uttar Pradesh borders Nepal but not China."
+      ],
+      "hook": "Myanmar's four: 'All Neighbours Must Meet' (Arunachal, Nagaland, Manipur, Mizoram).",
+      "q": [
+        { "q": "Which state borders both Bangladesh and Myanmar?", "o": ["Tripura", "Manipur", "Mizoram", "Meghalaya"], "a": 2, "w": "Mizoram touches both." }
+      ],
+      "read": "Atlas plus weekly news list"
+    }
+  ]
+}
