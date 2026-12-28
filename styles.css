@@ -358,8 +358,8 @@ form.inline input { width: 9em; }
 .wrapchips { flex-wrap: wrap; gap: var(--s1); }
 .wrapchips .chip small { opacity: .7; margin-left: 2px; }
 .lrow { grid-template-columns: 1fr auto; }
-.lesson h2 { margin-top: var(--s1); }
-.lesson .idea { font-size: var(--t-lg); line-height: 1.45; font-weight: 600; margin: var(--s2) 0; }
+.lesson h2 { margin-top: var(--s1); font-size: var(--t-2xl); line-height: 1.15; }
+.lesson .idea { font-size: var(--t-lg); line-height: 1.45; font-weight: 500; color: var(--ink-2); margin: var(--s2) 0 var(--s3); }
 .lesson p { line-height: 1.6; }
 .lesson .eg { padding: var(--s2) var(--s3); margin: var(--s3) 0; border-radius: var(--r2, 16px); }
 .lesson .eg p { margin: var(--s1) 0 0; }
