@@ -1,9 +1,9 @@
 // Offline shell. Bump VERSION on every release so phones pick up the new files.
-const VERSION = 'upsc-2026-12-29d';
+const VERSION = 'upsc-2026-12-29e';
 const SHELL = ['./', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/app.js', 'js/store.js', 'js/plan.js', 'js/elo.js', 'js/questions.js',
   'data/questions.json', 'data/analysis.json', 'data/syllabus.json', 'config.js',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+  'icons/navy-192.png', 'icons/navy-512.png', 'icons/navy-apple-touch.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));

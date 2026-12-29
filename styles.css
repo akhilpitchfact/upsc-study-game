@@ -20,24 +20,24 @@
   --font: "Inter", "SF Pro Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-num: "SF Pro Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --bg: #07090d;
-  --ink: #f2f4f7;
-  --ink-2: rgba(242, 244, 247, 0.72);
-  --ink-3: rgba(242, 244, 247, 0.48);
+  --bg: #050d1a;
+  --ink: #eef4fb;
+  --ink-2: rgba(238, 244, 251, 0.74);
+  --ink-3: rgba(238, 244, 251, 0.5);
   --line: rgba(255, 255, 255, 0.10);
-  --glass: rgba(22, 27, 36, 0.52);
+  --glass: rgba(14, 30, 54, 0.55);
   --glass-2: rgba(255, 255, 255, 0.06);
   --glass-line: rgba(255, 255, 255, 0.12);
   --glass-hi: rgba(255, 255, 255, 0.10);
   --shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
-  --accent: #34d399;       /* emerald: progress, primary */
-  --accent-ink: #03140d;
+  --accent: #2dd4bf;       /* teal: progress, primary */
+  --accent-ink: #032321;
   --gold: #f5c76a;         /* streaks, titles */
-  --violet: #8b7cf6;
+  --violet: #60a5fa;
   --up: #4ade80;
   --down: #fb7185;
   --warn-bg: rgba(245, 199, 106, 0.12);
-  --p0: #34d399;
+  --p0: #2dd4bf;
   --p1: #f5c76a;
   --r-sm: 12px; --r-md: 16px; --r-lg: 24px; --r-xl: 32px;
   --nav-h: 64px;
@@ -46,23 +46,23 @@
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --bg: #eef1f5;
-    --ink: #0d1117;
-    --ink-2: rgba(13, 17, 23, 0.72);
-    --ink-3: rgba(13, 17, 23, 0.5);
-    --line: rgba(13, 17, 23, 0.10);
+    --bg: #e8f0f8;
+    --ink: #0a1b30;
+    --ink-2: rgba(10, 27, 48, 0.74);
+    --ink-3: rgba(10, 27, 48, 0.52);
+    --line: rgba(10, 27, 48, 0.10);
     --glass: rgba(255, 255, 255, 0.62);
-    --glass-2: rgba(13, 17, 23, 0.04);
+    --glass-2: rgba(10, 27, 48, 0.04);
     --glass-line: rgba(255, 255, 255, 0.8);
     --glass-hi: rgba(255, 255, 255, 0.9);
-    --shadow: 0 16px 48px rgba(20, 30, 50, 0.14);
-    --accent: #059669;
+    --shadow: 0 16px 48px rgba(10, 30, 60, 0.16);
+    --accent: #0d9488;
     --accent-ink: #ffffff;
     --gold: #b7791f;
     --up: #15803d;
     --down: #be123c;
     --warn-bg: rgba(183, 121, 31, 0.12);
-    --p0: #059669;
+    --p0: #0d9488;
     --p1: #b7791f;
   }
 }
@@ -90,10 +90,10 @@ a { color: var(--accent); }
   position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%;
   filter: blur(64px); opacity: 0.55; will-change: transform;
 }
-#ambient i:nth-child(1) { background: radial-gradient(circle, rgba(52, 211, 153, 0.55), transparent 60%); top: -35vmax; left: -20vmax; animation: drift1 38s ease-in-out infinite alternate; }
-#ambient i:nth-child(2) { background: radial-gradient(circle, rgba(139, 124, 246, 0.5), transparent 60%); top: -10vmax; right: -35vmax; animation: drift2 46s ease-in-out infinite alternate; }
+#ambient i:nth-child(1) { background: radial-gradient(circle, rgba(45, 212, 191, 0.5), transparent 60%); top: -35vmax; left: -20vmax; animation: drift1 38s ease-in-out infinite alternate; }
+#ambient i:nth-child(2) { background: radial-gradient(circle, rgba(37, 99, 235, 0.5), transparent 60%); top: -10vmax; right: -35vmax; animation: drift2 46s ease-in-out infinite alternate; }
 #ambient i:nth-child(3) { background: radial-gradient(circle, rgba(245, 199, 106, 0.28), transparent 60%); bottom: -45vmax; left: 10vmax; animation: drift3 52s ease-in-out infinite alternate; transition: opacity 1.2s ease; }
-@media (prefers-color-scheme: light) { #ambient i { opacity: 0.6; } .hero .board { background-image: repeating-conic-gradient(rgba(13, 17, 23, 0.07) 0 25%, transparent 0 50%); } }
+@media (prefers-color-scheme: light) { #ambient i { opacity: 0.6; } .hero .board { background-image: repeating-conic-gradient(rgba(10, 27, 48, 0.07) 0 25%, transparent 0 50%); } }
 @keyframes drift1 { to { transform: translate(18vmax, 12vmax) scale(1.1); } }
 @keyframes drift2 { to { transform: translate(-16vmax, 18vmax) scale(0.9); } }
 @keyframes drift3 { to { transform: translate(14vmax, -12vmax) scale(1.15); } }
