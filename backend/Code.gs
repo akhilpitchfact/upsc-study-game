@@ -15,6 +15,8 @@ const PIB_FEEDS = [
   'https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=3&lang=1',
 ];
 const PIB_KEEP_DAYS = 21;
+// If pib.gov.in turns Google's servers away, Google News' feed of pib.gov.in releases is the backup.
+const PIB_FALLBACK = 'https://news.google.com/rss/search?q=site:pib.gov.in&hl=en-IN&gl=IN&ceid=IN:en';
 
 function doGet() {
   return out({ ok: true, app: 'upsc-study-game' });
@@ -107,35 +109,40 @@ function out(obj) {
 function refreshPib() {
   const store = pibLoad();
   const today = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd');
+  const log = [];
   let got = null;
-  for (const url of PIB_FEEDS) {
+  for (const url of PIB_FEEDS.concat([PIB_FALLBACK])) {
     try {
-      const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true, headers: { 'Accept-Language': 'en-IN,en;q=0.9' } });
-      if (res.getResponseCode() !== 200) continue;
-      const xml = res.getContentText('UTF-8').replace(/^\uFEFF/, '');
+      const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true,
+        headers: { 'Accept-Language': 'en-IN,en;q=0.9', 'User-Agent': 'Mozilla/5.0 (compatible; upsc-study-game)' } });
+      const code = res.getResponseCode();
+      const xml = res.getContentText('UTF-8').replace(/^\uFEFF/, '').trim();
+      if (code !== 200 || xml.charAt(0) !== '<' || xml.indexOf('<rss') < 0) { log.push(url.slice(0, 60) + ' -> HTTP ' + code + ', ' + xml.slice(0, 80).replace(/\s+/g, ' ')); continue; }
       const items = XmlService.parse(xml).getRootElement().getChild('channel').getChildren('item').map(it => ({
-        title: String(it.getChildText('title') || '').trim().slice(0, 300),
+        title: String(it.getChildText('title') || '').replace(/\s+-\s+(PIB|Press Information Bureau).*$/i, '').trim().slice(0, 300),
         link: String(it.getChildText('link') || '').trim(),
-      })).filter(it => it.title && /^https:\/\/(www\.)?pib\.gov\.in\//.test(it.link));
+      })).filter(it => it.title && /^https:\/\/((www\.)?pib\.gov\.in|news\.google\.com)\//.test(it.link));
       const latin = items.filter(it => /^[\x00-\x7F‘’“”–—₹]*$/.test(it.title)).length;
+      log.push(url.slice(0, 60) + ' -> ' + items.length + ' items, ' + latin + ' in English');
       if (!got || latin > items.length / 2) got = items;
-      if (latin > items.length / 2) break;
-    } catch (err) { /* try the next feed */ }
+      if (items.length && latin > items.length / 2) break;
+    } catch (err) { log.push(url.slice(0, 60) + ' -> ' + String(err).slice(0, 100)); }
   }
   if (got) {
     const known = {}; store.items.forEach(it => { known[it.id] = true; });
     got.forEach(it => {
       const m = it.link.match(/PRID=(\d+)/i);
-      const id = m ? m[1] : it.link;
+      const id = m ? m[1] : it.title.slice(0, 80);
       if (!known[id]) { store.items.unshift({ id: id, title: it.title, link: it.link, seen: today }); known[id] = true; }
     });
   }
   const cutoff = Utilities.formatDate(new Date(Date.now() - PIB_KEEP_DAYS * 86400000), 'Asia/Kolkata', 'yyyy-MM-dd');
   store.items = store.items.filter(it => it.seen >= cutoff).slice(0, 400);
   store.fetched = new Date().toISOString();
-  store.error = got ? null : 'PIB feed unreachable';
+  store.error = got && got.length ? null : 'PIB feed unreachable';
   pibSave(store);
-  Logger.log((got ? got.length + ' items. First: ' + (got[0] && got[0].title) : 'No feed reached'));
+  log.forEach(l => Logger.log(l));
+  Logger.log(got && got.length ? got.length + ' items. First: ' + got[0].title : 'No feed reached');
   return store;
 }
 

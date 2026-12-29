@@ -474,7 +474,7 @@ function pibCard() {
   const items = S.pib.items || [], d = today();
   const fresh = items.filter(x => x.seen === d), list = (fresh.length >= 5 ? fresh : items).slice(0, 15);
   return `<section class="card"><div class="row between"><h2>PIB ${fresh.length ? 'today' : 'this week'}</h2><span class="muted">${items.length} in 7 days</span></div>
-    <p class="muted">Pick what fits the syllabus: schemes, reports, bodies, places, firsts. Turn each into a card.</p>
+    <p class="muted">Pick what fits the syllabus: schemes, reports, bodies, places, firsts. Turn each into a card.${items.some(x => /news\.google\.com/.test(x.link)) ? ' pib.gov.in turned the Sheet away, so these come from Google News and open through it.' : ''}</p>
     ${list.length ? list.map(x => `<div class="item pib"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>
       <button class="chip" data-act="pibcard" data-id="${esc(x.id)}">Card</button></div>`).join('') : '<p class="muted">No releases yet. PIB posts through the day.</p>'}
   </section>`;
