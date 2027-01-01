@@ -20,6 +20,7 @@ const S = {
   analysis: null, qs: [], qsrc: '', round: null, review: null, timer: null, armed: null,
   pib: null, pibState: 'idle', sylOpen: null,
   learn: { tab: 'lessons', subj: null, i: null, paper: 'pre1', ans: {} }, lessons: {}, syl: null,
+  pyqBank: null, pyq: null, pyqOpen: false,
 };
 
 const $ = sel => document.querySelector(sel);
@@ -35,7 +36,7 @@ const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
 function freshPlayer() {
   return {
     id: CFG.player.id, name: CFG.player.name, rating: START_RATING, games: 0, correct: 0,
-    history: [], recent: [], mistakes: [], subjects: {}, clusters: {}, days: {}, cardBoxes: {}, syllabus: {},
+    history: [], recent: [], mistakes: [], subjects: {}, clusters: {}, days: {}, cardBoxes: {}, syllabus: {}, pyq: {},
     streak: { current: 0, best: 0, last: null, freezes: 0 },
   };
 }
@@ -169,7 +170,7 @@ function render() {
   const v = views[S.view] ? S.view : 'today';   // old #board links land on Today
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + v));
   $('#main').innerHTML = v === 'today' ? viewToday()
-    : `<div class="wrap page"><h1 class="page-title">${TITLES[v]}</h1>${views[v]()}${(v === 'play' && S.round) || (v === 'revise' && S.review) ? '' : footer()}</div>`;
+    : `<div class="wrap page"><h1 class="page-title">${TITLES[v]}</h1>${views[v]()}${(v === 'play' && (S.round || S.pyq)) || (v === 'revise' && S.review) ? '' : footer()}</div>`;
   const plan = getDayPlan(today()), rec = me().days[today()] || { blocks: {} };
   document.body.dataset.progress = plan.blocks.length && plan.blocks.every(b => rec.blocks[b.id]) ? 'done' : '';
 
@@ -268,11 +269,12 @@ function caQs(p, n = 10) {
 // ---------- play ----------
 function viewPlay() {
   const r = S.round;
+  if (!r && S.pyq) return viewPyq();
   if (!r) {
     const p = me();
     const plan = getDayPlan(today());
     const focus = plan.focus ? SUBJECTS[plan.focus].name : null;
-    return `<section class="card"><h2>Choose a round</h2>
+    return `${pyqCard()}<section class="card"><h2>Choose a round</h2>
       <p class="muted">Your rating: <b>${p.rating}</b> (${title(p.rating)}). Right answers against harder questions move it more.</p>
       <div class="stack">
         <button class="btn primary big" data-act="daily">${dayRec(p, today()).blocks.quiz ? 'Another rated round' : "Today's rated round"} (${plan.n || 15})</button>
@@ -324,6 +326,7 @@ function startRound(kind, focusKey) {
     qs = pickRound(S.qs, p, { n: kind === 'practice' ? 10 : (plan.n || 15), focus: fk ? SUBJECTS[fk].match : null, clusterW: clusterWeights() });
   }
   if (!qs.length) return toast('No questions available.');
+  S.pyq = null;
   S.round = { kind, focusKey, qs, i: 0, picked: null, results: [] };
   S.view = 'play'; location.hash = 'play'; render();
 }
@@ -355,6 +358,89 @@ function nextQ() {
     save();
   }
   render();
+}
+
+// ---------- play: past-year questions ----------
+// Real UPSC Prelims questions only, kept apart from the rated bank: no rating change, no mixing.
+// player.pyq holds the last option picked per question; right or wrong is read off the bank.
+function loadPyq() {
+  if (S.pyqBank) return S.pyqBank;
+  S.pyqBank = 'loading';
+  fetch('data/pyq-polity.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))
+    .then(d => { S.pyqBank = d.questions; }).catch(() => { S.pyqBank = 'error'; }).finally(render);
+  return 'loading';
+}
+// Questions UPSC dropped have no answer, so they are shown but never counted.
+function pyqScore(qs) {
+  const a = me().pyq, live = qs.filter(q => !q.dropped), done = live.filter(q => a[q.id] != null);
+  return { total: live.length, done: done.length, right: done.filter(q => a[q.id] === q.answer).length };
+}
+const pyqWrong = qs => qs.filter(q => !q.dropped && me().pyq[q.id] != null && me().pyq[q.id] !== q.answer);
+function pyqCard() {
+  const qs = loadPyq();
+  if (qs === 'loading') return `<section class="card"><h2>Polity PYQs</h2><p class="muted">Loading questions…</p></section>`;
+  if (qs === 'error') return `<section class="card"><h2>Polity PYQs</h2><p class="muted">Couldn't load the questions. Check your connection.</p><button class="btn" data-act="pyqretry">Try again</button></section>`;
+  const s = pyqScore(qs), wrong = pyqWrong(qs).length, left = s.total - s.done;
+  const years = [...new Set(qs.map(q => q.year))], count = {};
+  qs.forEach(q => { count[q.topic] = (count[q.topic] || 0) + 1; });
+  const topics = Object.keys(count).sort((a, b) => count[b] - count[a]);
+  return `<section class="card"><div class="row between"><h2>Polity PYQs</h2><span class="muted">${s.done}/${s.total} done${s.done ? ` · ${s.right} right` : ''}</span></div>
+    <p class="muted">${qs.length} real Prelims questions, ${years[0]}-${years[years.length - 1]}, with UPSC's answers. Nothing else mixed in, and your rating doesn't move.${qs.length > s.total ? ` UPSC dropped ${qs.length - s.total}; they show but don't count.` : ''}</p>
+    <div class="progress"><i style="width:${Math.round(100 * s.done / s.total)}%"></i></div>
+    <div class="stack">
+      <button class="btn primary big" data-act="pyqstart" data-set="all">${!s.done ? 'Start from ' + years[0] : left ? `Continue (${left} left)` : 'Look through all'}</button>
+      ${wrong ? `<button class="btn" data-act="pyqstart" data-set="wrong">Redo wrong ones (${wrong})</button>` : ''}
+      <button class="btn" data-act="pyqopen" aria-expanded="${S.pyqOpen}">${S.pyqOpen ? 'Hide years and topics' : 'Pick a year or topic'}</button>
+    </div>
+    ${S.pyqOpen ? `<h3>By year</h3><div class="row wrapchips">${years.map(y => { const x = pyqScore(qs.filter(q => q.year === y)); return `<button class="chip" data-act="pyqstart" data-set="year" data-v="${y}">${y} <small>${x.done}/${x.total}</small></button>`; }).join('')}</div>
+      <h3>By topic, most asked first</h3>${topics.map(t => { const x = pyqScore(qs.filter(q => q.topic === t)); return `<button class="sylrow" data-act="pyqstart" data-set="topic" data-v="${esc(t)}"><span>${esc(t)}</span><span class="muted">${x.done}/${x.total}${x.done ? ` · ${x.right} right` : ''}</span>
+        <span class="bar"><i style="width:${Math.round(100 * x.done / (x.total || 1))}%"></i></span></button>`; }).join('')}
+      ${s.done ? `<div class="row">${S.armed === 'pyq' ? `<button class="btn danger" data-act="pyqreset">Clear all ${s.done} answers</button>` : `<button class="link" data-act="arm" data-id="pyq">Start over</button>`}</div>` : ''}` : ''}</section>`;
+}
+function startPyq(set, v) {
+  const all = S.pyqBank;
+  if (!Array.isArray(all)) return;
+  const qs = set === 'wrong' ? pyqWrong(all) : set === 'year' ? all.filter(q => q.year === Number(v)) : set === 'topic' ? all.filter(q => q.topic === v) : all;
+  if (!qs.length) return;
+  // Open at the first unanswered one. A redo hides old answers until each is picked again.
+  const redo = set === 'wrong' ? {} : null;
+  const first = redo ? 0 : qs.findIndex(q => !q.dropped && me().pyq[q.id] == null);
+  S.round = null;
+  S.pyq = { name: set === 'wrong' ? 'Wrong ones' : set === 'all' ? 'Polity PYQs' : String(v), qs, i: Math.max(0, first), redo };
+  globalThis.scrollTo?.(0, 0); render();
+}
+function viewPyq() {
+  const r = S.pyq, q = r.qs[r.i], a = r.redo || me().pyq;
+  if (!q) {
+    const s = pyqScore(r.qs), wrong = pyqWrong(r.qs).length;
+    return `<section class="card center"><h2>${esc(r.name)}: end of the set</h2>
+      <div class="big">${s.right}/${s.done}</div><p>right of those answered${s.done < s.total ? `. ${s.total - s.done} still to do` : ''}${wrong ? `. ${wrong} to redo` : ''}.</p>
+      <div class="stack"><button class="btn primary" data-act="pyqquit">Back to PYQs</button><button class="btn" data-act="pyqgoto" data-i="${r.qs.length - 1}">← Last question</button></div></section>`;
+  }
+  const picked = a[q.id], shown = picked != null;
+  const opts = q.options.map((o, i) => {
+    const cls = !shown ? '' : i === q.answer ? 'right' : i === picked ? 'wrong' : 'dim';
+    return `<button class="opt ${cls}" data-act="pyqpick" data-i="${i}" ${shown || q.dropped ? 'disabled' : ''}><span>${String.fromCharCode(65 + i)}</span>${esc(o)}</button>`;
+  }).join('');
+  return `<section class="card quiz">
+    <div class="meta"><span>${r.i + 1} of ${r.qs.length} · UPSC ${q.year} · Q${q.paperQ}</span><span>${esc(q.topic)}</span></div>
+    <div class="progress"><i style="width:${Math.round(100 * (r.i + (shown ? 1 : 0)) / r.qs.length)}%"></i></div>
+    <p class="qtext">${esc(q.question).replace(/\n/g, '<br>')}</p>
+    <div class="opts">${opts}</div>
+    ${q.dropped ? `<p class="warn">UPSC dropped this question, so it has no official answer.</p>`
+      : shown ? `<p class="${picked === q.answer ? 'ok' : 'muted'}">${picked === q.answer ? 'Right.' : `Wrong. UPSC's answer is ${String.fromCharCode(65 + q.answer)}.`}</p>` : ''}
+    <div class="row between lnav">
+      ${r.i ? `<button class="btn" data-act="pyqgoto" data-i="${r.i - 1}">← Back</button>` : '<span></span>'}
+      <button class="btn ${shown || q.dropped ? 'primary' : ''}" data-act="pyqgoto" data-i="${r.i + 1}">${r.i + 1 === r.qs.length ? 'Finish' : shown || q.dropped ? 'Next' : 'Skip'}</button></div>
+    <button class="link" data-act="pyqquit">All PYQs</button>
+  </section>`;
+}
+function pickPyq(i) {
+  const r = S.pyq, q = r.qs[r.i];
+  if (q.dropped || (r.redo || me().pyq)[q.id] != null) return;
+  if (r.redo) r.redo[q.id] = i;
+  me().pyq[q.id] = i;
+  save(); render();
 }
 
 // ---------- revise: PIB headlines ----------
@@ -594,6 +680,7 @@ function viewSubject() {
   if (ls === 'loading') return `<section class="card">${back}<p class="muted">Loading lessons…</p></section>`;
   if (ls === 'error') return `<section class="card">${back}<p class="muted">Couldn't load the lessons. Check your connection.</p></section>`;
   return `<section class="card">${back}<h2>${esc(subjName(key))}</h2>
+    ${key === 'polity' ? `<button class="btn wide" data-act="pyqgo">Polity PYQs, 2013-2026</button>` : ''}
     ${ls.map((l, i) => { const d = p.syllabus[topicKey(key, l.t)]; return `<button class="sylrow lrow" data-act="lopen" data-id="${i}"><span>${esc(l.t)}</span><span class="${d ? 'ok' : 'muted'}">${d ? 'Learned' : 'Open'}</span></button>`; }).join('')}
     ${ts.filter(t => !ls.some(l => l.t === t)).map(t => `<div class="item"><span class="muted">${esc(t)}: practice day, no lesson</span></div>`).join('')}</section>`;
 }
@@ -719,6 +806,14 @@ async function onClick(e) {
     case 'optional': p.optional = id; save(); return render();
     case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; } return render();
     case 'caround': return startRound('ca');
+    case 'pyqgo': S.round = null; S.pyq = null; S.view = 'play'; location.hash = 'play'; globalThis.scrollTo?.(0, 0); return render();
+    case 'pyqretry': S.pyqBank = null; return render();
+    case 'pyqopen': S.pyqOpen = !S.pyqOpen; return render();
+    case 'pyqstart': return startPyq(el.dataset.set, el.dataset.v);
+    case 'pyqpick': return pickPyq(Number(el.dataset.i));
+    case 'pyqgoto': S.pyq.i = Number(el.dataset.i); globalThis.scrollTo?.(0, 0); return render();
+    case 'pyqquit': S.pyq = null; globalThis.scrollTo?.(0, 0); return render();
+    case 'pyqreset': S.armed = null; p.pyq = {}; save(); return render();
     case 'pibretry': S.pibState = 'idle'; return loadPib(true);
     case 'pibcard': {
       const it = S.pib?.items?.find(x => x.id === id), f = document.getElementById('cardfront');
@@ -799,7 +894,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   let hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController) { hadController = true; return; }
-    if (S.round || S.review || S.timer) toast('Update ready. It loads next time you open the app.');
+    if (S.round || S.pyq || S.review || S.timer) toast('Update ready. It loads next time you open the app.');
     else location.reload();
   });
 }

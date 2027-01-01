@@ -1,8 +1,8 @@
 // Offline shell. Bump VERSION on every release so phones pick up the new files.
-const VERSION = 'upsc-2027-01-01b';
+const VERSION = 'upsc-2027-01-01c';
 const SHELL = ['./', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/app.js', 'js/store.js', 'js/plan.js', 'js/elo.js', 'js/questions.js',
-  'data/questions.json', 'data/analysis.json', 'data/syllabus.json', 'config.js',
+  'data/questions.json', 'data/analysis.json', 'data/syllabus.json', 'data/pyq-polity.json', 'config.js',
   'icons/navy-192.png', 'icons/navy-512.png', 'icons/navy-apple-touch.png'];
 
 self.addEventListener('install', e => {

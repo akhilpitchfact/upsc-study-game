@@ -27,6 +27,7 @@ https://akhilpitchfact.github.io/upsc-study-game/ (GitHub Pages, repo akhilpitch
 | `data/lessons/*.json` | 93 plain-language lessons, one per plan topic (Prelims subjects + Sociology optional): idea, explanation, everyday example, facts, traps, hook, quick check. Keyed by the exact topic names in `js/plan.js` |
 | `data/syllabus.json` | Official UPSC syllabus lines: Prelims GS I, CSAT, Essay, Mains GS I-IV, Sociology and History optionals, with links to lesson subjects |
 | `data/questions.json` | 124-question bank; format in `analysis/SCHEMA.md` |
+| `data/pyq-polity.json` | 178 real Polity Prelims questions, 2013-2026, with UPSC's official answers (2 dropped ones have `answer: null, dropped: true`). Shown only in Play → Polity PYQs, never mixed into rated rounds |
 | `data/analysis.json` | Built by `node build-analysis.mjs` from `analysis/*.csv`; feeds the Exam tab and quiz weighting |
 | `analysis/` | Prelims analysis and plan (Word + Markdown), 2023–26 topic map, cluster and subject counts |
 | `config.js` | Live config: `mode: 'sheet'`, `sheetUrl` |
@@ -46,6 +47,7 @@ https://akhilpitchfact.github.io/upsc-study-game/ (GitHub Pages, repo akhilpitch
 ## Open items
 - Add the weekly current-affairs questions to `data/questions.json` (keep the schema), then `node build-analysis.mjs` if the CSVs changed.
 - PIB: pib.gov.in returns 403 to Apps Script, so `refreshPib` falls back to Google News' RSS of pib.gov.in (English, confirmed Dec 29). The Apps Script still needs Deploy → Manage deployments → pencil → New version → Deploy once.
+- Player data added Jan 2027: `pyq` (PYQ id → option index last picked). PYQs don't change the rating, streak or mistakes list. The file has no explanations.
 - Player data added Dec 2026: `syllabus` (`subjectKey|topic` → date), `days[d].mockKind` (`gs`/`csat`).
 - History optional lessons are not written yet; the Learn tab shows its syllabus only.
 - Learn tab replaced the Exam tab; `#exam` still opens the exam trends inside Learn. Official-syllabus ticks are stored in `player.syllabus` as `off:<paperId>:<lineIndex>`.
