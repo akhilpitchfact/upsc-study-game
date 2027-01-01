@@ -1,5 +1,5 @@
 // Three backends with the same shape:
-//  - local: localStorage on this device (demo, or one shared phone/laptop)
+//  - local: localStorage on this device (demo)
 //  - sheet: a Google Sheet through Apps Script (backend/Code.gs); free, a few KB per sync, refreshes every minute
 //  - firebase: Firestore + Google sign-in, live updates
 const FB_VERSION = '10.12.2';
@@ -36,7 +36,6 @@ function localStore() {
     async signIn() {}, async signOut() {},
     subscribePlayer(pid, cb) { const k = 'player:' + pid; const off = on(k, cb); cb(read(k, null)); return off; },
     async savePlayer(pid, data) { write('player:' + pid, data); emit('player:' + pid); },
-    todos: collection('todos'),
     cards: collection('cards'),
   };
 }
@@ -46,11 +45,12 @@ function sheetStore(cfg) {
   const get = k => { try { return localStorage.getItem(P + k); } catch { return null; } };
   const set = (k, v) => { try { v == null ? localStorage.removeItem(P + k) : localStorage.setItem(P + k, v); } catch { /* blocked */ } };
   let pass = get('passcode');
+  // Holds the whole Sheet, including the former second player and the old to-dos. Only this player's record and cards are ever written.
   let st = { rev: -1, players: {}, todos: [], cards: [] };
   try { const c = JSON.parse(get('sheetcache') || 'null'); if (c && c.players) st = c; } catch { /* none */ }
-  const subs = { todos: [], cards: [], players: {} };
+  const subs = { cards: [], players: {} };
   const emit = () => {
-    subs.todos.forEach(f => f(st.todos)); subs.cards.forEach(f => f(st.cards));
+    subs.cards.forEach(f => f(st.cards));
     Object.entries(subs.players).forEach(([pid, fs]) => fs.forEach(f => f(st.players[pid] || null)));
   };
   const cache = () => set('sheetcache', JSON.stringify(st));
@@ -71,7 +71,7 @@ function sheetStore(cfg) {
     Object.assign(st.players, pending);   // keep this phone's unsent progress
     cache(); emit();
   }
-  // Writes apply on this phone first, then go to the Sheet. If the other phone wrote in between, re-download.
+  // Writes apply on this phone first, then go to the Sheet. If another device wrote in between, re-download.
   let queue = Promise.resolve();
   function write(body) {
     queue = queue.then(async () => {
@@ -111,7 +111,6 @@ function sheetStore(cfg) {
       pending[pid] = st.players[pid];
       clearTimeout(timer); timer = setTimeout(flushPlayers, 2000);   // batch a quiz's answers into one sync
     },
-    todos: collection('todos'),
     cards: collection('cards'),
   };
 }
@@ -162,7 +161,6 @@ async function firebaseStore(cfg) {
         snap => cb(snap.exists() ? snap.data() : null), err => console.error('player', err));
     },
     async savePlayer(pid, data) { await fs.setDoc(fs.doc(db, 'households', hid, 'players', pid), data); },
-    todos: collection('todos'),
     cards: collection('cards'),
   };
 }

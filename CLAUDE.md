@@ -3,8 +3,8 @@
 Read this first when continuing work in a Claude Project or Claude Code.
 
 ## What it is
-A two-player daily study game for UPSC CSE 2027 (Prelims 23 May 2027, Mains from 20 Aug 2027).
-Players: Akhil (optional: Sociology) and Abhini (optional: History). Live at
+A single-player daily study game for UPSC CSE 2027 (Prelims 23 May 2027, Mains from 20 Aug 2027).
+Player: Akhil (optional: Sociology). Live at
 https://akhilpitchfact.github.io/upsc-study-game/ (GitHub Pages, repo akhilpitchfact/upsc-study-game, branch main, root).
 
 ## Stack
@@ -18,7 +18,7 @@ https://akhilpitchfact.github.io/upsc-study-game/ (GitHub Pages, repo akhilpitch
 ## Files
 | File | Role |
 |---|---|
-| `js/app.js` | All screens (Today, Play, Revise, Board, Stats, Exam), events, streaks, daily duel, current-affairs round, PIB card, syllabus tracker, mock chart, install prompt |
+| `js/app.js` | All screens (Today, Play, Learn, Revise, Stats), events, streaks, current-affairs round, PIB card, syllabus tracker, mock chart, install prompt |
 | `js/plan.js` | Day-by-day plan: base revision Dec 14–Apr 11 (from Jan 1 it follows Akhil's own dates in `OWN_SCHEDULE`: Polity Jan 1–24, History Jan 25–Feb 14, Geography Feb 15–28, Economy Mar 1–21, Environment Mar 22–28, IR Mar 29–Apr 4 as a fill-in, S&T Apr 5–11), mocks Apr 12–May 22, Mains + optional after |
 | `js/elo.js` | Rating: start 1200, question rating from difficulty 1–5 (or its own `rating`), K 40/24/16 |
 | `js/questions.js` | Loads `data/questions.json`, normalises fields, picks rounds weighted by rating gap, today's subject, cluster frequency and the player's weak clusters |
@@ -46,12 +46,14 @@ https://akhilpitchfact.github.io/upsc-study-game/ (GitHub Pages, repo akhilpitch
 ## Open items
 - Add the weekly current-affairs questions to `data/questions.json` (keep the schema), then `node build-analysis.mjs` if the CSVs changed.
 - PIB: pib.gov.in returns 403 to Apps Script, so `refreshPib` falls back to Google News' RSS of pib.gov.in (English, confirmed Dec 29). The Apps Script still needs Deploy → Manage deployments → pencil → New version → Deploy once.
-- Player data added Dec 2026: `syllabus` (`subjectKey|topic` → date), `days[d].duel` (`{c, a, n, t, ids}`), `days[d].mockKind` (`gs`/`csat`).
-- History optional lessons are not written yet (Abhini's optional); the Learn tab shows its syllabus only.
+- Player data added Dec 2026: `syllabus` (`subjectKey|topic` → date), `days[d].mockKind` (`gs`/`csat`).
+- History optional lessons are not written yet; the Learn tab shows its syllabus only.
 - Learn tab replaced the Exam tab; `#exam` still opens the exam trends inside Learn. Official-syllabus ticks are stored in `player.syllabus` as `off:<paperId>:<lineIndex>`.
-- Ideas not built: weekly league table, offline answer queue, push reminders; lesson checks after 3/7/21 days, ~300 harder questions rated to 2000 (bank repeats past ~1600), Sunday weak-topic review, offline lessons.
+- Ideas not built: offline answer queue, push reminders; lesson checks after 3/7/21 days, ~300 harder questions rated to 2000 (bank repeats past ~1600), Sunday weak-topic review, offline lessons.
 
 ## Handoff (Jan 1, 2027)
 - Colours are navy and teal (`styles.css` tokens); icons are `icons/navy-*.png`.
-- Branch `own-dates` (not merged): `js/plan.js` follows Akhil's subject dates from Jan 1 (`OWN_SCHEDULE`: Polity Jan 1–24, History Jan 25–Feb 14, Geography Feb 15–28, Economy Mar 1–21, Environment Mar 22–28, IR Mar 29–Apr 4 as a fill-in for a free week, S&T Apr 5–11), mocks from Apr 12. Merge it to make Today show Polity.
-- Next ask from Akhil: make the app single-player (remove Abhini: second player, daily duel, shared board). Her saved data lives in the Google Sheet `data` tab; ask before deleting it.
+- `js/plan.js` follows Akhil's subject dates from Jan 1 (`OWN_SCHEDULE`); mocks from Apr 12. `own-dates` is merged.
+- Single-player since Jan 1, 2027: Abhini, the daily duel and the shared board were removed from the app (config key is now `player`, not `players`).
+- Abhini's record (`players.abhini`), the old `todos` and past `days[d].duel` entries stay in the Google Sheet `data` tab at Akhil's request. The app never writes them, and `Code.gs` must keep passing them through. Don't delete them without asking.
+- CA cards she added stay in the deck. A phone last used as Abhini (`upsc-game-v1:me`) is stopped by `checkPhone()` so it can't play on Akhil's record.

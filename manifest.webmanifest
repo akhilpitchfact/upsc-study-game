@@ -1,7 +1,7 @@
 {
   "name": "UPSC 2027 study game",
   "short_name": "UPSC 2027",
-  "description": "Daily 2-hour UPSC plan with a chess-style rating, streaks and a shared board.",
+  "description": "Daily 2-hour UPSC plan with a chess-style rating, streaks and current-affairs cards.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -15,7 +15,6 @@
     { "src": "icons/navy-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Today's round", "url": "./#play" },
-    { "name": "Shared board", "url": "./#board" }
+    { "name": "Today's round", "url": "./#play" }
   ]
 }

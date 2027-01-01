@@ -5,20 +5,19 @@ import { loadQuestions, pickRound } from './questions.js';
 
 const DEFAULTS = {
   mode: 'local', timezone: 'Asia/Kolkata', householdId: 'home',
-  players: [{ id: 'akhil', name: 'Akhil', email: '', optional: 'sociology' }, { id: 'abhini', name: 'Abhini', email: '', optional: 'history' }],
+  player: { id: 'akhil', name: 'Akhil', email: '', optional: 'sociology' },
   firebase: {},
 };
 const BOX_DAYS = [1, 3, 7, 21, 60];           // CA card spaced repetition
 // Prelims general-category cutoffs (GS Paper I, out of 200) from UPSC's published marks; CSAT qualifies at 33%.
 const CUTOFF = { year: 2025, gs: 92.66, csat: 66.67, past: { 2020: 92.51, 2021: 87.54, 2022: 88.22, 2023: 75.41, 2024: 87.98, 2025: 92.66 } };
-const DUEL_N = 10;
 const PIB_KEY = 'upsc-game-v1:pib';
 const ME_KEY = 'upsc-game-v1:me';
 
 let CFG, store;
 const S = {
-  view: 'today', me: null, players: {}, todos: [], cards: [],
-  analysis: null, qs: [], qsrc: '', round: null, review: null, timer: null, showDone: false, armed: null,
+  view: 'today', me: null, player: null, cards: [],
+  analysis: null, qs: [], qsrc: '', round: null, review: null, timer: null, armed: null,
   pib: null, pibState: 'idle', sylOpen: null,
   learn: { tab: 'lessons', subj: null, i: null, paper: 'pre1', ans: {} }, lessons: {}, syl: null,
 };
@@ -26,23 +25,21 @@ const S = {
 const $ = sel => document.querySelector(sel);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: CFG.timezone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-const nameOf = id => (CFG.players.find(p => p.id === id) || { name: id }).name;
-const me = () => S.players[S.me];
-const other = () => CFG.players.find(p => p.id !== S.me)?.id;
+const me = () => S.player;
 const fmtDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 // Optional: the player's in-app choice, else config, else sociology.
-const optionalOf = id => S.players[id]?.optional || CFG.players.find(p => p.id === id)?.optional || 'sociology';
-const getDayPlan = (d, id = S.me) => planFor(d, optionalOf(id));
+const optionalKey = () => S.player?.optional || CFG.player.optional || 'sociology';
+const getDayPlan = d => planFor(d, optionalKey());
 const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
 
-function freshPlayer(id) {
+function freshPlayer() {
   return {
-    id, name: nameOf(id), rating: START_RATING, games: 0, correct: 0,
+    id: CFG.player.id, name: CFG.player.name, rating: START_RATING, games: 0, correct: 0,
     history: [], recent: [], mistakes: [], subjects: {}, clusters: {}, days: {}, cardBoxes: {}, syllabus: {},
     streak: { current: 0, best: 0, last: null, freezes: 0 },
   };
 }
-const withDefaults = (id, data) => ({ ...freshPlayer(id), ...(data || {}), streak: { ...freshPlayer(id).streak, ...(data?.streak || {}) } });
+const withDefaults = data => ({ ...freshPlayer(), ...(data || {}), streak: { ...freshPlayer().streak, ...(data?.streak || {}) } });
 const dayRec = (p, d) => (p.days[d] ||= { blocks: {}, q: 0, c: 0, delta: 0 });
 const save = () => store.savePlayer(S.me, me()).catch(e => toast('Save failed: ' + e.message));
 
@@ -69,7 +66,7 @@ function shownStreak(p, d) {
   return gap <= 0 || gap <= s.freezes ? s.current : 0;
 }
 function checkDayComplete(p, d) {
-  const plan = getDayPlan(d, p.id);
+  const plan = getDayPlan(d);
   const rec = dayRec(p, d);
   if (plan.blocks.length && plan.blocks.every(b => rec.blocks[b.id])) markStreak(p, d);
 }
@@ -78,14 +75,15 @@ function checkDayComplete(p, d) {
 async function loadConfig() {
   let c = {};
   try { c = (await import('../config.js')).default; } catch { /* no config: demo mode */ }
-  const cfg = { ...DEFAULTS, ...c, players: c.players?.length === 2 ? c.players : DEFAULTS.players };
-  // ?demo opens a device-only copy for trying things without touching the shared Sheet.
+  const cfg = { ...DEFAULTS, ...c, player: { ...DEFAULTS.player, ...c.player } };
+  // ?demo opens a device-only copy for trying things without touching the Sheet.
   if (typeof location !== 'undefined' && /[?&]demo\b/.test(location.search || '')) cfg.mode = 'local';
   return cfg;
 }
 
 async function boot() {
   CFG = await loadConfig();
+  await checkPhone();
   try { store = await createStore(CFG); }
   catch (e) { console.error(e); CFG.mode = 'local'; store = await createStore(CFG); toast('Firebase failed to load. Running on this device only.'); }
 
@@ -101,23 +99,15 @@ async function boot() {
   }
   if (store.mode === 'firebase') {
     if (!store.user) return renderGate('signin');
-    const mine = CFG.players.find(p => p.email && p.email.toLowerCase() === (store.user.email || '').toLowerCase());
-    if (!mine) return renderGate('denied');
-    S.me = mine.id;
-  } else {
-    try { S.me = localStorage.getItem(ME_KEY); } catch { /* blocked */ }
-    S.me ||= CFG.players[0].id;
-    if (!CFG.players.some(p => p.id === S.me)) S.me = CFG.players[0].id;
+    if (!CFG.player.email || CFG.player.email.toLowerCase() !== (store.user.email || '').toLowerCase()) return renderGate('denied');
   }
+  S.me = CFG.player.id;
 
   const { source, questions } = await loadQuestions();
   S.qs = questions; S.qsrc = source;
   try { const r = await fetch('data/analysis.json', { cache: 'no-cache' }); if (r.ok) S.analysis = await r.json(); } catch { /* optional */ }
 
-  for (const p of CFG.players) {
-    store.subscribePlayer(p.id, data => { S.players[p.id] = withDefaults(p.id, data); render(); });
-  }
-  store.todos.subscribe(items => { S.todos = items; render(); });
+  store.subscribePlayer(S.me, data => { S.player = withDefaults(data); render(); });
   store.cards.subscribe(items => { S.cards = items; render(); });
 
   document.body.addEventListener('click', onClick);
@@ -126,6 +116,21 @@ async function boot() {
   S.view = location.hash.slice(1) || 'today';
   setInterval(tick, 1000);
   render();
+}
+
+// The game had two players until Jan 2027. A phone last used by the other one stops here,
+// so it can't add rounds to this player's rating by accident.
+async function checkPhone() {
+  let was = null;
+  try { was = localStorage.getItem(ME_KEY); } catch { /* blocked */ }
+  if (was && was !== CFG.player.id) {
+    $('#nav').hidden = true;
+    $('#main').innerHTML = `<section class="card gate"><h2>UPSC 2027</h2>
+      <p>This game is now ${esc(CFG.player.name)}'s only, and this phone was last used by the other player. Their saved progress is still in the Google Sheet.</p>
+      <button class="btn primary" id="minephone">I'm ${esc(CFG.player.name)}, continue</button></section>`;
+    await new Promise(res => $('#minephone').addEventListener('click', res, { once: true }));
+  }
+  try { localStorage.setItem(ME_KEY, CFG.player.id); } catch { /* blocked */ }
 }
 
 function askPasscode() {
@@ -143,7 +148,7 @@ function renderGate(kind) {
   $('#main').innerHTML = kind === 'signin'
     ? `<section class="card gate"><h2>UPSC 2027</h2><p>Sign in with the Google account listed in config.js.</p>
        <button class="btn primary" data-act="signin">Sign in with Google</button></section>`
-    : `<section class="card gate"><h2>Not on the list</h2><p>${esc(store.user.email)} isn't one of the two players in config.js.</p>
+    : `<section class="card gate"><h2>Not on the list</h2><p>${esc(store.user.email)} isn't the account in config.js.</p>
        <button class="btn" data-act="signout">Sign out</button></section>`;
   $('#nav').hidden = true;
   document.body.addEventListener('click', onClick);
@@ -151,18 +156,18 @@ function renderGate(kind) {
 
 // ---------- render ----------
 function render() {
-  if (!S.me || !me() || !CFG.players.every(p => S.players[p.id])) return;
-  // keep what's being typed when the partner's data arrives
+  if (!me()) return;
+  // keep what's being typed when a sync arrives
   const keep = {};
   document.querySelectorAll('[data-keep]').forEach(el => { keep[el.name] = el.value; });
   const focused = document.activeElement?.name;
 
-  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + S.view));
   $('#nav').hidden = false;
   if (S.view === 'exam') { S.view = 'learn'; S.learn.tab = 'exam'; }
-  const views = { play: viewPlay, learn: viewLearn, revise: viewRevise, board: viewBoard, stats: viewStats };
-  const TITLES = { play: 'Play', learn: 'Learn', revise: 'Revise', board: 'Board', stats: 'Stats' };
-  const v = views[S.view] ? S.view : 'today';
+  const views = { play: viewPlay, learn: viewLearn, revise: viewRevise, stats: viewStats };
+  const TITLES = { play: 'Play', learn: 'Learn', revise: 'Revise', stats: 'Stats' };
+  const v = views[S.view] ? S.view : 'today';   // old #board links land on Today
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + v));
   $('#main').innerHTML = v === 'today' ? viewToday()
     : `<div class="wrap page"><h1 class="page-title">${TITLES[v]}</h1>${views[v]()}${(v === 'play' && S.round) || (v === 'revise' && S.review) ? '' : footer()}</div>`;
   const plan = getDayPlan(today()), rec = me().days[today()] || { blocks: {} };
@@ -174,29 +179,13 @@ function render() {
 }
 
 function footer() {
-  const switcher = `<div class="row"><span>Playing as</span>${CFG.players.map(p => `<button class="chip ${p.id === S.me ? 'on' : ''}" data-act="switch" data-id="${p.id}">${esc(p.name)}</button>`).join('')}</div>`;
   const who = store.mode === 'local'
-    ? `${switcher}<p>Demo mode: data stays on this device. Connect the Google Sheet (SETUP.md) to share between two phones.</p>`
+    ? `<p>Demo mode: data stays on this device. Connect the Google Sheet (SETUP.md) to keep it safe.</p>`
     : store.mode === 'sheet'
-      ? `${switcher}<p>Synced through your Google Sheet. The other phone's changes show within a minute.</p>`
+      ? `<p>Saved to your Google Sheet.</p>`
       : `<p>Signed in as ${esc(store.user.email)} · <a href="#" data-act="signout">Sign out</a></p>`;
   const bank = S.qsrc.includes('sample') ? `Question bank: ${S.qs.length} sample questions. The full bank replaces it when data/questions.json is added.` : `Question bank: ${S.qs.length} questions.`;
   return `<footer class="foot">${who}<p>${bank}</p>${installHint()}</footer>`;
-}
-
-function playerCard(id, d) {
-  const p = S.players[id];
-  const plan = getDayPlan(d, id);
-  const rec = p.days[d] || { blocks: {} };
-  const done = plan.blocks.filter(b => rec.blocks[b.id]).length;
-  const st = shownStreak(p, d);
-  return `<div class="pcard ${id === S.me ? 'mine' : ''}">
-    <div class="pname">${esc(nameOf(id))}${id === S.me ? ' <small>you</small>' : ''}</div>
-    <div class="ptitle">Optional: ${esc((OPTIONALS[optionalOf(id)] || OPTIONALS.sociology).name)}</div>
-    <div class="rating">${p.rating}</div>
-    <div class="ptitle">${title(p.rating)}</div>
-    <div class="pmeta"><span title="Streak">🔥 ${st}</span>${p.streak.freezes ? `<span title="Streak freezes">❄ ${p.streak.freezes}</span>` : ''}<span>${done}/${plan.blocks.length} today</span></div>
-  </div>`;
 }
 
 function ring(done, total) {
@@ -204,16 +193,6 @@ function ring(done, total) {
   return `<div class="ring" role="img" aria-label="${done} of ${total} blocks done"><svg viewBox="0 0 88 88">
     <circle class="track" cx="44" cy="44" r="36"/><circle class="fill" cx="44" cy="44" r="36" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - f)).toFixed(1)}"/></svg>
     <span>${done}/${total}<small>today</small></span></div>`;
-}
-
-function rivalCard(id, d) {
-  const p = S.players[id], plan = getDayPlan(d, id), rec = p.days[d] || { blocks: {} };
-  const done = plan.blocks.filter(b => rec.blocks[b.id]).length;
-  return `<section class="glass rival">
-    <div class="avatar">${esc(nameOf(id).slice(0, 1))}</div>
-    <div class="who"><b>${esc(nameOf(id))}</b>${title(p.rating)} · 🔥 ${shownStreak(p, d)} · ${done}/${plan.blocks.length} today</div>
-    <div class="r">${p.rating}<small>${(OPTIONALS[optionalOf(id)] || OPTIONALS.sociology).name}</small></div>
-  </section>`;
 }
 
 function viewToday() {
@@ -230,9 +209,9 @@ function viewToday() {
   <section class="hero">
     <div class="board" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="eyebrow">${esc(plan.phaseName)} · ${fmtDate(d)} · ${esc(nameOf(S.me))}</div>
+      <div class="eyebrow">${esc(plan.phaseName)} · ${fmtDate(d)}</div>
       <div class="hero-num"><span class="num" aria-label="Rating">${p.rating}</span>${rec.delta ? `<span class="delta-chip ${rec.delta > 0 ? 'up' : 'down'}">${signed(rec.delta)} today</span>` : ''}</div>
-      <div class="hero-sub"><b>${title(p.rating)}</b> · ${esc((OPTIONALS[optionalOf(S.me)] || OPTIONALS.sociology).name)} optional</div>
+      <div class="hero-sub"><b>${title(p.rating)}</b> · ${esc((OPTIONALS[optionalKey()] || OPTIONALS.sociology).name)} optional</div>
       <div class="chips">
         <span class="glass stat"><b>${toP}</b> days to Prelims</span>
         <span class="glass stat"><b>🔥 ${st}</b> day streak${p.streak.freezes ? ` · ❄ ${p.streak.freezes}` : ''}</span>
@@ -252,9 +231,6 @@ function viewToday() {
     </section>
     ${plan.warn ? `<p class="warn">Mains with an optional needs roughly 6-8 hours a day for about 10 weeks. Plan time off or leave.</p>` : ''}
     ${rest.length ? `<section class="card"><h2>${esc(plan.title)}</h2>${rest.map(b => blockRow(b, rec, plan)).join('')}</section>` : ''}
-    ${rivalCard(other(), d)}
-    ${duelCard(d)}
-    ${upcomingTodos()}
     ${footer()}
   </div>`;
 }
@@ -282,59 +258,6 @@ function blockRow(b, rec) {
   </div>`;
 }
 
-function upcomingTodos() {
-  const open = S.todos.filter(t => !t.done && (t.who === S.me || t.who === 'both')).sort(byDue).slice(0, 4);
-  if (!open.length) return '';
-  return `<section class="card"><div class="row between"><h2>On the board for you</h2><a href="#board">All</a></div>${open.map(todoRow).join('')}</section>`;
-}
-
-// ---------- head-to-head: the same 10 questions for both, once a day ----------
-function seeded(str) {
-  let h = 1779033703 ^ str.length;
-  for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
-  return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
-}
-function duelQs(d) {
-  const rnd = seeded('duel:' + d);
-  const mid = S.qs.filter(q => !q.difficulty || (q.difficulty >= 2 && q.difficulty <= 4));
-  const pool = [...(mid.length >= DUEL_N ? mid : S.qs)].sort((a, b) => a.id.localeCompare(b.id));
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  return pool.slice(0, DUEL_N);
-}
-const duelOf = (id, d) => S.players[id]?.days?.[d]?.duel || null;
-const duelDone = x => x && x.t != null;
-// Higher score wins; a tie goes to the faster finish.
-function duelWinner(a, b) {
-  if (!duelDone(a) || !duelDone(b)) return null;
-  if (a.c !== b.c) return a.c > b.c ? 1 : -1;
-  return a.t === b.t ? 0 : a.t < b.t ? 1 : -1;
-}
-function duelTally() {
-  const o = other(), t = { w: 0, l: 0, d: 0 };
-  for (const day of Object.keys(me().days)) {
-    const r = duelWinner(duelOf(S.me, day), duelOf(o, day));
-    if (r === 1) t.w += 1; else if (r === -1) t.l += 1; else if (r === 0) t.d += 1;
-  }
-  return t;
-}
-const secs = ms => ms == null ? '' : Math.floor(ms / 60000) + ':' + String(Math.round(ms / 1000) % 60).padStart(2, '0');
-function duelCard(d = today()) {
-  const mine = duelOf(S.me, d), theirs = duelOf(other(), d), on = nameOf(other());
-  const t = duelTally();
-  const tally = t.w + t.l + t.d ? `<span class="muted">You ${t.w} · ${esc(on)} ${t.l}${t.d ? ' · ' + t.d + ' tied' : ''}</span>` : '';
-  let body;
-  if (!mine) body = `<p class="muted">${duelDone(theirs) ? esc(on) + ' has played today. Their score shows once you finish.' : 'Same 10 questions for both of you. One go a day; ties go to the faster one.'}</p>
-      <button class="btn primary" data-act="duel">Play today's duel</button>`;
-  else if (!duelDone(mine)) body = `<p class="muted">You left today's duel at ${mine.c}/${mine.a || 0}. It counts as it stands.</p>`;
-  else {
-    const r = duelWinner(mine, theirs);
-    body = `<div class="duel"><div><b>${mine.c}/${mine.n}</b><span>You · ${secs(mine.t)}</span></div>
-      <div><b>${duelDone(theirs) ? theirs.c + '/' + theirs.n : '–'}</b><span>${esc(on)}${duelDone(theirs) ? ' · ' + secs(theirs.t) : ' · not yet'}</span></div></div>
-      <p class="muted">${r === 1 ? 'You won today.' : r === -1 ? esc(on) + ' won today.' : r === 0 ? 'A tie today.' : 'Waiting for ' + esc(on) + '.'}</p>`;
-  }
-  return `<section class="card"><div class="row between"><h2>Daily duel</h2>${tally}</div>${body}</section>`;
-}
-
 // Current affairs: newest questions first, ones you haven't seen ahead of repeats.
 function caQs(p, n = 10) {
   const dyn = S.qs.filter(q => q.type === 'dynamic').sort((a, b) => (b.eventDate || '').localeCompare(a.eventDate || ''));
@@ -357,16 +280,14 @@ function viewPlay() {
         <button class="btn" data-act="caround" ${caQs(p).length ? '' : 'disabled'}>Current affairs round (${Math.min(10, caQs(p).length)})</button>
         <button class="btn" data-act="mistakes" ${p.mistakes.length ? '' : 'disabled'}>Mistakes round (${p.mistakes.length})</button>
       </div>
-      <p class="muted">The current affairs round takes the newest questions first. New ones land in the bank every week.</p></section>
-    ${duelCard()}`;
+      <p class="muted">The current affairs round takes the newest questions first. New ones land in the bank every week.</p></section>`;
   }
   if (r.i >= r.qs.length) {
     const got = r.results.filter(x => x.ok).length, sum = r.results.reduce((a, x) => a + x.d, 0);
     return `<section class="card center"><h2>Round over</h2>
       <div class="big">${got}/${r.qs.length}</div>
       <p>Rating ${signed(sum)} → <b>${me().rating}</b> · ${title(me().rating)}</p>
-      <div class="stack"><button class="btn primary" data-act="endround">Back to today</button>${r.kind === 'duel' ? '' : '<button class="btn" data-act="replay">Play again</button>'}</div></section>
-    ${r.kind === 'duel' ? duelCard() : ''}`;
+      <div class="stack"><button class="btn primary" data-act="endround">Back to today</button><button class="btn" data-act="replay">Play again</button></div></section>`;
   }
   const q = r.qs[r.i];
   const picked = r.picked;
@@ -377,7 +298,7 @@ function viewPlay() {
   }).join('');
   const last = r.results[r.results.length - 1];
   return `<section class="card quiz">
-    <div class="meta"><span>${r.kind === 'duel' ? 'Duel · ' : ''}${r.i + 1} of ${r.qs.length} · ${esc(q.subject)}${q.year ? ' · ' + esc(q.year) : ''}${q.eventDate && q.type === 'dynamic' ? ' · ' + fmtDate(q.eventDate) : ''}</span><span>You ${me().rating} · Question ${qRating(q)}</span></div>
+    <div class="meta"><span>${r.i + 1} of ${r.qs.length} · ${esc(q.subject)}${q.year ? ' · ' + esc(q.year) : ''}${q.eventDate && q.type === 'dynamic' ? ' · ' + fmtDate(q.eventDate) : ''}</span><span>You ${me().rating} · Question ${qRating(q)}</span></div>
     <div class="progress"><i style="width:${Math.round(100 * (r.i + (picked != null ? 1 : 0)) / r.qs.length)}%"></i></div>
     <p class="qtext">${esc(q.question).replace(/\n/g, '<br>')}</p>
     <div class="opts">${opts}</div>
@@ -386,7 +307,7 @@ function viewPlay() {
       ${q.explanation ? `<p>${esc(q.explanation)}</p>` : ''}
       ${q.source ? `<p class="muted">Source: ${esc(q.source)}</p>` : ''}
       <button class="btn primary" data-act="next">${r.i + 1 < r.qs.length ? 'Next' : 'Finish'}</button></div>` : ''}
-    <button class="link" data-act="quit">${r.kind === 'duel' ? 'Stop (counts as it stands)' : 'Quit round'}</button>
+    <button class="link" data-act="quit">Quit round</button>
   </section>`;
 }
 
@@ -398,21 +319,12 @@ function startRound(kind, focusKey) {
   let qs;
   if (kind === 'mistakes') qs = pickRound(S.qs, p, { n: Math.min(15, p.mistakes.length), onlyIds: p.mistakes });
   else if (kind === 'ca') qs = caQs(p);
-  else if (kind === 'duel') {
-    const rec = dayRec(p, today());
-    if (rec.duel) return toast("You've had today's duel.");
-    // Use the partner's exact set if they played first, so a mid-day bank update can't split the duel.
-    const theirs = duelOf(other(), today());
-    const byId = theirs?.ids && theirs.ids.map(id => S.qs.find(q => q.id === id)).filter(Boolean);
-    qs = byId && byId.length === theirs.ids.length ? byId : duelQs(today());
-    rec.duel = { c: 0, a: 0, n: qs.length, t: null, at: Date.now(), ids: qs.map(q => q.id) };
-    save();
-  } else {
+  else {
     const fk = focusKey || plan.focus;
     qs = pickRound(S.qs, p, { n: kind === 'practice' ? 10 : (plan.n || 15), focus: fk ? SUBJECTS[fk].match : null, clusterW: clusterWeights() });
   }
   if (!qs.length) return toast('No questions available.');
-  S.round = { kind, focusKey, qs, i: 0, picked: null, results: [], t0: Date.now() };
+  S.round = { kind, focusKey, qs, i: 0, picked: null, results: [] };
   S.view = 'play'; location.hash = 'play'; render();
 }
 
@@ -431,18 +343,13 @@ function pick(i) {
   if (last && last.d === d) last.r = p.rating; else p.history = [...p.history, { d, r: p.rating }].slice(-400);
   const rec = dayRec(p, d); rec.q += 1; if (ok) rec.c += 1; rec.delta += dl;
   r.results.push({ id: q.id, ok, d: dl });
-  if (r.kind === 'duel' && rec.duel) { rec.duel.a += 1; if (ok) rec.duel.c += 1; }
   save(); render();
 }
 
 function nextQ() {
   const r = S.round;
   r.i += 1; r.picked = null;
-  if (r.i >= r.qs.length && r.kind === 'duel') {
-    const rec = dayRec(me(), today());
-    if (rec.duel) rec.duel.t = Date.now() - r.t0;
-    save();
-  } else if (r.i >= r.qs.length && r.kind !== 'mistakes') {
+  if (r.i >= r.qs.length && r.kind !== 'mistakes') {
     const p = me(), d = today(), rec = dayRec(p, d);
     if (!rec.blocks.quiz) { rec.blocks.quiz = true; markStreak(p, d); }
     save();
@@ -492,7 +399,7 @@ function viewRevise() {
     const c = rv.cards[rv.i];
     if (!c) return `<section class="card center"><h2>Review done</h2><p>${rv.got}/${rv.cards.length} remembered.</p>
       <div class="stack">${me().mistakes.length ? `<button class="btn primary" data-act="mistakes">Mistakes round (${me().mistakes.length})</button>` : ''}<button class="btn" data-act="endreview">Back</button></div></section>`;
-    return `<section class="card flash"><div class="muted">${rv.i + 1}/${rv.cards.length} · ${esc(c.subject || 'Current affairs')} · added by ${esc(nameOf(c.addedBy))}</div>
+    return `<section class="card flash"><div class="muted">${rv.i + 1}/${rv.cards.length} · ${esc(c.subject || 'Current affairs')}</div>
       <p class="qtext">${esc(c.front)}</p>
       ${rv.show ? `<p class="answer">${esc(c.back)}</p>
         <div class="row"><button class="btn" data-act="card" data-ok="0">Missed</button><button class="btn primary" data-act="card" data-ok="1">Got it</button></div>`
@@ -503,17 +410,17 @@ function viewRevise() {
   const subjOpts = Object.entries(SUBJECTS).map(([k, s]) => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
   const recent = [...S.cards].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 15);
   loadPib();
-  return `${pibCard()}<section class="card"><div class="row between"><h2>CA cards</h2><span class="muted">${S.cards.length} shared</span></div>
+  return `${pibCard()}<section class="card"><div class="row between"><h2>CA cards</h2><span class="muted">${S.cards.length} in all</span></div>
     <button class="btn primary wide" data-act="review" ${due.length ? '' : 'disabled'}>Review ${due.length} due</button>
-    <p class="muted">Cards come back after 1, 3, 7, 21 and 60 days. A miss sends a card back to day 1. Each of you has your own schedule.</p></section>
+    <p class="muted">Cards come back after 1, 3, 7, 21 and 60 days. A miss sends a card back to day 1.</p></section>
   <section class="card"><h2>Add a card</h2>
     <form data-form="card" class="stack">
       <input name="front" id="cardfront" data-keep maxlength="300" placeholder="Prompt, e.g. Which body publishes the Global Gender Gap Report?" required>
       <input name="back" data-keep maxlength="300" placeholder="Answer, e.g. World Economic Forum" required>
       <select name="subject" data-keep><option value="Current affairs">Current affairs</option>${subjOpts}</select>
-      <button class="btn">Add for both of us</button>
+      <button class="btn">Add card</button>
     </form></section>
-  ${recent.length ? `<section class="card"><h2>Recent</h2>${recent.map(c => `<div class="item"><div><b>${esc(c.front)}</b><br><span class="muted">${esc(c.back)} · ${esc(nameOf(c.addedBy))}</span></div>
+  ${recent.length ? `<section class="card"><h2>Recent</h2>${recent.map(c => `<div class="item"><div><b>${esc(c.front)}</b><br><span class="muted">${esc(c.back)}</span></div>
     ${c.addedBy === S.me ? delBtn('delcard', c.id) : ''}</div>`).join('')}</section>` : ''}`;
 }
 
@@ -528,39 +435,12 @@ function gradeCard(ok) {
   save(); render();
 }
 
-// ---------- board ----------
 const delBtn = (act, id) => S.armed === id
   ? `<button class="btn danger" data-act="${act}" data-id="${id}">Delete</button>`
   : `<button class="x" data-act="arm" data-id="${id}" aria-label="Delete">×</button>`;
-const byDue = (a, b) => (a.due || '9999').localeCompare(b.due || '9999') || (a.createdAt || 0) - (b.createdAt || 0);
-function todoRow(t) {
-  const late = t.due && !t.done && t.due < today();
-  return `<div class="item ${t.done ? 'is-done' : ''}">
-    <label class="check"><input type="checkbox" data-act="toggle" data-id="${t.id}" ${t.done ? 'checked' : ''}><span>${esc(t.text)}</span></label>
-    <span class="tmeta ${late ? 'late' : ''}">${t.who === 'both' ? 'Both' : esc(nameOf(t.who))}${t.due ? ' · ' + fmtDate(t.due) : ''}</span>
-    ${delBtn('deltodo', t.id)}</div>`;
-}
-function viewBoard() {
-  const open = S.todos.filter(t => !t.done).sort(byDue);
-  const done = S.todos.filter(t => t.done).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
-  return `<section class="card"><h2>Shared board</h2>
-    <form data-form="todo" class="stack">
-      <input name="text" data-keep maxlength="200" placeholder="e.g. Finish Laxmikanth ch. 7-9" required>
-      <div class="row">
-        <select name="who" data-keep>${CFG.players.map(p => `<option value="${p.id}" ${p.id === S.me ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}<option value="both">Both</option></select>
-        <input name="due" data-keep type="date">
-        <button class="btn primary">Add</button>
-      </div>
-    </form></section>
-  <section class="card"><h2>Open (${open.length})</h2>${open.map(todoRow).join('') || '<p class="muted">Nothing open.</p>'}</section>
-  <section class="card"><div class="row between"><h2>Done (${done.length})</h2>${done.length ? `<button class="link" data-act="showdone">${S.showDone ? 'Hide' : 'Show'}</button>` : ''}</div>
-    ${S.showDone ? done.slice(0, 30).map(todoRow).join('') : ''}</section>`;
-}
-
 // ---------- stats ----------
 function chart() {
-  const series = CFG.players.map(p => ({ id: p.id, pts: S.players[p.id].history }));
-  const all = series.flatMap(s => s.pts);
+  const all = me().history;
   if (all.length < 2) return '<p class="muted">The chart starts after a couple of days of play.</p>';
   const d0 = all.reduce((m, x) => x.d < m ? x.d : m, all[0].d), d1 = today();
   const span = Math.max(1, daysBetween(d0, d1));
@@ -569,11 +449,10 @@ function chart() {
   const W = 320, H = 140, pad = 4;
   const X = d => pad + (W - 2 * pad) * daysBetween(d0, d) / span;
   const Y = r => H - pad - (H - 2 * pad) * (r - lo) / (hi - lo);
-  const lines = series.map((s, i) => s.pts.length
-    ? `<polyline class="ln ln${i}" points="${[{ d: d0, r: START_RATING }, ...s.pts].map(x => `${X(x.d).toFixed(1)},${Y(x.r).toFixed(1)}`).join(' ')}"/>` : '').join('');
+  const line = `<polyline class="ln ln0" points="${[{ d: d0, r: START_RATING }, ...all].map(x => `${X(x.d).toFixed(1)},${Y(x.r).toFixed(1)}`).join(' ')}"/>`;
   return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Rating history">
-    <line class="base" x1="0" x2="${W}" y1="${Y(START_RATING)}" y2="${Y(START_RATING)}"/>${lines}</svg>
-    <div class="legend">${series.map((s, i) => `<span class="lg${i}">${esc(nameOf(s.id))} ${S.players[s.id].rating}</span>`).join('')}<span class="muted">${fmtDate(d0)} – today</span></div>`;
+    <line class="base" x1="0" x2="${W}" y1="${Y(START_RATING)}" y2="${Y(START_RATING)}"/>${line}</svg>
+    <div class="legend"><span class="lg0">Now ${me().rating}</span><span class="muted">${fmtDate(d0)} – today</span></div>`;
 }
 function heat(p) {
   const d = today(), cells = [];
@@ -592,34 +471,34 @@ function viewStats() {
   const acc = p.games ? Math.round(100 * p.correct / p.games) : 0;
   const subs = Object.entries(p.subjects).sort((a, b) => b[1].n - a[1].n);
   return `<section class="card"><h2>Rating</h2>${chart()}</section>
-  <section class="card"><h2>${esc(nameOf(S.me))}</h2>
+  <section class="card"><h2>Record</h2>
     <div class="grid4"><div><b>${p.games}</b><span>answered</span></div><div><b>${acc}%</b><span>accuracy</span></div>
     <div><b>${p.streak.best}</b><span>best streak</span></div><div><b>${p.streak.freezes}</b><span>freezes</span></div></div>
     <p class="muted">A 7-day streak earns a freeze (max 2). A freeze covers one missed day.</p>
     <h3>Last 12 weeks</h3>${heat(p)}
     <h3>Optional subject</h3>
-    <div class="row">${Object.entries(OPTIONALS).map(([k, o]) => `<button class="chip ${optionalOf(S.me) === k ? 'on' : ''}" data-act="optional" data-id="${k}">${esc(o.name)}</button>`).join('')}</div>
-    <p class="muted">Sets the optional blocks in your plan. Each of you has your own.</p></section>
+    <div class="row">${Object.entries(OPTIONALS).map(([k, o]) => `<button class="chip ${optionalKey() === k ? 'on' : ''}" data-act="optional" data-id="${k}">${esc(o.name)}</button>`).join('')}</div>
+    <p class="muted">Sets the optional blocks in your plan.</p></section>
   ${subs.length ? `<section class="card"><h2>By subject</h2><table class="tbl">${subs.map(([s, v]) => `<tr><td>${esc(s)}</td><td>${v.c}/${v.n}</td><td><div class="bar"><i style="width:${Math.round(100 * v.c / v.n)}%"></i></div></td></tr>`).join('')}</table></section>` : ''}
   ${mockCard(p)}
   ${syllabusCard(p)}`;
 }
 
-function coverage(p, id = p.id) {
-  const secs = syllabus(optionalOf(id));
+function coverage(p) {
+  const secs = syllabus(optionalKey());
   const pre = secs.filter(s => s.key !== 'optional');
   const all = pre.flatMap(s => s.topics.map(t => topicKey(s.key, t)));
   return { secs, pct: all.length ? Math.round(100 * all.filter(k => p.syllabus[k]).length / all.length) : 0 };
 }
 function syllabusCard(p) {
-  const { secs, pct } = coverage(p), o = other(), op = coverage(S.players[o], o).pct;
+  const { secs, pct } = coverage(p);
   const rows = secs.map(s => {
     const done = s.topics.filter(t => p.syllabus[topicKey(s.key, t)]).length, open = S.sylOpen === s.key;
     return `<button class="sylrow" data-act="syl" data-id="${s.key}" aria-expanded="${open}"><span>${esc(s.name)}</span><span class="muted">${done}/${s.topics.length}</span>
       <span class="bar"><i style="width:${Math.round(100 * done / s.topics.length)}%"></i></span></button>
       ${open ? `<div class="syltopics">${s.topics.map(t => { const k = topicKey(s.key, t); return `<label class="check"><input type="checkbox" data-act="topic" data-id="${esc(k)}" ${p.syllabus[k] ? 'checked' : ''}><span>${esc(t)}${p.syllabus[k] ? ` <small class="muted">${fmtDate(p.syllabus[k])}</small>` : ''}</span></label>`; }).join('')}</div>` : ''}`;
   }).join('');
-  return `<section class="card"><div class="row between"><h2>Syllabus</h2><span class="muted">Prelims: you ${pct}% · ${esc(nameOf(o))} ${op}%</span></div>
+  return `<section class="card"><div class="row between"><h2>Syllabus</h2><span class="muted">Prelims ${pct}%</span></div>
     <p class="muted">Topics tick themselves when you mark a study block Done. Tap a subject to tick or untick by hand.</p>${rows}</section>`;
 }
 
@@ -656,8 +535,8 @@ function mockChart(rows, line, lineLabel, name) {
 // ---------- learn: lessons, official syllabus, exam trends ----------
 const LESSON_FILES = ['polity', 'economy', 'geography', 'environment', 'ancient', 'modern', 'culture', 'scitech', 'ir', 'sociology'];
 // The tracker files the optional under 'optional'; its lessons live in the optional's own file.
-const lessonFile = key => { const f = key === 'optional' ? optionalOf(S.me) : key; return LESSON_FILES.includes(f) ? f : null; };
-const subjName = key => key === 'optional' ? (OPTIONALS[optionalOf(S.me)] || OPTIONALS.sociology).name + ' (optional)' : SUBJECTS[key]?.name || key;
+const lessonFile = key => { const f = key === 'optional' ? optionalKey() : key; return LESSON_FILES.includes(f) ? f : null; };
+const subjName = key => key === 'optional' ? (OPTIONALS[optionalKey()] || OPTIONALS.sociology).name + ' (optional)' : SUBJECTS[key]?.name || key;
 function loadLessons(key) {
   const f = lessonFile(key);
   if (!f || S.lessons[f]) return S.lessons[f] || null;
@@ -678,7 +557,7 @@ function loadSyllabus() {
   return 'loading';
 }
 const learnKeys = () => [...Object.keys(SUBJECTS).filter(k => k !== 'ca'), 'optional'];
-const topicsOf = key => key === 'optional' ? (OPTIONALS[optionalOf(S.me)] || OPTIONALS.sociology).topics : SUBJECTS[key].topics.filter(t => !t.startsWith('Revision'));
+const topicsOf = key => key === 'optional' ? (OPTIONALS[optionalKey()] || OPTIONALS.sociology).topics : SUBJECTS[key].topics.filter(t => !t.startsWith('Revision'));
 
 function viewLearn() {
   const L = S.learn;
@@ -758,15 +637,15 @@ function viewOfficial() {
   const syl = loadSyllabus(), p = me();
   if (syl === 'loading') return `<section class="card"><p class="muted">Loading the syllabus…</p></section>`;
   if (syl === 'error') return `<section class="card"><p class="muted">Couldn't load the syllabus. Check your connection.</p></section>`;
-  const papers = [...syl.papers, ...(syl.optional[optionalOf(S.me)] || [])];
+  const papers = [...syl.papers, ...(syl.optional[optionalKey()] || [])];
   const cur = papers.find(x => x.id === S.learn.paper) || papers[0];
   const doneOf = pp => pp.items.filter((_, i) => p.syllabus[`off:${pp.id}:${i}`]).length;
   const chips = papers.map(pp => `<button class="chip ${pp.id === cur.id ? 'on' : ''}" data-act="lpaper" data-id="${pp.id}">${esc(pp.stage === 'Optional' ? pp.name.split(':')[0] : pp.stage === 'Prelims' ? pp.name.replace('GS Paper ', 'Prelims ') : pp.name.split(':')[0])} <small>${doneOf(pp)}/${pp.items.length}</small></button>`).join('');
-  return `<section class="card"><h2>Official syllabus</h2><p class="muted">The exact syllabus lines from UPSC's notice. Tick a line once you've covered it; each of you has your own ticks.</p>
+  return `<section class="card"><h2>Official syllabus</h2><p class="muted">The exact syllabus lines from UPSC's notice. Tick a line once you've covered it.</p>
     <div class="row wrapchips">${chips}</div></section>
   <section class="card"><div class="eyebrow">${esc(cur.stage)}</div><h2>${esc(cur.name)}</h2><p class="muted">${esc(cur.about)} ${doneOf(cur)} of ${cur.items.length} lines covered.</p>
     ${cur.items.map((it, i) => { const k = `off:${cur.id}:${i}`; return `<div class="sylline"><label class="check"><input type="checkbox" data-act="otick" data-id="${k}" ${p.syllabus[k] ? 'checked' : ''}><span>${esc(it.t)}</span></label>
-      ${it.links?.length ? `<div class="row">${it.links.filter(x => x === 'sociology' ? optionalOf(S.me) === 'sociology' : SUBJECTS[x] && x !== 'ca').map(x => `<button class="chip" data-act="lsubj" data-id="${x === 'sociology' ? 'optional' : x}">${esc(x === 'sociology' ? 'Sociology lessons' : SUBJECTS[x].name + ' lessons')}</button>`).join('')}</div>` : ''}</div>`; }).join('')}
+      ${it.links?.length ? `<div class="row">${it.links.filter(x => x === 'sociology' ? optionalKey() === 'sociology' : SUBJECTS[x] && x !== 'ca').map(x => `<button class="chip" data-act="lsubj" data-id="${x === 'sociology' ? 'optional' : x}">${esc(x === 'sociology' ? 'Sociology lessons' : SUBJECTS[x].name + ' lessons')}</button>`).join('')}</div>` : ''}</div>`; }).join('')}
     <p class="muted">${esc(syl.source)}</p></section>`;
 }
 
@@ -809,7 +688,6 @@ async function onClick(e) {
   switch (act) {
     case 'signin': return store.signIn().catch(err => toast(err.message));
     case 'signout': return store.signOut();
-    case 'switch': try { localStorage.setItem(ME_KEY, id); } catch { /* blocked */ } S.me = id; S.round = null; S.review = null; S.timer = null; return render();
     case 'daily': return startRound('daily');
     case 'practice': return startRound('practice', el.dataset.focus);
     case 'mistakes': S.review = null; return startRound('mistakes');
@@ -838,16 +716,9 @@ async function onClick(e) {
     case 'endreview': S.review = null; return render();
     case 'arm': S.armed = id; render(); setTimeout(() => { if (S.armed === id) { S.armed = null; render(); } }, 4000); return;
     case 'delcard': S.armed = null; await store.cards.remove(id); return;
-    case 'toggle': {
-      const t = S.todos.find(x => x.id === id);
-      return store.todos.update(id, { done: !t.done, doneAt: t.done ? null : Date.now(), doneBy: t.done ? null : S.me });
-    }
-    case 'deltodo': S.armed = null; await store.todos.remove(id); return;
     case 'optional': p.optional = id; save(); return render();
     case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; } return render();
-    case 'showdone': S.showDone = !S.showDone; return render();
     case 'caround': return startRound('ca');
-    case 'duel': return startRound('duel');
     case 'pibretry': S.pibState = 'idle'; return loadPib(true);
     case 'pibcard': {
       const it = S.pib?.items?.find(x => x.id === id), f = document.getElementById('cardfront');
@@ -885,9 +756,7 @@ async function onSubmit(e) {
   const v = Object.fromEntries(new FormData(f));
   const p = me(), d = today();
   try {
-    if (f.dataset.form === 'todo') {
-      await store.todos.add({ text: v.text.trim().slice(0, 200), who: v.who, due: v.due || null, done: false, addedBy: S.me, createdAt: Date.now() });
-    } else if (f.dataset.form === 'card') {
+    if (f.dataset.form === 'card') {
       await store.cards.add({ front: v.front.trim().slice(0, 300), back: v.back.trim().slice(0, 300), subject: v.subject, addedBy: S.me, createdAt: Date.now(), date: d });
       toast('Card added.');
     } else if (f.dataset.form === 'mock') {
