@@ -302,7 +302,7 @@ form.inline input { width: 9em; }
 }
 #nav[hidden] { display: none; }
 #nav a {
-  flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 999px;
+  flex: 1 1 auto; display: flex; align-items: center; justify-content: center; border-radius: 999px;
   color: var(--ink-3); text-decoration: none; font-size: var(--t-xs); font-weight: 650; letter-spacing: 0.02em;
   transition: background 0.2s ease, color 0.2s ease;
 }
@@ -316,7 +316,7 @@ form.inline input { width: 9em; }
 @media (max-width: 380px) {
   .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s2); }
   .next { grid-template-columns: 1fr; }
-  #nav a { font-size: 11px; }
+  #nav a { font-size: 11px; letter-spacing: 0; }
 }
 @media (min-width: 720px) {
   .hero { padding-top: calc(var(--s10) + env(safe-area-inset-top)); }
