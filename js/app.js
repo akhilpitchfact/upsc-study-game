@@ -365,7 +365,10 @@ function nextQ() {
 // player.pyq holds the last option picked per question; right or wrong is read off the bank.
 // With "Later" on, picks wait in player.pyqHeld, changeable and unmarked, until they are checked.
 // One file per subject, fetched when it is first opened. `n` leaves out questions UPSC dropped.
-const PYQS = { polity: { code: 'POL', n: 176 } };
+const PYQS = {
+  polity: { code: 'POL', n: 176 }, economy: { code: 'ECO', n: 252 }, geography: { code: 'GEO', n: 161 }, environment: { code: 'ENV', n: 248 },
+  ancient: { code: 'ANC', n: 84 }, modern: { code: 'MOD', n: 88 }, culture: { code: 'CUL', n: 65 }, scitech: { code: 'SCI', n: 159 }, ir: { code: 'IRS', n: 158 },
+};
 const PYQ_KEYS = Object.keys(PYQS);
 const pyqKey = () => S.pyqSub ||= (k => PYQS[k] ? k : 'polity')(getDayPlan(today()).subject);
 const pyqName = key => SUBJECTS[key].name + ' PYQs';
@@ -400,14 +403,14 @@ function checkPyq(qs) {
 }
 function pyqCard() {
   const key = pyqKey(), name = pyqName(key), qs = loadPyq(), p = me();
-  const pickSub = PYQ_KEYS.length > 1 ? `<div class="row wrapchips">${PYQ_KEYS.map(k => `<button class="chip ${k === key ? 'on' : ''}" data-act="pyqsub" data-id="${k}">${esc(SUBJECTS[k].name)} <small>${pyqIds(k, { ...p.pyq, ...p.pyqHeld }).length}/${PYQS[k].n}</small></button>`).join('')}</div>` : '';
+  const pickSub = `<div class="row wrapchips subs">${PYQ_KEYS.map(k => { const n = pyqIds(k, { ...p.pyq, ...p.pyqHeld }).length; return `<button class="chip ${k === key ? 'on' : ''}" data-act="pyqsub" data-id="${k}">${esc(SUBJECTS[k].name)}${n ? ` <small>${n}/${PYQS[k].n}</small>` : ''}</button>`; }).join('')}</div>`;
   if (qs === 'loading') return `<section class="card"><h2>${name}</h2>${pickSub}<p class="muted">Loading questions…</p></section>`;
   if (qs === 'error') return `<section class="card"><h2>${name}</h2>${pickSub}<p class="muted">Couldn't load the questions. Check your connection.</p><button class="btn" data-act="pyqretry">Try again</button></section>`;
   const s = pyqScore(qs), wrong = pyqWrong(qs).length, left = s.total - s.done;
   const years = [...new Set(qs.map(q => q.year))].sort();
   const topics = [...new Set(qs.map(q => q.syllabus))];   // the file is in syllabus order
   return `<section class="card"><div class="row between"><h2>${name}</h2><span class="muted">${s.done}/${s.total} done${s.marked ? ` · ${s.right} right` : ''}</span></div>${pickSub}
-    <p class="muted">${qs.length} real Prelims questions, ${years[0]}-${years[years.length - 1]}, with UPSC's answers. Nothing else mixed in, and your rating doesn't move.${qs.length > s.total ? ` UPSC dropped ${qs.length - s.total}; they show but don't count.` : ''} The short reasons are written by Claude, not UPSC.</p>
+    <p class="muted">${qs.length} real Prelims questions, ${years[0]}-${years[years.length - 1]}, with UPSC's answers. Nothing else mixed in, and your rating doesn't move.${qs.length > s.total ? ` UPSC dropped ${qs.length - s.total}; they show but don't count.` : ''}${qs.some(q => q.explanation) ? ' The short reasons are written by Claude, not UPSC.' : ''}</p>
     <div class="progress"><i style="width:${Math.round(100 * s.done / s.total)}%"></i></div>
     ${pyqSwitch(true)}
     <div class="stack">
