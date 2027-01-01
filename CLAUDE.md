@@ -47,7 +47,7 @@ https://akhilpitchfact.github.io/upsc-study-game/ (GitHub Pages, repo akhilpitch
 ## Open items
 - Add the weekly current-affairs questions to `data/questions.json` (keep the schema), then `node build-analysis.mjs` if the CSVs changed.
 - PIB: pib.gov.in returns 403 to Apps Script, so `refreshPib` falls back to Google News' RSS of pib.gov.in (English, confirmed Dec 29). The Apps Script still needs Deploy → Manage deployments → pencil → New version → Deploy once.
-- Player data added Jan 2027: `pyq` (PYQ id → option index last picked). PYQs don't change the rating, streak or mistakes list. The file has no explanations.
+- Player data added Jan 2027: `pyq` (PYQ id → option index last picked), `pyqLater` (the Right away / Later switch) and `pyqHeld` (picks made in Later mode, not marked until checked, in groups of `PYQ_GROUP` = 10). PYQs don't change the rating, streak or mistakes list. The file has no explanations.
 - Player data added Dec 2026: `syllabus` (`subjectKey|topic` → date), `days[d].mockKind` (`gs`/`csat`).
 - History optional lessons are not written yet; the Learn tab shows its syllabus only.
 - Learn tab replaced the Exam tab; `#exam` still opens the exam trends inside Learn. Official-syllabus ticks are stored in `player.syllabus` as `off:<paperId>:<lineIndex>`.

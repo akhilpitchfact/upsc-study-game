@@ -36,7 +36,7 @@ const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
 function freshPlayer() {
   return {
     id: CFG.player.id, name: CFG.player.name, rating: START_RATING, games: 0, correct: 0,
-    history: [], recent: [], mistakes: [], subjects: {}, clusters: {}, days: {}, cardBoxes: {}, syllabus: {}, pyq: {},
+    history: [], recent: [], mistakes: [], subjects: {}, clusters: {}, days: {}, cardBoxes: {}, syllabus: {}, pyq: {}, pyqHeld: {}, pyqLater: false,
     streak: { current: 0, best: 0, last: null, freezes: 0 },
   };
 }
@@ -363,6 +363,7 @@ function nextQ() {
 // ---------- play: past-year questions ----------
 // Real UPSC Prelims questions only, kept apart from the rated bank: no rating change, no mixing.
 // player.pyq holds the last option picked per question; right or wrong is read off the bank.
+// With "Later" on, picks wait in player.pyqHeld, changeable and unmarked, until they are checked.
 function loadPyq() {
   if (S.pyqBank) return S.pyqBank;
   S.pyqBank = 'loading';
@@ -372,10 +373,18 @@ function loadPyq() {
 }
 // Questions UPSC dropped have no answer, so they are shown but never counted.
 function pyqScore(qs) {
-  const a = me().pyq, live = qs.filter(q => !q.dropped), done = live.filter(q => a[q.id] != null);
-  return { total: live.length, done: done.length, right: done.filter(q => a[q.id] === q.answer).length };
+  const a = me().pyq, h = me().pyqHeld, live = qs.filter(q => !q.dropped), done = live.filter(q => a[q.id] != null);
+  return { total: live.length, done: live.filter(q => a[q.id] != null || h[q.id] != null).length, marked: done.length, held: live.filter(q => h[q.id] != null).length, right: done.filter(q => a[q.id] === q.answer).length };
 }
 const pyqWrong = qs => qs.filter(q => !q.dropped && me().pyq[q.id] != null && me().pyq[q.id] !== q.answer);
+const pyqSwitch = hint => { const l = me().pyqLater; return `<div class="switchrow"><span class="muted">Show answers</span>
+  <button class="switch ${l ? 'later' : ''}" role="switch" aria-checked="${l}" aria-label="Show answers later" data-act="pyqmode"><span>Right away</span><span>Later</span></button></div>${hint && l ? `<p class="muted">Later: you check your answers after every ${PYQ_GROUP} questions.</p>` : ''}`; };
+// Marks the held picks of these questions and returns the ones just marked.
+function checkPyq(qs) {
+  const p = me(), got = qs.filter(q => p.pyqHeld[q.id] != null);
+  got.forEach(q => { p.pyq[q.id] = p.pyqHeld[q.id]; if (S.pyq?.redo) S.pyq.redo[q.id] = p.pyqHeld[q.id]; delete p.pyqHeld[q.id]; });
+  return got;
+}
 function pyqCard() {
   const qs = loadPyq();
   if (qs === 'loading') return `<section class="card"><h2>Polity PYQs</h2><p class="muted">Loading questions…</p></section>`;
@@ -384,16 +393,18 @@ function pyqCard() {
   const years = [...new Set(qs.map(q => q.year))], count = {};
   qs.forEach(q => { count[q.topic] = (count[q.topic] || 0) + 1; });
   const topics = Object.keys(count).sort((a, b) => count[b] - count[a]);
-  return `<section class="card"><div class="row between"><h2>Polity PYQs</h2><span class="muted">${s.done}/${s.total} done${s.done ? ` · ${s.right} right` : ''}</span></div>
+  return `<section class="card"><div class="row between"><h2>Polity PYQs</h2><span class="muted">${s.done}/${s.total} done${s.marked ? ` · ${s.right} right` : ''}</span></div>
     <p class="muted">${qs.length} real Prelims questions, ${years[0]}-${years[years.length - 1]}, with UPSC's answers. Nothing else mixed in, and your rating doesn't move.${qs.length > s.total ? ` UPSC dropped ${qs.length - s.total}; they show but don't count.` : ''}</p>
     <div class="progress"><i style="width:${Math.round(100 * s.done / s.total)}%"></i></div>
+    ${pyqSwitch(true)}
     <div class="stack">
       <button class="btn primary big" data-act="pyqstart" data-set="all">${!s.done ? 'Start from ' + years[0] : left ? `Continue (${left} left)` : 'Look through all'}</button>
+      ${s.held ? `<button class="btn" data-act="pyqcheck">Check ${s.held} waiting answer${s.held > 1 ? 's' : ''}</button>` : ''}
       ${wrong ? `<button class="btn" data-act="pyqstart" data-set="wrong">Redo wrong ones (${wrong})</button>` : ''}
       <button class="btn" data-act="pyqopen" aria-expanded="${S.pyqOpen}">${S.pyqOpen ? 'Hide years and topics' : 'Pick a year or topic'}</button>
     </div>
     ${S.pyqOpen ? `<h3>By year</h3><div class="row wrapchips">${years.map(y => { const x = pyqScore(qs.filter(q => q.year === y)); return `<button class="chip" data-act="pyqstart" data-set="year" data-v="${y}">${y} <small>${x.done}/${x.total}</small></button>`; }).join('')}</div>
-      <h3>By topic, most asked first</h3>${topics.map(t => { const x = pyqScore(qs.filter(q => q.topic === t)); return `<button class="sylrow" data-act="pyqstart" data-set="topic" data-v="${esc(t)}"><span>${esc(t)}</span><span class="muted">${x.done}/${x.total}${x.done ? ` · ${x.right} right` : ''}</span>
+      <h3>By topic, most asked first</h3>${topics.map(t => { const x = pyqScore(qs.filter(q => q.topic === t)); return `<button class="sylrow" data-act="pyqstart" data-set="topic" data-v="${esc(t)}"><span>${esc(t)}</span><span class="muted">${x.done}/${x.total}${x.marked ? ` · ${x.right} right` : ''}</span>
         <span class="bar"><i style="width:${Math.round(100 * x.done / (x.total || 1))}%"></i></span></button>`; }).join('')}
       ${s.done ? `<div class="row">${S.armed === 'pyq' ? `<button class="btn danger" data-act="pyqreset">Clear all ${s.done} answers</button>` : `<button class="link" data-act="arm" data-id="pyq">Start over</button>`}</div>` : ''}` : ''}</section>`;
 }
@@ -404,42 +415,63 @@ function startPyq(set, v) {
   if (!qs.length) return;
   // Open at the first unanswered one. A redo hides old answers until each is picked again.
   const redo = set === 'wrong' ? {} : null;
-  const first = redo ? 0 : qs.findIndex(q => !q.dropped && me().pyq[q.id] == null);
+  const first = redo ? 0 : qs.findIndex(q => !q.dropped && me().pyq[q.id] == null && me().pyqHeld[q.id] == null);
   S.round = null;
   S.pyq = { name: set === 'wrong' ? 'Wrong ones' : set === 'all' ? 'Polity PYQs' : String(v), qs, i: Math.max(0, first), redo };
   globalThis.scrollTo?.(0, 0); render();
 }
+// Later mode stops after every PYQ_GROUP questions to check that group.
+const PYQ_GROUP = 10;
+function gotoPyq(i, next) {
+  const r = S.pyq, from = Math.floor((i - 1) / PYQ_GROUP) * PYQ_GROUP;
+  const ends = next && me().pyqLater && (i % PYQ_GROUP === 0 || i === r.qs.length);
+  r.batch = null; r.stop = null;
+  if (ends && pyqScore(r.qs.slice(from, i)).held) r.stop = [from, i];
+  r.i = i;
+}
+function viewPyqStop() {
+  const r = S.pyq, [from, to] = r.stop || [0, r.qs.length], qs = r.qs.slice(from, to), s = pyqScore(qs), more = to < r.qs.length;
+  const whole = !from && !more, name = whole ? r.name : `Questions ${from + 1}-${to}`;
+  const last = `<button class="btn" data-act="pyqgoto" data-i="${to - 1}">← Back to question ${to}</button>`;
+  const quit = `<button class="btn" data-act="pyqquit">Back to PYQs</button>`;
+  if (s.held) return `<section class="card center"><h2>${esc(name)}</h2>
+    <p>${s.held} answer${s.held > 1 ? 's' : ''} waiting to be checked${s.done < s.total ? `, ${s.total - s.done} skipped` : ''}. You can still go back and change them.</p>
+    <div class="stack"><button class="btn primary big" data-act="pyqcheck">Check answers</button>${last}${quit}</div></section>`;
+  // After a check, score just those answers. Otherwise score the whole set.
+  const b = r.batch, t = pyqScore(b || qs), left = s.total - s.done, a = me().pyq;
+  return `<section class="card center"><h2>${esc(name)}${b ? ': checked' : ': end of the set'}</h2>
+    <div class="big">${t.right}/${t.marked}</div><p>right of those answered${left ? `. ${left} skipped` : ''}.</p>
+    ${b ? `<p class="muted">Tap a number to see the question.</p><div class="row marks">${b.map(q => { const i = r.qs.indexOf(q), ok = a[q.id] === q.answer; return `<button class="chip ${ok ? 'good' : 'bad'}" data-act="pyqgoto" data-i="${i}" aria-label="Question ${i + 1}, ${ok ? 'right' : 'wrong'}">${ok ? '✓' : '✗'} ${i + 1}</button>`; }).join('')}</div>` : ''}
+    <div class="stack">${more ? `<button class="btn primary big" data-act="pyqgoto" data-i="${to}">Next group (${to + 1}-${Math.min(to + PYQ_GROUP, r.qs.length)})</button>` : ''}${b ? '' : last}${quit}</div></section>`;
+}
 function viewPyq() {
   const r = S.pyq, q = r.qs[r.i], a = r.redo || me().pyq;
-  if (!q) {
-    const s = pyqScore(r.qs), wrong = pyqWrong(r.qs).length;
-    return `<section class="card center"><h2>${esc(r.name)}: end of the set</h2>
-      <div class="big">${s.right}/${s.done}</div><p>right of those answered${s.done < s.total ? `. ${s.total - s.done} still to do` : ''}${wrong ? `. ${wrong} to redo` : ''}.</p>
-      <div class="stack"><button class="btn primary" data-act="pyqquit">Back to PYQs</button><button class="btn" data-act="pyqgoto" data-i="${r.qs.length - 1}">← Last question</button></div></section>`;
-  }
-  const picked = a[q.id], shown = picked != null;
+  if (r.stop || !q) return viewPyqStop();
+  const held = me().pyqHeld[q.id], picked = held ?? a[q.id], shown = held == null && picked != null;
   const opts = q.options.map((o, i) => {
-    const cls = !shown ? '' : i === q.answer ? 'right' : i === picked ? 'wrong' : 'dim';
-    return `<button class="opt ${cls}" data-act="pyqpick" data-i="${i}" ${shown || q.dropped ? 'disabled' : ''}><span>${String.fromCharCode(65 + i)}</span>${esc(o)}</button>`;
+    const cls = !shown ? (i === held ? 'sel' : '') : i === q.answer ? 'right' : i === picked ? 'wrong' : 'dim';
+    return `<button class="opt ${cls}" data-act="pyqpick" data-i="${i}" ${held != null ? `aria-pressed="${i === held}"` : ''} ${shown || q.dropped ? 'disabled' : ''}><span>${String.fromCharCode(65 + i)}</span>${esc(o)}</button>`;
   }).join('');
   return `<section class="card quiz">
     <div class="meta"><span>${r.i + 1} of ${r.qs.length} · UPSC ${q.year} · Q${q.paperQ}</span><span>${esc(q.topic)}</span></div>
-    <div class="progress"><i style="width:${Math.round(100 * (r.i + (shown ? 1 : 0)) / r.qs.length)}%"></i></div>
+    <div class="progress"><i style="width:${Math.round(100 * (r.i + (picked != null ? 1 : 0)) / r.qs.length)}%"></i></div>
+    ${pyqSwitch()}
     <p class="qtext">${esc(q.question).replace(/\n/g, '<br>')}</p>
     <div class="opts">${opts}</div>
     ${q.dropped ? `<p class="warn">UPSC dropped this question, so it has no official answer.</p>`
       : shown ? `<p class="${picked === q.answer ? 'ok' : 'muted'}">${picked === q.answer ? 'Right.' : `Wrong. UPSC's answer is ${String.fromCharCode(65 + q.answer)}.`}</p>` : ''}
     <div class="row between lnav">
       ${r.i ? `<button class="btn" data-act="pyqgoto" data-i="${r.i - 1}">← Back</button>` : '<span></span>'}
-      <button class="btn ${shown || q.dropped ? 'primary' : ''}" data-act="pyqgoto" data-i="${r.i + 1}">${r.i + 1 === r.qs.length ? 'Finish' : shown || q.dropped ? 'Next' : 'Skip'}</button></div>
+      <button class="btn ${picked != null || q.dropped ? 'primary' : ''}" data-act="pyqgoto" data-next="1" data-i="${r.i + 1}">${r.i + 1 === r.qs.length ? 'Finish' : picked != null || q.dropped ? 'Next' : 'Skip'}</button></div>
     <button class="link" data-act="pyqquit">All PYQs</button>
   </section>`;
 }
 function pickPyq(i) {
   const r = S.pyq, q = r.qs[r.i];
-  if (q.dropped || (r.redo || me().pyq)[q.id] != null) return;
-  if (r.redo) r.redo[q.id] = i;
-  me().pyq[q.id] = i;
+  const p = me();
+  if (q.dropped || (p.pyqHeld[q.id] == null && (r.redo || p.pyq)[q.id] != null)) return;
+  p.pyqHeld[q.id] = i;
+  if (!p.pyqLater) checkPyq([q]);
   save(); render();
 }
 
@@ -811,9 +843,17 @@ async function onClick(e) {
     case 'pyqopen': S.pyqOpen = !S.pyqOpen; return render();
     case 'pyqstart': return startPyq(el.dataset.set, el.dataset.v);
     case 'pyqpick': return pickPyq(Number(el.dataset.i));
-    case 'pyqgoto': S.pyq.i = Number(el.dataset.i); globalThis.scrollTo?.(0, 0); return render();
+    case 'pyqgoto': gotoPyq(Number(el.dataset.i), !!el.dataset.next); globalThis.scrollTo?.(0, 0); return render();
     case 'pyqquit': S.pyq = null; globalThis.scrollTo?.(0, 0); return render();
-    case 'pyqreset': S.armed = null; p.pyq = {}; save(); return render();
+    // Going back to "Right away" marks the question on screen; other waiting answers keep until checked.
+    case 'pyqmode': p.pyqLater = !p.pyqLater; if (!p.pyqLater && S.pyq?.qs[S.pyq.i]) checkPyq([S.pyq.qs[S.pyq.i]]); save(); return render();
+    case 'pyqcheck': {
+      const r = S.pyq;
+      if (r) r.batch = checkPyq(r.stop ? r.qs.slice(...r.stop) : r.qs);
+      else { const qs = checkPyq(S.pyqBank); S.pyq = { name: 'Waiting answers', qs, i: qs.length, redo: null, batch: qs }; }
+      save(); globalThis.scrollTo?.(0, 0); return render();
+    }
+    case 'pyqreset': S.armed = null; p.pyq = {}; p.pyqHeld = {}; save(); return render();
     case 'pibretry': S.pibState = 'idle'; return loadPib(true);
     case 'pibcard': {
       const it = S.pib?.items?.find(x => x.id === id), f = document.getElementById('cardfront');
