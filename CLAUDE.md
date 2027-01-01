@@ -45,8 +45,13 @@ https://akhilpitchfact.github.io/upsc-study-game/ (GitHub Pages, repo akhilpitch
 
 ## Open items
 - Add the weekly current-affairs questions to `data/questions.json` (keep the schema), then `node build-analysis.mjs` if the CSVs changed.
-- PIB feed language not yet confirmed from Google's servers: pib.gov.in sometimes redirects the English feed to Hindi. `refreshPib` tries two English URLs and keeps whichever is mostly English.
+- PIB: pib.gov.in returns 403 to Apps Script, so `refreshPib` falls back to Google News' RSS of pib.gov.in (English, confirmed Dec 29). The Apps Script still needs Deploy → Manage deployments → pencil → New version → Deploy once.
 - Player data added Dec 2026: `syllabus` (`subjectKey|topic` → date), `days[d].duel` (`{c, a, n, t, ids}`), `days[d].mockKind` (`gs`/`csat`).
 - History optional lessons are not written yet (Abhini's optional); the Learn tab shows its syllabus only.
 - Learn tab replaced the Exam tab; `#exam` still opens the exam trends inside Learn. Official-syllabus ticks are stored in `player.syllabus` as `off:<paperId>:<lineIndex>`.
-- Ideas not built: weekly league table, offline answer queue, push reminders.
+- Ideas not built: weekly league table, offline answer queue, push reminders; lesson checks after 3/7/21 days, ~300 harder questions rated to 2000 (bank repeats past ~1600), Sunday weak-topic review, offline lessons.
+
+## Handoff (Jan 1, 2027)
+- Colours are navy and teal (`styles.css` tokens); icons are `icons/navy-*.png`.
+- Branch `own-dates` (not merged): `js/plan.js` follows Akhil's subject dates from Jan 1 (`OWN_SCHEDULE`: Polity Jan 1–24, History Jan 25–Feb 14, Geography Feb 15–28, Economy Mar 1–21, Environment Mar 22–28, IR Mar 29–Apr 4 as a fill-in for a free week, S&T Apr 5–11), mocks from Apr 12. Merge it to make Today show Polity.
+- Next ask from Akhil: make the app single-player (remove Abhini: second player, daily duel, shared board). Her saved data lives in the Google Sheet `data` tab; ask before deleting it.
