@@ -374,3 +374,5 @@ form.inline input { width: 9em; }
 .marks { justify-content: center; margin: var(--s2) 0 var(--s3); }
 .chip.good { color: var(--up); border-color: var(--up); }
 .chip.bad { color: var(--down); border-color: var(--down); }
+.subs { margin-bottom: var(--s2); }
+.subs .chip { font-size: var(--t-xs); min-height: var(--s5); padding: 4px 12px; }
