@@ -5,8 +5,11 @@ export const PRELIMS = '2027-05-23';
 export const MAINS = '2027-08-20';
 // Phases follow upsc/analysis/prelims_analysis_and_plan.md (Dec 13, 2026).
 const START = '2026-12-14';       // Monday. Phase 1: base revision, 11 weeks.
-const P2 = '2027-03-01';          // Monday. Phase 2: second pass + current affairs + CSAT.
-const P3 = '2027-04-16';          // Phase 3: mocks and revision.
+// From Jan 1, 2027 the first pass follows Akhil's own subject dates (set Dec 31, 2026) and runs to Apr 11.
+// That leaves no separate second pass: mocks and revision start Apr 12, six weeks before Prelims.
+const OWN = '2027-01-01';
+const P3 = '2027-04-12';          // Phase 3: mocks and revision.
+const P2 = P3;                    // Second pass folded into the mock weeks.
 const P4 = '2027-05-24';          // Mains + optional.
 
 export function daysBetween(a, b) { // b - a in days
@@ -92,6 +95,31 @@ const P1_SEGMENTS = [['polity', 12], ['economy', 12], ['geography', 12], ['envir
 const P2_SEGMENTS = [['economy', 4], ['polity', 3], ['geography', 3], ['environment', 3], ['ancient', 2], ['modern', 2],
   ['culture', 1], ['scitech', 3], ['ir', 2], ['ca', 4]];
 
+// His dates: [subject keys, first day, last day]. Topics are spread over the Mon-Sat study days in the range.
+// Mar 29-Apr 4 was left free; it holds IR and schemes until he says otherwise.
+const OWN_SCHEDULE = [
+  [['polity'], '2027-01-01', '2027-01-24'],
+  [['ancient', 'culture', 'modern'], '2027-01-25', '2027-02-14'],
+  [['geography'], '2027-02-15', '2027-02-28'],
+  [['economy'], '2027-03-01', '2027-03-21'],
+  [['environment'], '2027-03-22', '2027-03-28'],
+  [['ir'], '2027-03-29', '2027-04-04'],
+  [['scitech'], '2027-04-05', '2027-04-11'],
+];
+const isSunday = d => new Date(d + 'T00:00:00Z').getUTCDay() === 0;
+function studyDays(a, b) { const out = []; for (let d = a; d <= b; d = addDays(d, 1)) if (!isSunday(d)) out.push(d); return out; }
+function ownDay(d) {
+  for (const [keys, a, b] of OWN_SCHEDULE) {
+    if (d < a || d > b) continue;
+    const days = studyDays(a, b), j = days.indexOf(d);
+    const all = keys.flatMap(k => SUBJECTS[k].topics.map(t => [k, t]));
+    const lo = Math.floor(j * all.length / days.length), hi = Math.max(lo + 1, Math.floor((j + 1) * all.length / days.length));
+    const part = all.slice(lo, hi), key = part[0][0];
+    return { key, topics: part.filter(x => x[0] === key).map(x => x[1]) };
+  }
+  return null;
+}
+
 // Which segment and topics fall on study day i (0-based) of a phase.
 function segmentDay(segments, i) {
   let k = 0;
@@ -131,7 +159,7 @@ export function getDayPlan(d, optional = 'sociology') {
   ], n: 0 });
   if (d < P2) {
     if (dow === 6) return sundayTest(1, 'Base revision');
-    const { key, topics } = segmentDay(P1_SEGMENTS, studyIndex(START, d));
+    const { key, topics } = (d >= OWN && ownDay(d)) || segmentDay(P1_SEGMENTS, studyIndex(START, d));
     const s = SUBJECTS[key];
     return { phase: 1, phaseName: 'Base revision', title: s.name + ': ' + topics.join('; '), subject: key, blocks: [
       news, quiz,

@@ -19,7 +19,7 @@ https://akhilpitchfact.github.io/upsc-study-game/ (GitHub Pages, repo akhilpitch
 | File | Role |
 |---|---|
 | `js/app.js` | All screens (Today, Play, Revise, Board, Stats, Exam), events, streaks, daily duel, current-affairs round, PIB card, syllabus tracker, mock chart, install prompt |
-| `js/plan.js` | Day-by-day plan from the analysis: base revision Dec 14–Feb 28, second pass + CSAT Mar 1–Apr 15, mocks Apr 16–May 22, Mains + optional after |
+| `js/plan.js` | Day-by-day plan: base revision Dec 14–Apr 11 (from Jan 1 it follows Akhil's own dates in `OWN_SCHEDULE`: Polity Jan 1–24, History Jan 25–Feb 14, Geography Feb 15–28, Economy Mar 1–21, Environment Mar 22–28, IR Mar 29–Apr 4 as a fill-in, S&T Apr 5–11), mocks Apr 12–May 22, Mains + optional after |
 | `js/elo.js` | Rating: start 1200, question rating from difficulty 1–5 (or its own `rating`), K 40/24/16 |
 | `js/questions.js` | Loads `data/questions.json`, normalises fields, picks rounds weighted by rating gap, today's subject, cluster frequency and the player's weak clusters |
 | `js/store.js` | `local`, `sheet`, `firebase` stores with one interface |
